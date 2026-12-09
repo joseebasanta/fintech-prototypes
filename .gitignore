@@ -1,0 +1,28 @@
+# Dependencies, generated files and local configuration
+node_modules/
+dist/
+*.tsbuildinfo
+.DS_Store
+.vercel/
+.env
+.env.*
+!.env.example
+*.log
+
+# Previous local explorations; the published app is banesco-figma/
+/DESIGN.md
+/account-cards.css
+/account-cards.js
+/banesco-account-explorations.html
+/banesco-header-explorations.html
+/banesco-prototype.html
+/generated_images/
+/pago-movil-comprobante-variantes.html
+/pago-movil-comprobantes.css
+/pago-movil-exploraciones.html
+/pago-movil.css
+/pago-movil.js
+/payment-design-tokens.json
+
+# Local Figma extraction references contain temporary URLs
+/banesco-figma/design-reference/
