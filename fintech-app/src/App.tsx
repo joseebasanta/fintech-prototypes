@@ -1,0 +1,36 @@
+import { useEffect, useRef, useState } from 'react';
+import type { CSSProperties } from 'react';
+import HomeScreen from './HomeScreen';
+import ConfirmationScreen from './ConfirmationScreen';
+import { designLinks } from './data';
+import { screenFromHash, screens } from './navigation';
+import type { Screen } from './navigation';
+
+export default function App() {
+  const [screen, setScreen] = useState<Screen>(screenFromHash);
+  const [homeVisit, setHomeVisit] = useState(0);
+  const [toast, setToast] = useState('');
+  const [actualSize, setActualSize] = useState(false);
+  const [viewport, setViewport] = useState({ width: innerWidth, height: innerHeight });
+  const toastTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const clean = new URLSearchParams(location.search).get('embed') === '1';
+  const mobile = viewport.width <= 480;
+  const scale = actualSize && !mobile ? 1 : Math.min(1, (viewport.width - (mobile ? 0 : 48)) / 375, (viewport.height - (clean || mobile ? 0 : 152)) / 812);
+  useEffect(() => {
+    const resize = () => setViewport({ width: innerWidth, height: innerHeight });
+    const route = () => { setScreen(screenFromHash()); setToast(''); };
+    addEventListener('resize', resize); addEventListener('hashchange', route);
+    return () => { removeEventListener('resize', resize); removeEventListener('hashchange', route); clearTimeout(toastTimer.current); };
+  }, []);
+  useEffect(() => { document.title = `Fintech · ${screens[screen].title} · Prototype`; }, [screen]);
+  function navigate(next: Screen) { setScreen(next); setToast(''); if (next === 'home') setHomeVisit(value => value + 1); if (location.hash !== `#${next}`) location.hash = next; }
+  function notify(message: string) { clearTimeout(toastTimer.current); setToast(message); toastTimer.current = setTimeout(() => setToast(''), 3200); }
+  return <div className={`prototype-workspace${clean ? ' clean-view' : ''}`}>
+    <header className="viewer-toolbar"><div className="viewer-brand"><span className="brand-mark">f.</span><span>Fintech <span className="viewer-label">/ Prototipo</span></span></div><nav className="screen-switcher" aria-label="Pantallas del prototipo">{(Object.keys(screens) as Screen[]).map(key => <button key={key} aria-pressed={screen === key} onClick={() => navigate(key)}>{screens[key].title}</button>)}</nav><a className="figma-link" href={designLinks[screen]} target="_blank" rel="noreferrer">Ver Figma <span aria-hidden="true">↗</span></a></header>
+    <main className="prototype-stage"><div className="phone-viewport" style={{ width: 375 * scale, height: 812 * scale }}><div className="phone" style={{ '--preview-scale': scale } as CSSProperties}>
+      {screen === 'home' ? <HomeScreen key={homeVisit} navigate={navigate} notify={notify} /> : <ConfirmationScreen navigate={navigate} notify={notify} />}
+      {toast ? <div className="toast" role="status">{toast}</div> : null}
+    </div></div></main>
+    <footer className="viewer-footer"><span>375 × 812 <span className="footer-dot">·</span> {screens[screen].title}</span><button aria-pressed={actualSize} onClick={() => setActualSize(value => !value)}>{actualSize ? 'Ajustar a ventana' : `${Math.round(scale * 100)}% · Tamaño real`}</button><span>Prototipo interactivo</span></footer>
+  </div>;
+}

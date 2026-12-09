@@ -1,0 +1,67 @@
+# Fintech · Prototipo desde Figma
+
+Aplicación independiente en React, TypeScript y Vite. Incluye el home y la revisión de un intercambio, con una referencia de **375 × 812 px**. Su código y sus assets están separados del prototipo de Banesco.
+
+## Ejecutar
+
+Requiere Node.js 24. Desde la raíz del repositorio:
+
+```sh
+cd fintech-app
+nvm use # Opcional, si tienes nvm
+npm ci
+npm run dev
+```
+
+- Home: http://127.0.0.1:5174/#home
+- Confirmation: http://127.0.0.1:5174/#confirmation
+- Vista sin controles: http://127.0.0.1:5174/?embed=1#home
+- Comprobar tipos: `npm run typecheck`.
+- Compilar: `npm run build`.
+- Revisar la compilación: `npm run preview`.
+
+## Estructura
+
+- `src/HomeScreen.tsx`: saldo, accesos, movimientos, pots y navegación.
+- `src/ConfirmationScreen.tsx`: revisión del intercambio y sus controles.
+- `src/ChromeCard.tsx`: composición de la tarjeta metálica con los SVG originales.
+- `src/ui.tsx`: imágenes, barra de estado, tokens, material de vidrio y desenfoque.
+- `src/data.ts`: textos e importes de ejemplo, separados de la presentación.
+- `src/navigation.ts`: pantallas disponibles; se ampliará con los nuevos pasos.
+- `src/App.tsx`: visor, navegación y mensajes de interacción.
+- `src/styles.css`: colores, medidas y estilos propios de la fintech.
+- `public/assets/`: 39 archivos originales de Figma guardados localmente.
+
+## Alcance actual y próximos flujos
+
+“Convert” y la pestaña “Exchange” llevan a la pantalla de revisión como puente provisional. “Cancel” y la flecha regresan al home. La pestaña “Activity” y “See all” desplazan el home hacia los movimientos; los pots inferiores se pueden consultar desplazando la pantalla.
+
+“Confirm” muestra un mensaje de vista previa. No crea una operación, no modifica saldos y no presenta un resultado de éxito inventado. El siguiente paso se añadirá cuando esté diseñado. Los otros controles muestran mensajes breves mientras sus pantallas no estén disponibles.
+
+Para añadir un flujo, incorporar sus pantallas a `navigation.ts`, crear los componentes de cada paso y conectar las rutas desde las acciones actuales. El estado de formularios se añadirá cuando se conozcan sus campos y comportamiento.
+
+## Referencias y fidelidad
+
+- [Home](https://www.figma.com/design/QX0nd3vScvln0yTmSlPIoL/01.-Porfolio?node-id=5799-26052).
+- [Confirmation](https://www.figma.com/design/QX0nd3vScvln0yTmSlPIoL/01.-Porfolio?node-id=5799-26118).
+
+Se conservan los textos de los frames, incluidos “Recibe”, “Recive” y “convertion”, y sus importes de referencia. El fondo, reflejos, iconos, avatares y tokens son assets originales; las pantallas están construidas con componentes y texto editable.
+
+SF Pro se obtiene del sistema en dispositivos Apple; en otros sistemas se utiliza la fuente sans-serif disponible. El acabado de vidrio y el desenfoque progresivo se aproximan en CSS. La extracción de Code Connect no proporciona una dependencia para `LiquidGlassRegularSmall`; se adapta la implementación visual local ya usada en el repositorio.
+
+`design-reference/` contiene archivos locales de extracción y no se publica ni se necesita para ejecutar la aplicación. No hay URLs temporales de Figma en los recursos de ejecución.
+
+## Vercel
+
+Crear un segundo proyecto conectado al mismo repositorio:
+
+- Framework: **Vite**.
+- Root Directory: **fintech-app**.
+- Install Command: **npm ci**.
+- Build Command: **npm run build**.
+- Output Directory: **dist**.
+- Node.js: **24.x**.
+- Rama de producción: **main**, una vez integrado el pull request.
+- Variables de entorno: ninguna necesaria.
+
+Los dos prototipos tienen servidores locales y compilaciones independientes. GitHub Actions valida ambos mediante una matriz de CI.
