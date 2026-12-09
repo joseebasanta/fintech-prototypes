@@ -35,6 +35,7 @@ img { display: block; user-select: none; }
 .home-header { height: 312px; position: relative; color: white; }
 .background { position: absolute; top: 0; left: 0; width: 375px; height: 312px; overflow: hidden; pointer-events: none; }
 .artwork { position: absolute; left: -902px; top: -839px; width: 2099.457px; height: 1177.744px; filter: blur(26px); }
+.home-header .artwork { left: -457px; top: -526px; width: 1542px; height: 865px; }
 .artwork img { position: absolute; left: 13.01%; top: 12.91%; width: 86.99%; height: 87.23%; max-width: none; }
 .background-receipt { height: 812px; }
 .background-receipt .artwork { top: -599px; filter: blur(90px); }
