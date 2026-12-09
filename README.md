@@ -2,7 +2,14 @@
 
 Prototipos interactivos de interfaces móviles creados a partir de diseños en Figma. React, TypeScript y Vite, con componentes editables y assets locales.
 
-## Prototipo actual
+## Prototipos
+
+- [`banesco-figma/`](./banesco-figma): inicio de Banesco y comprobante de una operación exitosa. Servidor local en el puerto **5173**.
+- [`fintech-app/`](./fintech-app): home de la fintech y revisión de un intercambio USDC → USDT. Servidor local en el puerto **5174**. Los pasos intermedios se incorporarán cuando estén diseñados.
+
+Cada aplicación tiene sus componentes, estilos, assets, datos de ejemplo y dependencias. Ambas usan una referencia de **375 × 812 px**.
+
+### Banesco
 
 La aplicación está en [`banesco-figma/`](./banesco-figma). Incluye el inicio de Banesco y un comprobante de operación exitosa, con referencia de **375 × 812 px**. El efecto de desenfoque inferior del inicio mide **168 px**.
 
@@ -29,9 +36,13 @@ npm run preview
 
 La compilación queda en `banesco-figma/dist/`. Las dependencias y el resultado de la compilación no se versionan.
 
+Para trabajar en la fintech, utiliza los mismos comandos dentro de `fintech-app/`. Su guía está en [`fintech-app/README.md`](./fintech-app/README.md).
+
 ## Conectar a Vercel
 
 Importa `joseebasanta/fintech-prototypes` en Vercel y configura:
+
+Crea un proyecto por aplicación. Para Banesco usa la configuración siguiente; para la fintech cambia **Root Directory** a `fintech-app` y conserva el resto de los ajustes.
 
 - **Framework Preset:** Vite.
 - **Root Directory:** `banesco-figma`.
@@ -53,6 +64,6 @@ Referencias: [Vite en Vercel](https://vercel.com/docs/frameworks/frontend/vite),
 - Abrir pull requests en borrador, revisar su vista previa y comprobar que CI termine correctamente antes de integrar.
 - Mantener los datos editables separados de la presentación. Se ampliará el mismo proyecto con las próximas pantallas.
 
-GitHub Actions ejecuta `npm ci`, la comprobación de TypeScript y el build en cada push a `main` y en cada pull request. Usa Node.js 24, permisos de lectura y acciones fijadas a un commit.
+GitHub Actions ejecuta `npm ci`, la comprobación de TypeScript y el build de **ambas aplicaciones**, en trabajos separados, en cada push a `main` y en cada pull request. Usa Node.js 24, permisos de lectura y acciones fijadas a un commit.
 
 Más información sobre componentes, interacciones y diferencias de renderizado: [documentación del prototipo](./banesco-figma/README.md).
