@@ -396,3 +396,8 @@ img { display: block; user-select: none; }
 .toast { transition: opacity 250ms var(--ease-out), transform 250ms var(--ease-out); }
 @starting-style { .toast { opacity: 0; transform: translateY(8px); } }
 @media (prefers-reduced-motion: reduce) { @starting-style { .toast { transform: none; } } }
+
+/* Fixed chrome during a push (App.tsx): the screens' own status bars and home indicators hide,
+   and one copy stays still above both layers. Same positions, so the swap is invisible. */
+.push-chrome { position: absolute; inset: 0; z-index: 60; pointer-events: none; }
+.is-pushing .screen-layer :is(.status-bar, .home-indicator) { visibility: hidden; }

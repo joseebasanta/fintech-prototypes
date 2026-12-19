@@ -8,6 +8,7 @@ import type { ConversionRecord } from './conversion';
 import { dataMode, dataModes, designLinks } from './data';
 import type { DataMode } from './data';
 import { screenFromHash, screens } from './navigation';
+import { HomeIndicator, StatusBar } from './ui';
 import type { Screen } from './navigation';
 
 // Screen changes push like iOS: the deeper screen slides in over the shallower one from the
@@ -54,21 +55,28 @@ export default function App() {
     // that slides away showing what it showed.
     if (previous === 'home') setDraft(emptyDraft);
     shown.current = next; setScreen(next); setLeaving(previous);
-    clearTimeout(leaveTimer.current); leaveTimer.current = setTimeout(() => setLeaving(null), pushMs + 50);
+    clearTimeout(leaveTimer.current); leaveTimer.current = setTimeout(() => setLeaving(null), pushMs + 250); // fallback; transitionend normally ends it
   }
   function navigate(next: Screen) { show(next); setToast(''); if (next === 'home') setHomeVisit(value => value + 1); if (location.hash !== `#${next}`) location.hash = next; }
   function notify(message: string) { clearTimeout(toastTimer.current); setToast(message); toastTimer.current = setTimeout(() => setToast(''), 3200); }
+  const pushing = leaving !== null && leaving !== screen;
   return <div className={`prototype-workspace${clean ? ' clean-view' : ''}`}>
     <header className="viewer-toolbar"><div className="viewer-brand"><span className="brand-mark">f.</span><span>Fintech <span className="viewer-label">/ Prototipo</span></span></div><nav className="screen-switcher" aria-label="Pantallas del prototipo">{(Object.keys(screens) as Screen[]).map(key => <button key={key} aria-pressed={screen === key} onClick={() => navigate(key)}>{screens[key].title}</button>)}</nav><a className="figma-link" href={designLinks[screen]} target="_blank" rel="noreferrer">Ver Figma <span aria-hidden="true">↗</span></a></header>
-    <main className="prototype-stage"><div className="phone-viewport" style={{ width: 375 * scale, height: 812 * scale }}><div className="phone" style={{ '--preview-scale': scale } as CSSProperties}>
+    <main className="prototype-stage"><div className="phone-viewport" style={{ width: 375 * scale, height: 812 * scale }}><div className={`phone${pushing ? ' is-pushing' : ''}`} style={{ '--preview-scale': scale } as CSSProperties}>
       {(leaving && leaving !== screen ? [leaving, screen] : [screen]).sort((a, b) => depth(a) - depth(b)).map(name => {
         const current = name === screen;
         const place = current ? 'current' : depth(name) > depth(screen) ? 'away' : 'below';
         const from = current && leaving && leaving !== screen ? (depth(screen) > depth(leaving) ? 'away' : 'below') : undefined;
-        return <div key={name} className="screen-layer" data-place={place} data-from={from} inert={!current}>
+        return <div key={name} className="screen-layer" data-place={place} data-from={from} inert={!current} onTransitionEnd={event => {
+          // The push ends when the incoming screen has settled, so the fixed chrome hands back exactly in place.
+          if (current && event.target === event.currentTarget && !event.pseudoElement && (event.propertyName === 'transform' || event.propertyName === 'opacity')) { clearTimeout(leaveTimer.current); setLeaving(null); }
+        }}>
           {name === 'home' ? <HomeScreen key={homeVisit} navigate={navigate} notify={notify} conversions={conversions} /> : name === 'convert' ? <ConvertScreen navigate={navigate} notify={notify} draft={draft} onDraftChange={setDraft} /> : <ConfirmationScreen navigate={navigate} notify={notify} draft={draft} onConfirmed={record => setConversions(list => [record, ...list])} />}
         </div>;
       })}
+      {/* Like iOS, the status bar and home indicator stay put while screens push: each screen's
+          own copy hides and this one sits above both layers until the push ends. */}
+      {pushing ? <div className="push-chrome"><StatusBar /><HomeIndicator /></div> : null}
       {toast ? <div className="toast" role="status">{toast}</div> : null}
     </div></div></main>
     {import.meta.env.DEV && !clean ? <DataToggle /> : null}
