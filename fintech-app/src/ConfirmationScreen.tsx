@@ -1,7 +1,7 @@
 import { useCallback, useRef, useState } from 'react';
 import SuccessSheet from './SuccessSheet';
 import { currencyOf, money, quote, tokenArt } from './conversion';
-import type { ConvertDraft } from './conversion';
+import type { ConversionRecord, ConvertDraft } from './conversion';
 import { exchange } from './data';
 import type { Navigation, Notify } from './navigation';
 import { AssetImage, Avatar, ConversionTokens, HomeIndicator, StatusBar } from './ui';
@@ -26,11 +26,18 @@ function review(draft: ConvertDraft) {
   };
 }
 
-export default function ConfirmationScreen({ navigate, draft }: { navigate: Navigation; notify: Notify; draft: ConvertDraft }) {
+export default function ConfirmationScreen({ navigate, draft, onConfirmed }: { navigate: Navigation; notify: Notify; draft: ConvertDraft; onConfirmed: (record: ConversionRecord) => void }) {
   const screen = useRef<HTMLElement>(null);
   const [done, setDone] = useState(false);
   const closeSuccess = useCallback((open: boolean) => setDone(open), []);
   const details = review(draft);
+  // Only a real conversion (source and amount chosen) is added to the home Activity card.
+  function confirm() {
+    const cents = Number(draft.amount || 0);
+    const live = draft.source && cents ? quote(cents, draft.source, draft.target) : null;
+    if (draft.source && live?.received != null) onConfirmed({ id: Date.now(), from: draft.source.ticker, to: draft.target.ticker, paid: cents, received: live.received, at: new Date() });
+    setDone(true);
+  }
   // 5817:28761 replaces the blurred art of 5799:26118 with the flat Convert background.
   return <section ref={screen} className="screen confirmation-screen" aria-label="Confirm conversion" data-node-id="5817:28761"><StatusBar />
     <header className="confirmation-navigation"><button className="back-button glass-button" aria-label="Back to convert" onClick={() => navigate('convert')}><AssetImage name="back" /></button><button className="cancel-button glass-button" onClick={() => navigate('home')}>Cancel</button></header>
@@ -42,7 +49,7 @@ export default function ConfirmationScreen({ navigate, draft }: { navigate: Navi
       <div><dt>Convertion rate</dt><dd>{details.rate}</dd></div>
       <div><dt>From account</dt><dd><Avatar size={16} />{details.account}</dd></div>
     </dl>
-    <div className="confirmation-dock"><div className="dock-spacer" /><div className="confirm-button-container"><button className="confirm-button press" aria-haspopup="dialog" onClick={() => setDone(true)}>Confirm</button></div><div className="dock-safe-area" /></div>
+    <div className="confirmation-dock"><div className="dock-spacer" /><div className="confirm-button-container"><button className="confirm-button press" aria-haspopup="dialog" onClick={confirm}>Confirm</button></div><div className="dock-safe-area" /></div>
     <HomeIndicator />
     <SuccessSheet open={done} onOpenChange={closeSuccess} onClosed={() => navigate('home')} paid={details.paid} received={details.got} container={screen} />
   </section>;

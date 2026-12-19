@@ -317,3 +317,8 @@ img { display: block; user-select: none; }
 .success-text { margin: 0; font-family: 'SF Pro Rounded', ui-rounded, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 16px; line-height: 21px; font-weight: 600; text-align: center; color: var(--ink); }
 .success-text em { font-style: normal; color: var(--success); white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .success-sheet { transition-property: opacity; } .success-sheet[data-starting-style], .success-sheet[data-ending-style] { transform: none; opacity: 0; } }
+/* A conversion just confirmed slides into the Activity card once, after the success sheet. */
+@keyframes activity-in { from { opacity: 0; transform: translateY(-6px); } }
+.activity-row.is-new { animation: activity-in 400ms cubic-bezier(.23,1,.32,1) 200ms both; }
+.conversion-tokens > .asset, .activity-usdt .asset { border-radius: 50%; }
+@media (prefers-reduced-motion: reduce) { .activity-row.is-new { animation: none; } }

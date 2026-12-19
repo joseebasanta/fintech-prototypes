@@ -4,6 +4,7 @@ import HomeScreen from './HomeScreen';
 import ConfirmationScreen from './ConfirmationScreen';
 import ConvertScreen from './ConvertScreen';
 import { emptyDraft } from './conversion';
+import type { ConversionRecord } from './conversion';
 import { designLinks } from './data';
 import { screenFromHash, screens } from './navigation';
 import type { Screen } from './navigation';
@@ -13,6 +14,7 @@ export default function App() {
   const [homeVisit, setHomeVisit] = useState(0);
   const [toast, setToast] = useState('');
   const [draft, setDraft] = useState(emptyDraft);
+  const [conversions, setConversions] = useState<ConversionRecord[]>([]);
   const [actualSize, setActualSize] = useState(false);
   const [viewport, setViewport] = useState({ width: innerWidth, height: innerHeight });
   const toastTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -31,7 +33,7 @@ export default function App() {
   return <div className={`prototype-workspace${clean ? ' clean-view' : ''}`}>
     <header className="viewer-toolbar"><div className="viewer-brand"><span className="brand-mark">f.</span><span>Fintech <span className="viewer-label">/ Prototipo</span></span></div><nav className="screen-switcher" aria-label="Pantallas del prototipo">{(Object.keys(screens) as Screen[]).map(key => <button key={key} aria-pressed={screen === key} onClick={() => navigate(key)}>{screens[key].title}</button>)}</nav><a className="figma-link" href={designLinks[screen]} target="_blank" rel="noreferrer">Ver Figma <span aria-hidden="true">↗</span></a></header>
     <main className="prototype-stage"><div className="phone-viewport" style={{ width: 375 * scale, height: 812 * scale }}><div className="phone" style={{ '--preview-scale': scale } as CSSProperties}>
-      {screen === 'home' ? <HomeScreen key={homeVisit} navigate={navigate} notify={notify} /> : screen === 'convert' ? <ConvertScreen navigate={navigate} notify={notify} draft={draft} onDraftChange={setDraft} /> : <ConfirmationScreen navigate={navigate} notify={notify} draft={draft} />}
+      {screen === 'home' ? <HomeScreen key={homeVisit} navigate={navigate} notify={notify} conversions={conversions} /> : screen === 'convert' ? <ConvertScreen navigate={navigate} notify={notify} draft={draft} onDraftChange={setDraft} /> : <ConfirmationScreen navigate={navigate} notify={notify} draft={draft} onConfirmed={record => setConversions(list => [record, ...list])} />}
       {toast ? <div className="toast" role="status">{toast}</div> : null}
     </div></div></main>
     <footer className="viewer-footer"><span>375 × 812 <span className="footer-dot">·</span> {screens[screen].title}</span><button aria-pressed={actualSize} onClick={() => setActualSize(value => !value)}>{actualSize ? 'Ajustar a ventana' : `${Math.round(scale * 100)}% · Tamaño real`}</button><span>Prototipo interactivo</span></footer>

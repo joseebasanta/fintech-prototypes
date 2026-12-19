@@ -22,10 +22,15 @@ export function quote(cents: number, source: SourceAsset | null, target: Token) 
 }
 
 // Token art by ticker: the Figma icons where the frames have them, the 40px list icons otherwise.
-export const tokenArt: Record<string, { small: Asset; large: Asset }> = {
-  USDC: { small: 'smallUsdc', large: 'usdc' },
-  USDT: { small: 'smallUsdt', large: 'usdt' },
-  PYUSD: { small: 'pyusd40', large: 'pyusd40' },
-  EURC: { small: 'eurc40', large: 'eurc40' },
-  DAI: { small: 'dai40', large: 'dai40' },
+export const tokenArt: Record<string, { small: Asset; large: Asset; activity: Asset }> = {
+  USDC: { small: 'smallUsdc', large: 'usdc', activity: 'activityUsdc' },
+  USDT: { small: 'smallUsdt', large: 'usdt', activity: 'activityUsdt' },
+  PYUSD: { small: 'pyusd40', large: 'pyusd40', activity: 'pyusd40' },
+  EURC: { small: 'eurc40', large: 'eurc40', activity: 'eurc40' },
+  DAI: { small: 'dai40', large: 'dai40', activity: 'dai40' },
 };
+
+// A confirmed conversion, shown at the top of the home Activity card. Prototype only:
+// it lives in memory and balances are not touched.
+export type ConversionRecord = { id: number; from: string; to: string; paid: number; received: number; at: Date };
+export const activityTime = (at: Date) => `Today, ${at.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}`;
