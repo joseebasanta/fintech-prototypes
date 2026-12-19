@@ -46,7 +46,7 @@ export function EdgeBlur() { return <div className="edge-blur" aria-hidden="true
 export function Avatar({ size }: { size: number }) {
   return <span className="avatar-image" style={{ width: size, height: size }}><AssetImage name="avatar" width={size} /><AssetImage name="avatarOverlay" width={size} /></span>;
 }
-export function ConversionTokens({ large = false }: { large?: boolean }) {
-  return large ? <div className="conversion-tokens-large"><AssetImage name="usdc" width={64} /><AssetImage name="usdt" width={64} /></div> :
+export function ConversionTokens({ large = false, tokens = ['usdc', 'usdt'] }: { large?: boolean; tokens?: [Asset, Asset] }) {
+  return large ? <div className="conversion-tokens-large"><AssetImage name={tokens[0]} width={64} /><AssetImage name={tokens[1]} width={64} /></div> :
     <span className="conversion-tokens"><AssetImage name="activityUsdc" width={34} /><span className="activity-usdt"><AssetImage name="activityUsdt" width={32.64} /></span></span>;
 }

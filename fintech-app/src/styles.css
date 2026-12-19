@@ -298,3 +298,4 @@ img { display: block; user-select: none; }
 .rate-line { position: absolute; left: 0; top: 56.5px; }
 .rate-dot { position: absolute; left: 257px; top: 212px; border-radius: 50%; } /* Chromium dilates the spread shadow with a square kernel; the clip restores the round 9px halo. */
 .rate-x { height: 24px; padding: 0 4px; display: flex; justify-content: space-between; }
+.conversion-tokens-large .asset, .confirmation-details dd > .asset { border-radius: 50%; }

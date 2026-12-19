@@ -7,8 +7,8 @@ export const pots = [
 ];
 export const exchange = {
   title: 'Confirm convertion of USDC to USDT',
-  fromLabel: 'Convert USDC', from: '$99.52',
-  toLabel: 'Recive USDT', to: '$100.34',
+  from: '$99.52',
+  to: '$100.34',
   fees: '$0.22', rate: '0.9988', account: 'Every day',
 };
 // Convert, step 1: source account not chosen yet. Amounts are the Figma placeholders.

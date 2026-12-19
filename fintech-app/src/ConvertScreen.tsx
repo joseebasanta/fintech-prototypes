@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
+import type { Dispatch, SetStateAction } from 'react';
 import AssetSheet from './AssetSheet';
 import DestinationModal from './DestinationModal';
 import FeeSheet from './FeeSheet';
 import RateSheet from './RateSheet';
 import Numpad from './Numpad';
-import { conversionPricing, convertForm, defaultTarget } from './data';
+import { convertForm } from './data';
 import type { SourceAsset, Token } from './data';
+import { currencyOf, money, quote } from './conversion';
+import type { ConvertDraft } from './conversion';
 import type { Navigation, Notify } from './navigation';
 import { AssetImage, HomeIndicator, StatusBar } from './ui';
 import type { Asset } from './ui';
@@ -17,27 +20,15 @@ const sourceBalance = (asset: SourceAsset) => `${asset.balance.replace(/^[^\d]+/
 
 // The pad has no decimal key, so digits fill from the cents: 1, 0, 0, 0, 0 → $100.00.
 const maxDigits = 9;
-const money = (symbol: string, cents: number) => `${symbol}${Math.floor(cents / 100).toLocaleString('en-US')}.${String(cents % 100).padStart(2, '0')}`;
-const currencyOf = (asset: SourceAsset | null) => asset?.balance.match(/^[^\d]+/)?.[0] ?? '$';
 
-// Fee and total come off the source amount; the target receives total × rate. All in whole cents.
-function quote(cents: number, source: SourceAsset | null, target: Token) {
-  const { feeRate, feeParts, usdPrice } = conversionPricing;
-  const rate = source ? usdPrice[source.ticker] / usdPrice[target.ticker] : null;
-  const fee = Math.round(cents * feeRate);
-  const total = cents - fee;
-  const parts = feeParts.map(part => ({ label: part.label, cents: Math.round(cents * part.rate) }));
-  const partsTotal = parts.reduce((sum, part) => sum + part.cents, 0);
-  return { rate, fee, total, parts, partsTotal, received: rate === null ? null : Math.round(total * rate) };
-}
-
-export default function ConvertScreen({ navigate, notify }: { navigate: Navigation; notify: Notify }) {
+export default function ConvertScreen({ navigate, draft, onDraftChange }: { navigate: Navigation; notify: Notify; draft: ConvertDraft; onDraftChange: Dispatch<SetStateAction<ConvertDraft>> }) {
   const screen = useRef<HTMLElement>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
-  const [source, setSource] = useState<SourceAsset | null>(null);
   const [targetOpen, setTargetOpen] = useState(false);
-  const [target, setTarget] = useState<Token>(defaultTarget);
-  const [amount, setAmount] = useState('');
+  const { source, target, amount } = draft;
+  const setSource = (next: SourceAsset) => onDraftChange(current => ({ ...current, source: next }));
+  const setTarget = (next: Token) => onDraftChange(current => ({ ...current, target: next }));
+  const setAmount = (change: (value: string) => string) => onDraftChange(current => ({ ...current, amount: change(current.amount) }));
   const [keypadOpen, setKeypadOpen] = useState(false);
   const [feesOpen, setFeesOpen] = useState(false);
   const [rateOpen, setRateOpen] = useState(false);
