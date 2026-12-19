@@ -1,4 +1,7 @@
+import { useRef, useState } from 'react';
+import AssetSheet from './AssetSheet';
 import { convertForm } from './data';
+import type { SourceAsset } from './data';
 import type { Navigation, Notify } from './navigation';
 import { AssetImage, HomeIndicator, StatusBar } from './ui';
 import type { Asset } from './ui';
@@ -6,12 +9,19 @@ import type { Asset } from './ui';
 const feeIcons: Record<(typeof convertForm.lines)[number]['icon'], Asset> = { subtract: 'feeSubtract', equal: 'feeEqual', multiply: 'feeMultiply' };
 
 export default function ConvertScreen({ navigate, notify }: { navigate: Navigation; notify: Notify }) {
-  const pickAsset = () => notify('The asset picker will be added when its design is ready.');
-  return <section className="screen convert-screen" aria-label="Convert" data-node-id="5817:26946"><StatusBar />
+  const screen = useRef<HTMLElement>(null);
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const [, setSource] = useState<SourceAsset | null>(null);
+  const pickTarget = () => notify('The receive-token picker will be added when its design is ready.');
+  function selectSource(asset: SourceAsset) {
+    setSource(asset); setSheetOpen(false);
+    notify(`${asset.account} · ${asset.name} selected. The filled card will be added when its design is ready.`);
+  }
+  return <section ref={screen} className="screen convert-screen" aria-label="Convert" data-node-id="5817:26946"><StatusBar />
     <header className="convert-navigation" data-node-id="5817:26950"><button className="back-button glass-button press" aria-label="Back to home" onClick={() => navigate('home')}><AssetImage name="back" /></button><h1>Convert</h1></header>
 
     <section className="convert-card white-card convert-source" aria-label="Convert from" data-node-id="5817:26947">
-      <button className="convert-account press" onClick={pickAsset}>
+      <button className="convert-account press" aria-haspopup="dialog" aria-expanded={sheetOpen} onClick={() => setSheetOpen(true)}>
         <span className="convert-account-icon"><AssetImage name="addLine" width={20} /></span>
         <span className="convert-account-copy"><strong>{convertForm.sourceLabel}</strong><span>{convertForm.sourcePlaceholder}</span></span>
         <span className="convert-chevron"><AssetImage name="chevron" width={20} /></span>
@@ -30,11 +40,12 @@ export default function ConvertScreen({ navigate, notify }: { navigate: Navigati
     </li>)}</ul>
 
     <section className="convert-card white-card convert-target" aria-label="Convert to" data-node-id="5817:26949">
-      <div className="convert-target-row"><h2>{convertForm.targetLabel}</h2><button className="token-select press" aria-label={`Receive token: ${convertForm.targetToken}`} onClick={pickAsset}><AssetImage name="tetherUsdt" width={20} /><span>{convertForm.targetToken}</span><AssetImage name="chevron" width={20} /></button></div>
+      <div className="convert-target-row"><h2>{convertForm.targetLabel}</h2><button className="token-select press" aria-label={`Receive token: ${convertForm.targetToken}`} onClick={pickTarget}><AssetImage name="tetherUsdt" width={20} /><span>{convertForm.targetToken}</span><AssetImage name="chevron" width={20} /></button></div>
       <p className="convert-amount">{convertForm.amountPlaceholder}</p>
     </section>
 
     <div className="convert-dock" data-node-id="5817:26952"><div className="dock-spacer" /><div className="confirm-button-container"><button className="confirm-button press" onClick={() => navigate('confirmation')}>Continue</button></div><div className="dock-safe-area" /></div>
     <HomeIndicator />
+    <AssetSheet open={sheetOpen} onOpenChange={setSheetOpen} onSelect={selectSource} container={screen} />
   </section>;
 }
