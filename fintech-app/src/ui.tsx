@@ -18,6 +18,9 @@ export const assets = {
   feeSubtract: 'b6ac6.svg', feeEqual: 'd34a1.svg', feeMultiply: '64c50.svg',
   tetherUsdt: 'eff80.svg',
   // Convert, step 1 modal (node 5826:30877)
+  // Convert, destination modal (node 5826:32220)
+  dai40: '0396f.png', search: '24ab7.svg', modalDivider: '66618.svg', tokenDivider: '55181.svg',
+  keyboardEmoji: 'ca8b5.svg', keyboardMic: '4c9ca.svg',
   closeLarge: 'ba507.svg', sheetDivider: 'f9910.svg', listDivider: '5152c.svg',
   user6: '76839.svg', usdc40: '2f31a.svg', usdt40: 'b9adf.svg', pyusd40: 'cd4c3.png', eurc40: '56e3f.png',
 } as const;

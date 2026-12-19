@@ -15,7 +15,7 @@ export const exchange = {
 export const convertForm = {
   sourceLabel: 'Account', sourcePlaceholder: 'Choose Asset',
   amountPlaceholder: '$100.00',
-  targetLabel: 'Convert to', targetToken: 'USDT',
+  targetLabel: 'Convert to',
   lines: [
     { icon: 'subtract', value: '$0.50', label: 'Conversion fee', link: 'fee', info: 'Conversion fee details will be added when their design is ready.' },
     { icon: 'equal', value: '$99.95', label: 'Total amount to convert', link: '', info: '' },
@@ -36,9 +36,19 @@ export const sourceAccounts = [
   ] },
 ] as const;
 export type SourceAsset = (typeof sourceAccounts)[number]['assets'][number] & { account: string };
+// Convert, destination modal (5826:32220): tokens the user can convert to. USDT is the card's default.
+export type Token = { id: string; name: string; ticker: string; icon: 'tetherUsdt' | 'usdc40' | 'pyusd40' | 'eurc40' | 'dai40' };
+export const defaultTarget: Token = { id: 'usdt', name: 'Tether', ticker: 'USDT', icon: 'tetherUsdt' };
+export const destinationTokens: Token[] = [
+  { id: 'usdc', name: 'USDC', ticker: 'USDC', icon: 'usdc40' },
+  { id: 'pyusd', name: 'PayPal USD', ticker: 'PYUSD', icon: 'pyusd40' },
+  { id: 'eurc', name: 'EURC', ticker: 'EURC', icon: 'eurc40' },
+  { id: 'dai', name: 'DAI', ticker: 'DAI', icon: 'dai40' },
+];
 export const designLinks = {
   home: 'https://www.figma.com/design/QX0nd3vScvln0yTmSlPIoL/01.-Porfolio?node-id=5799-26052',
   convert: 'https://www.figma.com/design/QX0nd3vScvln0yTmSlPIoL/01.-Porfolio?node-id=5817-26946',
   convertSheet: 'https://www.figma.com/design/QX0nd3vScvln0yTmSlPIoL/01.-Porfolio?node-id=5826-30877',
+  convertToModal: 'https://www.figma.com/design/QX0nd3vScvln0yTmSlPIoL/01.-Porfolio?node-id=5826-32220',
   confirmation: 'https://www.figma.com/design/QX0nd3vScvln0yTmSlPIoL/01.-Porfolio?node-id=5799-26118',
 };

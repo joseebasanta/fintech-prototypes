@@ -1,7 +1,8 @@
 import { useRef, useState } from 'react';
 import AssetSheet from './AssetSheet';
-import { convertForm } from './data';
-import type { SourceAsset } from './data';
+import DestinationModal from './DestinationModal';
+import { convertForm, defaultTarget } from './data';
+import type { SourceAsset, Token } from './data';
 import type { Navigation, Notify } from './navigation';
 import { AssetImage, HomeIndicator, StatusBar } from './ui';
 import type { Asset } from './ui';
@@ -15,8 +16,10 @@ export default function ConvertScreen({ navigate, notify }: { navigate: Navigati
   const screen = useRef<HTMLElement>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [source, setSource] = useState<SourceAsset | null>(null);
-  const pickTarget = () => notify('The receive-token picker will be added when its design is ready.');
+  const [targetOpen, setTargetOpen] = useState(false);
+  const [target, setTarget] = useState<Token>(defaultTarget);
   function selectSource(asset: SourceAsset) { setSource(asset); setSheetOpen(false); }
+  function selectTarget(token: Token) { setTarget(token); setTargetOpen(false); }
   // 5817:26946 (nothing chosen) and 5817:26953 (source selected) are two states of one screen.
   return <section ref={screen} className={`screen convert-screen${source ? ' has-source' : ''}`} aria-label="Convert" data-node-id={source ? '5817:26953' : '5817:26946'}><StatusBar />
     <header className="convert-navigation" data-node-id="5817:26950"><button className="back-button glass-button press" aria-label="Back to home" onClick={() => navigate('home')}><AssetImage name="back" /></button><h1>Convert</h1></header>
@@ -43,12 +46,16 @@ export default function ConvertScreen({ navigate, notify }: { navigate: Navigati
     </li>)}</ul>
 
     <section className="convert-card white-card convert-target" aria-label="Convert to" data-node-id="5817:26949">
-      <div className="convert-target-row"><h2>{convertForm.targetLabel}</h2><button className="token-select press" aria-label={`Receive token: ${convertForm.targetToken}`} onClick={pickTarget}><AssetImage name="tetherUsdt" width={20} /><span>{convertForm.targetToken}</span><AssetImage name="chevron" width={20} /></button></div>
+      <button className="convert-target-row" aria-haspopup="dialog" aria-expanded={targetOpen} aria-label={`${convertForm.targetLabel}: ${target.ticker}. Change token`} onClick={() => setTargetOpen(true)}>
+        <span className="convert-target-label">{convertForm.targetLabel}</span>
+        <span className="token-select"><AssetImage name={target.icon} width={20} className="token-select-icon" /><span>{target.ticker}</span><AssetImage name="chevron" width={20} /></span>
+      </button>
       <p className="convert-amount">{convertForm.amountPlaceholder}</p>
     </section>
 
     <div className="convert-dock" data-node-id="5817:26952"><div className="dock-spacer" /><div className="confirm-button-container"><button className="confirm-button press" onClick={() => navigate('confirmation')}>Continue</button></div><div className="dock-safe-area" /></div>
     <HomeIndicator />
     <AssetSheet open={sheetOpen} onOpenChange={setSheetOpen} onSelect={selectSource} container={screen} />
+    <DestinationModal open={targetOpen} onOpenChange={setTargetOpen} onSelect={selectTarget} container={screen} />
   </section>;
 }
