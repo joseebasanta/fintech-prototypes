@@ -221,18 +221,21 @@ img { display: block; user-select: none; }
 .dest-popup { --ease-drawer: cubic-bezier(.32,.72,0,1); position: absolute; inset: 0; z-index: 21; pointer-events: none; outline: none; transition: opacity 250ms var(--ease-out); }
 .dest-popup[data-starting-style], .dest-popup[data-ending-style] { opacity: 0; }
 .dest-popup > * { pointer-events: auto; }
-.dest-card { position: absolute; left: 16px; top: 83px; width: 343px; height: 392px; border-radius: 32px; overflow: hidden; background: #f5f5f5e6; backdrop-filter: blur(40px) saturate(1.4); box-shadow: 0 8px 40px #0000001f; transform-origin: 50% 40%; transition: transform 250ms var(--ease-out); }
+.dest-card { position: absolute; left: 16px; top: 83px; width: 343px; height: 392px; border-radius: 32px; overflow: hidden; background: #f5f5f5e6; backdrop-filter: blur(40px) saturate(1.4); box-shadow: 0 8px 40px #0000001f; transform-origin: 50% 40%; transition: transform 250ms var(--ease-out); display: flex; flex-direction: column; }
 .dest-popup[data-starting-style] .dest-card, .dest-popup[data-ending-style] .dest-card { transform: scale(.96); }
+.dest-card > :not(.dest-content) { flex: none; }
 .dest-divider { width: 343px; height: 1px; margin-top: -1px; }
-.dest-content { padding: 16px 16px 0; }
-.dest-search { position: relative; display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 16px; border-radius: 296px; background: #ffffffb3; box-shadow: 0 8px 40px #00000012, inset .7px 1px .5px #ffffffcc; cursor: text; }
+.dest-content { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 16px 16px 0; }
+.dest-search { position: relative; display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 16px; flex: none; border-radius: 296px; background: #ffffffb3; box-shadow: 0 8px 40px #00000012, inset .7px 1px .5px #ffffffcc; cursor: text; }
 .dest-search input { flex: 1; min-width: 0; height: 100%; border: 0; outline: none; background: none; padding: 0; font: inherit; font-size: 14px; line-height: 20px; letter-spacing: .28px; color: var(--ink); caret-color: var(--blue); }
 /* The field uses inputMode="none" (the in-app keyboard types into it), so iOS has no reason to
    zoom; 16px on touch is the safety net if that ever changes. Desktop keeps Figma's 14px. */
 @media (pointer: coarse) { .dest-search input { font-size: 16px; } }
 .dest-search input::placeholder { color: #a3a3a3; opacity: 1; }
 .dest-search input::-webkit-search-cancel-button { display: none; }
-.dest-list { margin: 12px 0 0; padding: 0; list-style: none; }
+/* More tokens than fit: the list scrolls inside the card; the cut-off last row and a short fade show there is more. */
+.dest-list { flex: 1; min-height: 0; margin: 12px 0 0; padding: 0 0 12px; list-style: none; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; -webkit-mask: linear-gradient(#000 calc(100% - 24px), #0000); mask: linear-gradient(#000 calc(100% - 24px), #0000); }
+.dest-list::-webkit-scrollbar { display: none; }
 .dest-list .sheet-asset { height: 56px; }
 .dest-token-divider { width: 283px; height: 1px; margin: -1px auto 0; }
 .dest-empty { padding: 18px 8px; font-size: 14px; line-height: 20px; letter-spacing: .28px; color: var(--muted); text-align: center; }

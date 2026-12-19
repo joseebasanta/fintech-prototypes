@@ -75,10 +75,12 @@ export const dataMode: DataMode = import.meta.env.DEV && dataModes.includes(requ
 const oneAccount: SourceAccount[] = [{ account: 'Every Day', assets: [{ id: 'one-usdc', name: 'USDC', ticker: 'USDC', icon: 'usdc40', balance: '$520.83' }] }];
 const fixtures: Record<DataMode, SourceAccount[]> = { demo: demoAccounts, worst: worstAccounts, empty: [], one: oneAccount };
 export const sourceAccounts = fixtures[dataMode];
-// Convert, destination modal (5826:32220): tokens the user can convert to. USDT is the card's default.
-export type Token = { id: string; name: string; ticker: string; symbol: '$' | '€'; icon: 'tetherUsdt' | 'usdc40' | 'pyusd40' | 'eurc40' | 'dai40' };
+// Convert, destination modal (5826:32220): tokens the user can convert to. USDT is the card's default and is listed first
+// (not in the Figma frame; added so the user can pick it back).
+export type Token = { id: string; name: string; ticker: string; symbol: '$' | '€'; icon: 'tetherUsdt' | 'usdt40' | 'usdc40' | 'pyusd40' | 'eurc40' | 'dai40' };
 export const defaultTarget: Token = { id: 'usdt', name: 'Tether', ticker: 'USDT', symbol: '$', icon: 'tetherUsdt' };
 const demoTokens: Token[] = [
+  { id: 'usdt', name: 'Tether', ticker: 'USDT', symbol: '$', icon: 'usdt40' },
   { id: 'usdc', name: 'USDC', ticker: 'USDC', symbol: '$', icon: 'usdc40' },
   { id: 'pyusd', name: 'PayPal USD', ticker: 'PYUSD', symbol: '$', icon: 'pyusd40' },
   { id: 'eurc', name: 'EURC', ticker: 'EURC', symbol: '€', icon: 'eurc40' },
