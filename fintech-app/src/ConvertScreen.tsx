@@ -32,6 +32,9 @@ export default function ConvertScreen({ navigate, draft, onDraftChange }: { navi
   const setTarget = (next: Token) => onDraftChange(current => ({ ...current, target: next }));
   const setAmount = (change: (value: string) => string) => onDraftChange(current => ({ ...current, amount: change(current.amount) }));
   const [keypadOpen, setKeypadOpen] = useState(false);
+  // Choices made on this visit fade in (swap-in); what the screen opened with doesn't animate.
+  const opened = useRef({ source, target });
+  const swapped = (changed: boolean) => changed ? 'swap-in' : undefined;
   const [feesOpen, setFeesOpen] = useState(false);
   const [rateOpen, setRateOpen] = useState(false);
   const amountButton = useRef<HTMLButtonElement>(null);
@@ -88,7 +91,7 @@ export default function ConvertScreen({ navigate, draft, onDraftChange }: { navi
     <section className="convert-card white-card convert-source" aria-label="Convert from" data-node-id="5817:26947">
       <button className="convert-account press" aria-haspopup="dialog" aria-expanded={sheetOpen} onClick={() => setSheetOpen(true)}>
         <span className="convert-account-icon">{source ? <AssetImage name="user6" width={20} /> : <AssetImage name="addLine" width={20} />}</span>
-        <span className="convert-account-copy">{source
+        <span key={source ? `${source.account}-${source.id}` : 'empty'} className={['convert-account-copy', swapped(source !== opened.current.source)].filter(Boolean).join(' ')}>{source
           ? <><strong>{source.account}</strong><span className={overBalance ? 'is-error' : undefined} aria-live="polite">{overBalance ? `Only ${sourceBalance(source)} available` : sourceBalance(source)}</span></>
           : <><strong>{convertForm.sourceLabel}</strong><span>{convertForm.sourcePlaceholder}</span></>}</span>
         <span className="convert-chevron"><AssetImage name="chevron" width={20} /></span>
@@ -109,7 +112,7 @@ export default function ConvertScreen({ navigate, draft, onDraftChange }: { navi
     <section className="convert-card white-card convert-target" aria-label="Convert to" data-node-id="5817:26949">
       <button className="convert-target-row" aria-haspopup="dialog" aria-expanded={targetOpen} aria-label={`${convertForm.targetLabel}: ${target.ticker}. Change token`} onClick={() => setTargetOpen(true)}>
         <span className="convert-target-label">{convertForm.targetLabel}</span>
-        <span className="token-select"><AssetImage name={target.icon} width={20} className="token-select-icon" /><span>{target.ticker}</span><AssetImage name="chevron" width={20} /></span>
+        <span className="token-select"><AssetImage key={`${target.id}-icon`} name={target.icon} width={20} className={['token-select-icon', swapped(target !== opened.current.target)].filter(Boolean).join(' ')} /><span key={target.id} className={swapped(target !== opened.current.target)}>{target.ticker}</span><AssetImage name="chevron" width={20} /></span>
       </button>
       <p className={`convert-amount${received ? ' filled' : ''}`} aria-label={`You receive: ${received ? `${received} ${target.ticker}` : 'not calculated yet'}`}>{received ?? convertForm.amountPlaceholder}</p>
     </section>

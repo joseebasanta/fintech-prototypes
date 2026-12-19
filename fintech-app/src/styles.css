@@ -3,6 +3,7 @@
   color: #171717; background: #e9eeec; font-synthesis: none; -webkit-font-smoothing: antialiased;
   --blue: #335cff; --blue-light: #ebf1ff; --surface: #f7f7f7; --line: #ebebeb;
   --muted: #5c5c5c; --success: #1fc16b; --ink: #171717;
+  --ease-out: cubic-bezier(.23,1,.32,1); --ease-drawer: cubic-bezier(.32,.72,0,1);
 }
 * { box-sizing: border-box; }
 /* Phone baseline: no gray tap flash, no landscape font inflation, no pull-to-refresh or
@@ -144,8 +145,10 @@ img { display: block; user-select: none; }
 .confirm-button { width: 343px; height: 56px; border-radius: 1000px; background: var(--blue); box-shadow: 0 8px 40px #0000001f; font-size: 18px; line-height: 24px; font-weight: 510; letter-spacing: -.27px; color: white; }
 .dock-safe-area { height: 34px; }
 .convert-screen { background: #f2f4f8; --ease-out: cubic-bezier(.23,1,.32,1); }
-.press { transition: transform 160ms var(--ease-out); }
-.press:active { opacity: 1; transform: scale(.97); }
+.press, .quick-action, .tab, .activity-row, .pot-tile, .confirmation-navigation .back-button { transition: transform 160ms var(--ease-out); }
+.press:active, .quick-action:active, .tab:active, .pot-tile:active, .confirmation-navigation .back-button:active { opacity: 1; transform: scale(.97); }
+/* Wide rows scale less, so their edges don't visibly pull in. */
+.activity-row:active { opacity: 1; transform: scale(.985); }
 .convert-navigation { position: absolute; left: 0; top: 44px; width: 375px; height: 48px; }
 .convert-navigation .back-button { position: absolute; left: 19px; top: 2px; }
 .convert-navigation h1 { position: absolute; left: 0; right: 0; top: 12px; text-align: center; font-size: 18px; line-height: 24px; font-weight: 510; letter-spacing: .36px; pointer-events: none; }
@@ -266,7 +269,7 @@ img { display: block; user-select: none; }
 .np-delete { background: none; color: #595959; font-size: 22px; }
 .np-delete:active { background: #0000000f; }
 @media (prefers-reduced-motion: reduce) { .convert-dock, .numpad { transition: none; } }
-@media (prefers-reduced-motion: reduce) { .press { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .press, .quick-action, .tab, .activity-row, .pot-tile, .confirmation-navigation .back-button { transition: none; } }
 .toast { position: absolute; bottom: 140px; left: 24px; right: 24px; padding: 12px 16px; border-radius: 12px; background: #172656f2; color: white; z-index: 10; font-size: 13px; line-height: 18px; text-align: center; box-shadow: 0 4px 24px #0002; }
 .clean-view .viewer-toolbar, .clean-view .viewer-footer { display: none; }
 .clean-view .prototype-stage { padding: 0; }
@@ -332,10 +335,52 @@ img { display: block; user-select: none; }
 @media (prefers-reduced-motion: reduce) { .success-sheet { transition-property: opacity; } .success-sheet[data-starting-style], .success-sheet[data-ending-style] { transform: none; opacity: 0; } }
 /* A conversion just confirmed slides into the Activity card once, after the success sheet. */
 @keyframes activity-in { from { opacity: 0; transform: translateY(-6px); } }
-.activity-row.is-new { animation: activity-in 400ms cubic-bezier(.23,1,.32,1) 200ms both; }
+/* Starts as the home push settles (450ms), so the new row is the last thing to move. */
+.activity-row.is-new { animation: activity-in 400ms cubic-bezier(.23,1,.32,1) 320ms backwards; }
 .conversion-tokens > .asset, .activity-usdt .asset { border-radius: 50%; }
 @media (prefers-reduced-motion: reduce) { .activity-row.is-new { animation: none; } }
 /* break-ui test-data switch (dev only, never in the build). Plain chrome, not part of the design. */
 .data-toggle { position: fixed; left: 50%; bottom: 12px; z-index: 100; transform: translateX(-50%); display: flex; gap: 2px; padding: 3px; border-radius: 10px; background: #e4e4e7; font: 12px/1 system-ui, sans-serif; box-shadow: 0 1px 2px #0000001a; }
 .data-toggle button { padding: 6px 10px; border-radius: 7px; color: #52525b; white-space: nowrap; }
 .data-toggle button[aria-pressed="true"] { background: white; color: #18181b; box-shadow: 0 1px 2px #0000001f; }
+
+/* Screen push (App.tsx). The deeper screen is on top: it enters from the right while the one
+   below shifts 30% left and dims; back reverses. Same curve as the sheets, so a push and a sheet
+   read as one system. A layer that is already moving retargets from where it is. */
+.screen-layer { position: absolute; inset: 0; transition: transform 450ms var(--ease-drawer), opacity 450ms var(--ease-drawer); }
+.screen-layer::after { content: ''; position: absolute; inset: 0; z-index: 50; background: #0b1220; opacity: 0; pointer-events: none; transition: opacity 450ms var(--ease-drawer); }
+.screen-layer[data-place="current"] { transform: none; }
+.screen-layer[data-place="below"] { transform: translateX(-30%); }
+.screen-layer[data-place="below"]::after { opacity: .12; }
+.screen-layer[data-place="away"] { transform: translateX(100%); box-shadow: -12px 0 32px #0000001a; }
+.screen-layer[data-from="away"] { box-shadow: -12px 0 32px #0000001a; }
+@starting-style {
+  .screen-layer[data-from="away"] { transform: translateX(100%); }
+  .screen-layer[data-from="below"] { transform: translateX(-30%); }
+  .screen-layer[data-from="below"]::after { opacity: .12; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .screen-layer { transition: opacity 200ms var(--ease-out); box-shadow: none !important; }
+  .screen-layer[data-place], .screen-layer[data-from] { transform: none; }
+  .screen-layer[data-place="below"], .screen-layer[data-place="away"] { opacity: 0; }
+  .screen-layer::after { display: none; }
+  @starting-style { .screen-layer[data-from] { transform: none; opacity: 0; } }
+}
+
+/* Success moment: the sheet rises (lead, 500ms); the check lands while it is still rising, then
+   the sentence follows. Overlapping, so it reads as one gesture. Fill "backwards" holds the start
+   state through the delay without pinning the end state. */
+@keyframes success-badge-in { from { opacity: 0; transform: scale(.6); } }
+@keyframes success-text-in { from { opacity: 0; transform: translateY(6px); } }
+.success-icon { animation: success-badge-in 450ms cubic-bezier(.34,1.56,.64,1) 140ms backwards; }
+.success-text { animation: success-text-in 350ms var(--ease-out) 240ms backwards; }
+@media (prefers-reduced-motion: reduce) { .success-icon, .success-text { animation: none; } }
+
+/* A new choice in a card fades in with a slight blur, so the text swap reads as a change rather
+   than a flicker. Only after a change: the first render of the screen doesn't animate. */
+@keyframes swap-in { from { opacity: 0; filter: blur(2px); } }
+.swap-in { animation: swap-in 220ms var(--ease-out); }
+@media (prefers-reduced-motion: reduce) { .swap-in { animation-name: none; } }
+
+/* Over-balance: amount and balance line ease into red instead of snapping. */
+.convert-amount, .convert-account-copy span { transition: color 160ms var(--ease-out); }
