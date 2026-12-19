@@ -8,6 +8,7 @@ import Numpad from './Numpad';
 import { convertForm } from './data';
 import type { SourceAsset, Token } from './data';
 import { currencyOf, money, quote } from './conversion';
+import { RollingGroup, RollingMoney, RollingNumber } from './RollingNumber';
 import type { ConvertDraft } from './conversion';
 import type { Navigation, Notify } from './navigation';
 import { AssetImage, HomeIndicator, JarAvatar, StatusBar } from './ui';
@@ -22,6 +23,9 @@ const balanceCents = (asset: SourceAsset) => Math.round(Number(asset.balance.rep
 
 // The pad has no decimal key, so digits fill from the cents: 1, 0, 0, 0, 0 → $100.00.
 const maxDigits = 9;
+
+// "$100.00" → 10000: the Figma placeholders as cents, so they can roll like live values.
+const centsOf = (text: string) => Math.round(Number(text.replace(/[^\d.]/g, '')) * 100);
 
 export default function ConvertScreen({ navigate, draft, onDraftChange }: { navigate: Navigation; notify: Notify; draft: ConvertDraft; onDraftChange: Dispatch<SetStateAction<ConvertDraft>> }) {
   const screen = useRef<HTMLElement>(null);
@@ -74,10 +78,11 @@ export default function ConvertScreen({ navigate, draft, onDraftChange }: { navi
     );
   }, [overBalance]);
   // Before an amount is typed, the lines keep the frame's reference values next to the $100.00 placeholder.
+  // Each value rolls from the placeholder to the live number (and back when the amount is cleared).
   const lineValues = {
-    subtract: cents ? money(symbol, live.fee) : convertForm.lines[0].value,
-    equal: cents ? money(symbol, live.total) : convertForm.lines[1].value,
-    multiply: live.rate === null ? convertForm.lines[2].value : live.rate.toFixed(4),
+    subtract: <RollingMoney symbol={cents ? symbol : '$'} cents={cents ? live.fee : centsOf(convertForm.lines[0].value)} />,
+    equal: <RollingMoney symbol={cents ? symbol : '$'} cents={cents ? live.total : centsOf(convertForm.lines[1].value)} />,
+    multiply: <RollingNumber value={live.rate ?? Number(convertForm.lines[2].value)} decimals={4} />,
   };
   // With no amount typed, the breakdown uses the $100.00 placeholder, which gives the frame's $0.22 + $0.22 = $0.44.
   const breakdown = quote(cents || 10000, source, target);
@@ -85,7 +90,7 @@ export default function ConvertScreen({ navigate, draft, onDraftChange }: { navi
   function selectSource(asset: SourceAsset) { setSource(asset); setSheetOpen(false); }
   function selectTarget(token: Token) { setTarget(token); setTargetOpen(false); }
   // 5817:26946 (nothing chosen) and 5817:26953 (source selected) are two states of one screen.
-  return <section ref={screen} className={`screen convert-screen${source ? ' has-source' : ''}${keypadOpen ? ' has-keypad' : ''}`} aria-label="Convert" data-node-id={source ? '5817:26953' : '5817:26946'}><StatusBar />
+  return <RollingGroup><section ref={screen} className={`screen convert-screen${source ? ' has-source' : ''}${keypadOpen ? ' has-keypad' : ''}`} aria-label="Convert" data-node-id={source ? '5817:26953' : '5817:26946'}><StatusBar />
     <header className="convert-navigation" data-node-id="5817:26950"><button className="back-button glass-button press" aria-label="Back to home" onClick={() => navigate('home')}><AssetImage name="back" /></button><h1>Convert</h1></header>
 
     <section className="convert-card white-card convert-source" aria-label="Convert from" data-node-id="5817:26947">
@@ -97,7 +102,7 @@ export default function ConvertScreen({ navigate, draft, onDraftChange }: { navi
         <span className="convert-chevron"><AssetImage name="chevron" width={20} /></span>
       </button>
       <AssetImage name="divider" width={327} height={1} className="convert-divider" />
-      <button ref={amountButton} className={`convert-amount${amount ? ' filled' : ''}${overBalance ? ' is-error' : ''}`} aria-label={`Amount to convert: ${amount ? money(symbol, cents) : 'not entered'}${overBalance ? ', more than your balance' : ''}`} aria-expanded={keypadOpen} onClick={() => setKeypadOpen(true)}>{amount ? money(symbol, cents) : convertForm.amountPlaceholder}</button>
+      <button ref={amountButton} className={`convert-amount${amount ? ' filled' : ''}${overBalance ? ' is-error' : ''}`} aria-label={`Amount to convert: ${amount ? money(symbol, cents) : 'not entered'}${overBalance ? ', more than your balance' : ''}`} aria-expanded={keypadOpen} onClick={() => setKeypadOpen(true)}><RollingMoney symbol={amount ? symbol : '$'} cents={amount ? cents : centsOf(convertForm.amountPlaceholder)} /></button>
     </section>
 
     <ul className="convert-lines" data-node-id="5817:26948">{convertForm.lines.map(line => <li key={line.label}>
@@ -114,7 +119,7 @@ export default function ConvertScreen({ navigate, draft, onDraftChange }: { navi
         <span className="convert-target-label">{convertForm.targetLabel}</span>
         <span className="token-select"><AssetImage key={`${target.id}-icon`} name={target.icon} width={20} className={['token-select-icon', swapped(target !== opened.current.target)].filter(Boolean).join(' ')} /><span key={target.id} className={swapped(target !== opened.current.target)}>{target.ticker}</span><AssetImage name="chevron" width={20} /></span>
       </button>
-      <p className={`convert-amount${received ? ' filled' : ''}`} aria-label={`You receive: ${received ? `${received} ${target.ticker}` : 'not calculated yet'}`}>{received ?? convertForm.amountPlaceholder}</p>
+      <p className={`convert-amount${received ? ' filled' : ''}`} aria-label={`You receive: ${received ? `${received} ${target.ticker}` : 'not calculated yet'}`}><RollingMoney symbol={received ? target.symbol : '$'} cents={received && live.received !== null ? live.received : centsOf(convertForm.amountPlaceholder)} /></p>
     </section>
 
     <div ref={dock} className="convert-dock" data-node-id="5817:26952"><div className="dock-spacer" /><div className="confirm-button-container"><button className="confirm-button press" disabled={!ready} aria-describedby={ready ? undefined : 'convert-continue-hint'} onClick={() => { setKeypadOpen(false); navigate('confirmation'); }}>Continue</button><span id="convert-continue-hint" hidden>{overBalance ? 'The amount is more than your balance.' : 'Choose a jar and enter an amount to continue.'}</span></div><div className="dock-safe-area" /></div>
@@ -124,5 +129,5 @@ export default function ConvertScreen({ navigate, draft, onDraftChange }: { navi
     <FeeSheet open={feesOpen} onOpenChange={setFeesOpen} lines={breakdown.parts.map(part => ({ label: part.label, value: money(symbol, part.cents) }))} total={money(symbol, breakdown.partsTotal)} container={screen} />
     <RateSheet open={rateOpen} onOpenChange={setRateOpen} pair={source && live.rate !== null ? { from: source.ticker, to: target.ticker, rate: live.rate } : null} container={screen} />
     <DestinationModal open={targetOpen} onOpenChange={setTargetOpen} onSelect={selectTarget} container={screen} />
-  </section>;
+  </section></RollingGroup>;
 }
