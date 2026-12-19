@@ -153,7 +153,7 @@ img { display: block; user-select: none; }
 .convert-account-copy span { font-size: 14px; line-height: 20px; letter-spacing: .28px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .convert-chevron { width: 48px; height: 48px; flex: none; display: grid; place-items: center; }
 .convert-divider { width: 100%; height: 1px; margin-top: 3px; }
-.convert-amount { padding: 16px; text-align: center; font-size: 40px; line-height: 48px; font-weight: 590; letter-spacing: -.4px; color: #d1d1d1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.convert-amount { display: block; width: 100%; padding: 16px; text-align: center; font-size: 40px; line-height: 48px; font-weight: 590; letter-spacing: -.4px; color: #d1d1d1; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .convert-lines { position: absolute; left: 0; top: 296px; width: 375px; height: 72px; margin: 0; padding: 0 32px; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 12px; line-height: 16px; color: var(--muted); }
 .convert-lines li { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 16px; }
 .convert-line-value { display: flex; align-items: center; gap: 16px; font-weight: 510; letter-spacing: .36px; }
@@ -235,6 +235,21 @@ img { display: block; user-select: none; }
 .kb-return { flex: none; width: 92px; background: #08f; color: white; font-size: 22px; padding-bottom: 1px; }
 .kb-extras { height: 70px; display: flex; align-items: flex-start; justify-content: space-between; padding: 27px 39px 15px 36px; }
 @media (prefers-reduced-motion: reduce) { .dest-card, .keyboard { transition: none; } .dest-popup[data-starting-style] :is(.dest-card, .keyboard), .dest-popup[data-ending-style] :is(.dest-card, .keyboard) { transform: none; } }
+/* Enter source amount (5817:26960): the pad slides up and Continue rides above it on the same curve. */
+.convert-amount.filled { color: var(--ink); }
+.convert-dock { z-index: 2; transition: transform 400ms cubic-bezier(.32,.72,0,1); }
+.has-keypad .convert-dock { transform: translateY(-300px); }
+.numpad-slot { position: absolute; left: 0; bottom: 0; z-index: 2; width: 375px; pointer-events: none; }
+.numpad { width: 375px; height: 318px; padding: 24px 7.667px 76px; display: flex; flex-direction: column; gap: 6px; border-radius: 27px 27px 0 0; background: #e6e9edd9; backdrop-filter: blur(24px) saturate(1.6); user-select: none; -webkit-user-select: none; touch-action: manipulation; pointer-events: auto;
+  transform: translateY(100%); transition: transform 400ms cubic-bezier(.32,.72,0,1); }
+.has-keypad .numpad { transform: none; }
+.np-row { display: flex; gap: 6px; }
+.np-row > * { flex: 1 0 0; min-width: 0; height: 50px; }
+.np-key { border-radius: 8.5px; background: white; color: black; font-family: 'SF Compact', -apple-system, sans-serif; font-size: 23px; line-height: 28px; padding-bottom: 1px; }
+.np-key:active { opacity: 1; background: #d1d5db; }
+.np-delete { background: none; color: #595959; font-size: 22px; }
+.np-delete:active { background: #0000000f; }
+@media (prefers-reduced-motion: reduce) { .convert-dock, .numpad { transition: none; } }
 @media (prefers-reduced-motion: reduce) { .press { transition: none; } }
 .toast { position: absolute; bottom: 140px; left: 24px; right: 24px; padding: 12px 16px; border-radius: 12px; background: #172656f2; color: white; z-index: 10; font-size: 13px; line-height: 18px; text-align: center; box-shadow: 0 4px 24px #0002; }
 .clean-view .viewer-toolbar, .clean-view .viewer-footer { display: none; }

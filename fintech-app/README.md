@@ -27,6 +27,7 @@ npm run dev
 - `src/ConvertScreen.tsx`: primer paso de “Convert”: cuenta de origen sin elegir, comisiones y token de destino.
 - `src/AssetSheet.tsx`: hoja inferior “Select Asset” con los activos de cada cuenta (Base UI Drawer).
 - `src/DestinationModal.tsx` y `src/Keyboard.tsx`: modal “Convert to” con buscador, tokens y teclado (Base UI Dialog).
+- `src/Numpad.tsx`: teclado numérico para escribir el importe de origen.
 - `src/ConfirmationScreen.tsx`: revisión del intercambio y sus controles.
 - `src/ChromeCard.tsx`: composición de la tarjeta metálica con los SVG originales.
 - `src/ui.tsx`: imágenes, barra de estado, tokens, material de vidrio y desenfoque.
@@ -38,7 +39,7 @@ npm run dev
 
 ## Alcance actual y próximos flujos
 
-“Convert” y la pestaña “Exchange” abren el primer paso de Convert. Su flecha vuelve al home y “Continue” lleva a la revisión, cuya flecha regresa a Convert; “Cancel” vuelve al home. Tocar la tarjeta “Account” abre la hoja “Select Asset”; se cierra con la X, Escape, tocando el fondo o deslizándola hacia abajo. Elegir un activo cierra la hoja y la tarjeta pasa al estado seleccionado: muestra la cuenta y su saldo (por ejemplo, “Every Day · 520.83 USDC”). La tarjeta y el resto del contenido mantienen su posición (el frame de Figma los sube 16 px; se descartó a propósito). Se puede volver a abrir la hoja para cambiar el activo. Tocar la tarjeta “Convert to” abre el modal “Convert to” con buscador, lista de tokens y teclado: el teclado escribe en el buscador (también el teclado físico) y filtra la lista; elegir un token lo muestra en la tarjeta. El buscador usa `inputMode="none"` para que en el teléfono no aparezca un segundo teclado; shift, borrar y retorno se dibujan con caracteres Unicode porque en Figma son SF Symbols. “fee” y “Live exchange rate” muestran mensajes breves hasta que sus pantallas estén diseñadas; los importes son los textos de referencia del frame. La pestaña “Activity” y “See all” desplazan el home hacia los movimientos; los pots inferiores se pueden consultar desplazando la pantalla.
+“Convert” y la pestaña “Exchange” abren el primer paso de Convert. Su flecha vuelve al home y “Continue” lleva a la revisión, cuya flecha regresa a Convert; “Cancel” vuelve al home. Tocar la tarjeta “Account” abre la hoja “Select Asset”; se cierra con la X, Escape, tocando el fondo o deslizándola hacia abajo. Elegir un activo cierra la hoja y la tarjeta pasa al estado seleccionado: muestra la cuenta y su saldo (por ejemplo, “Every Day · 520.83 USDC”). La tarjeta y el resto del contenido mantienen su posición (el frame de Figma los sube 16 px; se descartó a propósito). Se puede volver a abrir la hoja para cambiar el activo. Tocar la tarjeta “Convert to” abre el modal “Convert to” con buscador, lista de tokens y teclado: el teclado escribe en el buscador (también el teclado físico) y filtra la lista; elegir un token lo muestra en la tarjeta. Tocar el importe de la tarjeta de origen abre el teclado numérico y “Continue” sube por encima de él: los dígitos entran como centavos (1, 0, 0, 0, 0 → $100.00) porque el teclado no tiene tecla decimal, ⌫ borra el último dígito y el máximo es de 9 dígitos. El teclado físico también escribe; se cierra tocando fuera, con Escape o Enter. Las comisiones y el importe de destino siguen siendo los textos de referencia y no se recalculan. El buscador usa `inputMode="none"` para que en el teléfono no aparezca un segundo teclado; shift, borrar y retorno se dibujan con caracteres Unicode porque en Figma son SF Symbols. “fee” y “Live exchange rate” muestran mensajes breves hasta que sus pantallas estén diseñadas; los importes son los textos de referencia del frame. La pestaña “Activity” y “See all” desplazan el home hacia los movimientos; los pots inferiores se pueden consultar desplazando la pantalla.
 
 “Confirm” muestra un mensaje de vista previa. No crea una operación, no modifica saldos y no presenta un resultado de éxito inventado. El siguiente paso se añadirá cuando esté diseñado. Los otros controles muestran mensajes breves mientras sus pantallas no estén disponibles.
 
@@ -51,9 +52,10 @@ Para añadir un flujo, incorporar sus pantallas a `navigation.ts`, crear los com
 - [Convert — Select source asset (Modal)](https://www.figma.com/design/QX0nd3vScvln0yTmSlPIoL/01.-Porfolio?node-id=5826-30877).
 - [Convert — Source account selected](https://www.figma.com/design/QX0nd3vScvln0yTmSlPIoL/01.-Porfolio?node-id=5817-26953).
 - [Convert — Select destination asset (Modal)](https://www.figma.com/design/QX0nd3vScvln0yTmSlPIoL/01.-Porfolio?node-id=5826-32220).
+- [Convert — Enter source amount](https://www.figma.com/design/QX0nd3vScvln0yTmSlPIoL/01.-Porfolio?node-id=5817-26960).
 - [Confirmation](https://www.figma.com/design/QX0nd3vScvln0yTmSlPIoL/01.-Porfolio?node-id=5799-26118).
 
-Se conservan los textos de los frames, incluidos “Recibe”, “Recive” y “convertion”, y sus importes de referencia. El fondo, reflejos, iconos, avatares y tokens son assets originales; las pantallas están construidas con componentes y texto editable.
+Se conservan los textos de los frames, incluidos “Recibe”, “Recive” y “convertion”, y sus importes de referencia; “Contunie” se corrige a “Continue” y la etiqueta “Rate” se mantiene como “Live exchange rate”. El fondo, reflejos, iconos, avatares y tokens son assets originales; las pantallas están construidas con componentes y texto editable.
 
 SF Pro se obtiene del sistema en dispositivos Apple; en otros sistemas se utiliza la fuente sans-serif disponible. El acabado de vidrio y el desenfoque progresivo se aproximan en CSS. La extracción de Code Connect no proporciona una dependencia para `LiquidGlassRegularSmall`; se adapta la implementación visual local ya usada en el repositorio.
 

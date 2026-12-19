@@ -1,6 +1,7 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import AssetSheet from './AssetSheet';
 import DestinationModal from './DestinationModal';
+import Numpad from './Numpad';
 import { convertForm, defaultTarget } from './data';
 import type { SourceAsset, Token } from './data';
 import type { Navigation, Notify } from './navigation';
@@ -12,16 +13,46 @@ const feeIcons: Record<(typeof convertForm.lines)[number]['icon'], Asset> = { su
 // "$520.83" + USDC → "520.83 USDC", as in the selected-state frame.
 const sourceBalance = (asset: SourceAsset) => `${asset.balance.replace(/^[^\d]+/, '')} ${asset.ticker}`;
 
+// The pad has no decimal key, so digits fill from the cents: 1, 0, 0, 0, 0 → $100.00.
+const maxDigits = 9;
+function formatCents(cents: string) {
+  const value = Number(cents);
+  return `$${Math.floor(value / 100).toLocaleString('en-US')}.${String(value % 100).padStart(2, '0')}`;
+}
+
 export default function ConvertScreen({ navigate, notify }: { navigate: Navigation; notify: Notify }) {
   const screen = useRef<HTMLElement>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [source, setSource] = useState<SourceAsset | null>(null);
   const [targetOpen, setTargetOpen] = useState(false);
   const [target, setTarget] = useState<Token>(defaultTarget);
+  const [amount, setAmount] = useState('');
+  const [keypadOpen, setKeypadOpen] = useState(false);
+  const amountButton = useRef<HTMLButtonElement>(null);
+  const keypad = useRef<HTMLDivElement>(null);
+  const dock = useRef<HTMLDivElement>(null);
+  const typeDigit = (digit: string) => setAmount(value => (value === '' && digit === '0') || value.length >= maxDigits ? value : value + digit);
+  const deleteDigit = () => setAmount(value => value.slice(0, -1));
+  // 5817:26960: while the pad is open, physical keys type too, and a tap anywhere else closes it.
+  useEffect(() => {
+    if (!keypadOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (/^\d$/.test(event.key)) typeDigit(event.key);
+      else if (event.key === 'Backspace') deleteDigit();
+      else if (event.key === 'Escape' || event.key === 'Enter') setKeypadOpen(false);
+    };
+    const onPointer = (event: globalThis.PointerEvent) => {
+      const target = event.target as Node;
+      if (![keypad, amountButton, dock].some(ref => ref.current?.contains(target))) setKeypadOpen(false);
+    };
+    addEventListener('keydown', onKey); screen.current?.addEventListener('pointerdown', onPointer);
+    const node = screen.current;
+    return () => { removeEventListener('keydown', onKey); node?.removeEventListener('pointerdown', onPointer); };
+  }, [keypadOpen]);
   function selectSource(asset: SourceAsset) { setSource(asset); setSheetOpen(false); }
   function selectTarget(token: Token) { setTarget(token); setTargetOpen(false); }
   // 5817:26946 (nothing chosen) and 5817:26953 (source selected) are two states of one screen.
-  return <section ref={screen} className={`screen convert-screen${source ? ' has-source' : ''}`} aria-label="Convert" data-node-id={source ? '5817:26953' : '5817:26946'}><StatusBar />
+  return <section ref={screen} className={`screen convert-screen${source ? ' has-source' : ''}${keypadOpen ? ' has-keypad' : ''}`} aria-label="Convert" data-node-id={source ? '5817:26953' : '5817:26946'}><StatusBar />
     <header className="convert-navigation" data-node-id="5817:26950"><button className="back-button glass-button press" aria-label="Back to home" onClick={() => navigate('home')}><AssetImage name="back" /></button><h1>Convert</h1></header>
 
     <section className="convert-card white-card convert-source" aria-label="Convert from" data-node-id="5817:26947">
@@ -33,7 +64,7 @@ export default function ConvertScreen({ navigate, notify }: { navigate: Navigati
         <span className="convert-chevron"><AssetImage name="chevron" width={20} /></span>
       </button>
       <AssetImage name="divider" width={327} height={1} className="convert-divider" />
-      <p className="convert-amount" aria-label={`Amount, placeholder ${convertForm.amountPlaceholder}`}>{convertForm.amountPlaceholder}</p>
+      <button ref={amountButton} className={`convert-amount${amount ? ' filled' : ''}`} aria-label={`Amount to convert: ${amount ? formatCents(amount) : 'not entered'}`} aria-expanded={keypadOpen} onClick={() => setKeypadOpen(true)}>{amount ? formatCents(amount) : convertForm.amountPlaceholder}</button>
     </section>
 
     <ul className="convert-lines" data-node-id="5817:26948">{convertForm.lines.map(line => <li key={line.label}>
@@ -53,7 +84,8 @@ export default function ConvertScreen({ navigate, notify }: { navigate: Navigati
       <p className="convert-amount">{convertForm.amountPlaceholder}</p>
     </section>
 
-    <div className="convert-dock" data-node-id="5817:26952"><div className="dock-spacer" /><div className="confirm-button-container"><button className="confirm-button press" onClick={() => navigate('confirmation')}>Continue</button></div><div className="dock-safe-area" /></div>
+    <div ref={dock} className="convert-dock" data-node-id="5817:26952"><div className="dock-spacer" /><div className="confirm-button-container"><button className="confirm-button press" onClick={() => { setKeypadOpen(false); navigate('confirmation'); }}>Continue</button></div><div className="dock-safe-area" /></div>
+    <div className="numpad-slot" inert={!keypadOpen}><Numpad ref={keypad} onDigit={typeDigit} onDelete={deleteDigit} /></div>
     <HomeIndicator />
     <AssetSheet open={sheetOpen} onOpenChange={setSheetOpen} onSelect={selectSource} container={screen} />
     <DestinationModal open={targetOpen} onOpenChange={setTargetOpen} onSelect={selectTarget} container={screen} />
