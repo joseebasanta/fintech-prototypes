@@ -56,6 +56,8 @@ export default function ConvertScreen({ navigate, draft, onDraftChange }: { navi
   const symbol = currencyOf(source);
   const cents = Number(amount || 0);
   const live = quote(cents, source, target);
+  // Continue needs both a source and an amount; until then it stays disabled.
+  const ready = source !== null && cents > 0;
   // Before an amount is typed, the lines keep the frame's reference values next to the $100.00 placeholder.
   const lineValues = {
     subtract: cents ? money(symbol, live.fee) : convertForm.lines[0].value,
@@ -100,7 +102,7 @@ export default function ConvertScreen({ navigate, draft, onDraftChange }: { navi
       <p className={`convert-amount${received ? ' filled' : ''}`} aria-label={`You receive: ${received ? `${received} ${target.ticker}` : 'not calculated yet'}`}>{received ?? convertForm.amountPlaceholder}</p>
     </section>
 
-    <div ref={dock} className="convert-dock" data-node-id="5817:26952"><div className="dock-spacer" /><div className="confirm-button-container"><button className="confirm-button press" onClick={() => { setKeypadOpen(false); navigate('confirmation'); }}>Continue</button></div><div className="dock-safe-area" /></div>
+    <div ref={dock} className="convert-dock" data-node-id="5817:26952"><div className="dock-spacer" /><div className="confirm-button-container"><button className="confirm-button press" disabled={!ready} aria-describedby={ready ? undefined : 'convert-continue-hint'} onClick={() => { setKeypadOpen(false); navigate('confirmation'); }}>Continue</button><span id="convert-continue-hint" hidden>Choose an account and enter an amount to continue.</span></div><div className="dock-safe-area" /></div>
     <div className="numpad-slot" inert={!keypadOpen}><Numpad ref={keypad} onDigit={typeDigit} onDelete={deleteDigit} /></div>
     <HomeIndicator />
     <AssetSheet open={sheetOpen} onOpenChange={setSheetOpen} onSelect={selectSource} container={screen} />
