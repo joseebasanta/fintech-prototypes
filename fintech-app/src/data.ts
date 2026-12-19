@@ -17,7 +17,7 @@ export const convertForm = {
   amountPlaceholder: '$100.00',
   targetLabel: 'Convert to',
   lines: [
-    { icon: 'subtract', value: '$0.50', label: 'Conversion fee', link: 'fee', info: 'Conversion fee details will be added when their design is ready.' },
+    { icon: 'subtract', value: '$0.50', label: 'Conversion fee', link: 'fee', info: '' },
     { icon: 'equal', value: '$99.95', label: 'Total amount to convert', link: '', info: '' },
     { icon: 'multiply', value: '0.9988', label: 'Live exchange rate', link: 'all', info: 'Live exchange rate details will be added when their design is ready.' },
   ],
@@ -45,10 +45,11 @@ export const destinationTokens: Token[] = [
   { id: 'eurc', name: 'EURC', ticker: 'EURC', symbol: '€', icon: 'eurc40' },
   { id: 'dai', name: 'DAI', ticker: 'DAI', symbol: '$', icon: 'dai40' },
 ];
-// Example pricing for the live calculation (not market data). The fee is a share of the amount;
-// each token has a USD price, and the rate is source price ÷ target price (USDT → USDC = 0.9988).
+// Example pricing for the live calculation (not market data). The fee is the sum of the parts in
+// the "Fees breakdown" sheet, each a share of the amount; each token has a USD price, and the
+// rate is source price ÷ target price (USDT → USDC = 0.9988).
 export const conversionPricing = {
-  feeRate: 0.005,
+  feeParts: [{ label: 'Conversion fee', rate: 0.0025 }, { label: 'Exchange provider fee', rate: 0.0025 }],
   usdPrice: { USDC: 1, USDT: 0.9988, PYUSD: 0.9997, EURC: 1.0842, DAI: 0.9999 } as Record<string, number>,
 };
 export const designLinks = {
@@ -56,5 +57,6 @@ export const designLinks = {
   convert: 'https://www.figma.com/design/QX0nd3vScvln0yTmSlPIoL/01.-Porfolio?node-id=5817-26946',
   convertSheet: 'https://www.figma.com/design/QX0nd3vScvln0yTmSlPIoL/01.-Porfolio?node-id=5826-30877',
   convertToModal: 'https://www.figma.com/design/QX0nd3vScvln0yTmSlPIoL/01.-Porfolio?node-id=5826-32220',
+  feesBreakdown: 'https://www.figma.com/design/QX0nd3vScvln0yTmSlPIoL/01.-Porfolio?node-id=5826-32898',
   confirmation: 'https://www.figma.com/design/QX0nd3vScvln0yTmSlPIoL/01.-Porfolio?node-id=5799-26118',
 };

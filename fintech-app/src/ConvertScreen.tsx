@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import AssetSheet from './AssetSheet';
 import DestinationModal from './DestinationModal';
+import FeeSheet from './FeeSheet';
 import Numpad from './Numpad';
 import { conversionPricing, convertForm, defaultTarget } from './data';
 import type { SourceAsset, Token } from './data';
@@ -20,11 +21,12 @@ const currencyOf = (asset: SourceAsset | null) => asset?.balance.match(/^[^\d]+/
 
 // Fee and total come off the source amount; the target receives total × rate. All in whole cents.
 function quote(cents: number, source: SourceAsset | null, target: Token) {
-  const { feeRate, usdPrice } = conversionPricing;
+  const { feeParts, usdPrice } = conversionPricing;
   const rate = source ? usdPrice[source.ticker] / usdPrice[target.ticker] : null;
-  const fee = Math.round(cents * feeRate);
+  const parts = feeParts.map(part => ({ label: part.label, cents: Math.round(cents * part.rate) }));
+  const fee = parts.reduce((sum, part) => sum + part.cents, 0);
   const total = cents - fee;
-  return { rate, fee, total, received: rate === null ? null : Math.round(total * rate) };
+  return { rate, parts, fee, total, received: rate === null ? null : Math.round(total * rate) };
 }
 
 export default function ConvertScreen({ navigate, notify }: { navigate: Navigation; notify: Notify }) {
@@ -35,6 +37,7 @@ export default function ConvertScreen({ navigate, notify }: { navigate: Navigati
   const [target, setTarget] = useState<Token>(defaultTarget);
   const [amount, setAmount] = useState('');
   const [keypadOpen, setKeypadOpen] = useState(false);
+  const [feesOpen, setFeesOpen] = useState(false);
   const amountButton = useRef<HTMLButtonElement>(null);
   const keypad = useRef<HTMLDivElement>(null);
   const dock = useRef<HTMLDivElement>(null);
@@ -65,6 +68,8 @@ export default function ConvertScreen({ navigate, notify }: { navigate: Navigati
     equal: cents ? money(symbol, live.total) : convertForm.lines[1].value,
     multiply: live.rate === null ? convertForm.lines[2].value : live.rate.toFixed(4),
   };
+  // The breakdown always adds up to the fee line: with no amount typed it uses the $100.00 placeholder.
+  const breakdown = quote(cents || 10000, source, target);
   const received = cents && live.received !== null ? money(target.symbol, live.received) : null;
   function selectSource(asset: SourceAsset) { setSource(asset); setSheetOpen(false); }
   function selectTarget(token: Token) { setTarget(token); setTargetOpen(false); }
@@ -89,7 +94,7 @@ export default function ConvertScreen({ navigate, notify }: { navigate: Navigati
       {line.link === 'all'
         ? <button className="convert-line-label underline" onClick={() => notify(line.info)}>{line.label}</button>
         : line.link
-          ? <span className="convert-line-label">{line.label.slice(0, -line.link.length)}<button className="underline" onClick={() => notify(line.info)}>{line.link}</button></span>
+          ? <span className="convert-line-label">{line.label.slice(0, -line.link.length)}<button className="underline" aria-haspopup="dialog" aria-expanded={feesOpen} aria-label="Conversion fee breakdown" onClick={() => { setKeypadOpen(false); setFeesOpen(true); }}>{line.link}</button></span>
           : <span className="convert-line-label">{line.label}</span>}
     </li>)}</ul>
 
@@ -105,6 +110,7 @@ export default function ConvertScreen({ navigate, notify }: { navigate: Navigati
     <div className="numpad-slot" inert={!keypadOpen}><Numpad ref={keypad} onDigit={typeDigit} onDelete={deleteDigit} /></div>
     <HomeIndicator />
     <AssetSheet open={sheetOpen} onOpenChange={setSheetOpen} onSelect={selectSource} container={screen} />
+    <FeeSheet open={feesOpen} onOpenChange={setFeesOpen} lines={breakdown.parts.map(part => ({ label: part.label, value: money(symbol, part.cents) }))} total={money(symbol, breakdown.fee)} container={screen} />
     <DestinationModal open={targetOpen} onOpenChange={setTargetOpen} onSelect={selectTarget} container={screen} />
   </section>;
 }
