@@ -303,3 +303,17 @@ img { display: block; user-select: none; }
 .convert-dock .confirm-button { transition: transform 160ms var(--ease-out), opacity 200ms var(--ease-out); }
 .convert-dock .confirm-button:disabled { opacity: .4; cursor: default; }
 .convert-dock .confirm-button:disabled:active { transform: none; }
+
+/* Conversion successful (5858:12544): a white sheet floating 34px above the bottom. */
+.confirmation-screen { --ease-out: cubic-bezier(.23,1,.32,1); }
+.success-sheet { pointer-events: auto; user-select: none; -webkit-user-select: none; --ease-drawer: cubic-bezier(.32,.72,0,1); position: absolute; left: 16px; bottom: 34px; z-index: 21; width: 343px; display: flex; flex-direction: column; gap: 16px; padding-bottom: 28px; overflow: hidden; border-radius: 24px; background: white; box-shadow: 0 16px 32px -12px #0e121b1a; outline: none; touch-action: none;
+  transform: translateY(var(--drawer-swipe-movement-y, 0px)); transition: transform calc(500ms * var(--drawer-swipe-strength, 1)) var(--ease-drawer); }
+.success-sheet[data-starting-style], .success-sheet[data-ending-style] { transform: translateY(calc(100% + 34px)); }
+.success-sheet[data-swiping] { transition: none; }
+.success-grabber { height: 12px; position: relative; flex: none; }
+.success-grabber::after { content: ''; position: absolute; top: 8px; left: 147px; width: 48px; height: 4px; border-radius: 100px; background: #e8e8e8; }
+.success-content { padding: 0 8px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.success-icon { display: grid; place-items: center; padding: 8px; border-radius: 10px; background: #e0faec; }
+.success-text { margin: 0; font-family: 'SF Pro Rounded', ui-rounded, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 16px; line-height: 21px; font-weight: 600; text-align: center; color: var(--ink); }
+.success-text em { font-style: normal; color: var(--success); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .success-sheet { transition-property: opacity; } .success-sheet[data-starting-style], .success-sheet[data-ending-style] { transform: none; opacity: 0; } }

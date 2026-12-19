@@ -24,6 +24,8 @@ export const assets = {
   closeLarge: 'ba507.svg', feeDivider: 'b0558.svg', sheetDivider: 'f9910.svg', listDivider: '5152c.svg',
   // Convert, exchange rate sheet (node 5858:12543)
   rateUsdc: '01160.svg', rateUsdt: '4e64b.svg', rateDivider: '93331.svg', rateGrid: '31a60.svg', rateLine: '3ca35.svg', rateDot: '9ef6e.svg',
+  // Convert, conversion successful (node 5858:12544)
+  successCheck: '5735c.svg',
   user6: '76839.svg', usdc40: '2f31a.svg', usdt40: 'b9adf.svg', pyusd40: 'cd4c3.png', eurc40: '56e3f.png',
 } as const;
 export type Asset = keyof typeof assets;

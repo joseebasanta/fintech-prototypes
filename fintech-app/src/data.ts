@@ -10,6 +10,8 @@ export const exchange = {
   from: '$99.52',
   to: '$100.34',
   fees: '$0.22', rate: '0.9988', account: 'Every day',
+  // Success sheet (5858:12544) when the review was opened without a conversion.
+  paid: '$100 USDT', received: '$99.21 USDT',
 };
 // Convert, step 1: source account not chosen yet. Amounts are the Figma placeholders.
 export const convertForm = {
@@ -68,6 +70,7 @@ export const designLinks = {
   convertSheet: 'https://www.figma.com/design/QX0nd3vScvln0yTmSlPIoL/01.-Porfolio?node-id=5826-30877',
   convertToModal: 'https://www.figma.com/design/QX0nd3vScvln0yTmSlPIoL/01.-Porfolio?node-id=5826-32220',
   exchangeRate: 'https://www.figma.com/design/QX0nd3vScvln0yTmSlPIoL/01.-Porfolio?node-id=5827-34625',
+  conversionSuccessful: 'https://www.figma.com/design/QX0nd3vScvln0yTmSlPIoL/01.-Porfolio?node-id=5826-32996',
   feesBreakdown: 'https://www.figma.com/design/QX0nd3vScvln0yTmSlPIoL/01.-Porfolio?node-id=5826-32898',
   confirmation: 'https://www.figma.com/design/QX0nd3vScvln0yTmSlPIoL/01.-Porfolio?node-id=5817-28761',
 };
