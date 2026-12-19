@@ -16,7 +16,13 @@ export function quote(cents: number, source: SourceAsset | null, target: Token) 
   const rate = source ? usdPrice[source.ticker] / usdPrice[target.ticker] : null;
   const fee = Math.round(cents * feeRate);
   const total = cents - fee;
-  const parts = feeParts.map(part => ({ label: part.label, cents: Math.round(cents * part.rate) }));
+  // Each part is its share of the fee line; the last takes what is left, so odd cents still add up.
+  let left = fee;
+  const parts = feeParts.map((part, index) => {
+    const share = index === feeParts.length - 1 ? left : Math.round(fee * part.share);
+    left -= share;
+    return { label: part.label, cents: share };
+  });
   const partsTotal = parts.reduce((sum, part) => sum + part.cents, 0);
   return { rate, fee, total, parts, partsTotal, received: rate === null ? null : Math.round(total * rate) };
 }

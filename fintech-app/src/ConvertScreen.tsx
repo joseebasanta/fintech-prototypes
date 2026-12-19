@@ -84,7 +84,7 @@ export default function ConvertScreen({ navigate, draft, onDraftChange }: { navi
     equal: <RollingMoney symbol={cents ? symbol : '$'} cents={cents ? live.total : centsOf(convertForm.lines[1].value)} />,
     multiply: <RollingNumber value={live.rate ?? Number(convertForm.lines[2].value)} decimals={4} />,
   };
-  // With no amount typed, the breakdown uses the $100.00 placeholder, which gives the frame's $0.22 + $0.22 = $0.44.
+  // With no amount typed, the breakdown uses the $100.00 placeholder: $0.25 + $0.25 = $0.50, matching the fee line.
   const breakdown = quote(cents || 10000, source, target);
   const received = cents && live.received !== null ? money(target.symbol, live.received) : null;
   function selectSource(asset: SourceAsset) { setSource(asset); setSheetOpen(false); }
