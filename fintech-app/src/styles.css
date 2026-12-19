@@ -239,7 +239,8 @@ img { display: block; user-select: none; }
 .convert-amount.filled { color: var(--ink); }
 .convert-source .convert-amount { border-radius: 16px; }
 .convert-source .convert-amount:focus-visible { outline-offset: -6px; }
-.convert-dock { z-index: 2; transition: transform 400ms cubic-bezier(.32,.72,0,1); }
+.convert-dock { z-index: 2; pointer-events: none; transition: transform 400ms cubic-bezier(.32,.72,0,1); }
+.convert-dock .confirm-button { pointer-events: auto; }
 .has-keypad .convert-dock { transform: translateY(-300px); }
 .numpad-slot { position: absolute; left: 0; bottom: 0; z-index: 2; width: 375px; pointer-events: none; }
 .numpad { width: 375px; height: 318px; padding: 24px 7.667px 76px; display: flex; flex-direction: column; gap: 6px; border-radius: 27px 27px 0 0; background: #e6e9edd9; backdrop-filter: blur(24px) saturate(1.6); user-select: none; -webkit-user-select: none; touch-action: manipulation; pointer-events: auto;
