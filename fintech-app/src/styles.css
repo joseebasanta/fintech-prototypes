@@ -37,6 +37,7 @@ img { display: block; user-select: none; }
 .phone { width: 375px; height: 812px; position: relative; isolation: isolate; overflow: hidden; background: white; transform: scale(var(--preview-scale)); transform-origin: left top; font-feature-settings: 'ss11' 1, 'calt' 0, 'liga' 0; }
 .viewer-footer { display: flex; align-items: center; justify-content: space-between; padding: 0 32px 20px; flex: none; min-height: 36px; font-size: 11px; line-height: 16px; color: #7a838d; gap: 20px; }
 .viewer-footer button { color: #526173; font-size: 11px; }
+.footer-group { display: flex; align-items: center; gap: 20px; }
 .footer-dot { padding: 0 8px; }
 .screen { position: relative; width: 375px; height: 812px; overflow: hidden; background: white; }
 .screen-background { position: absolute; inset: 0; width: 375px; height: 812px; overflow: hidden; pointer-events: none; background: white; }
@@ -275,8 +276,9 @@ img { display: block; user-select: none; }
 .toast { position: absolute; bottom: 140px; left: 24px; right: 24px; padding: 12px 16px; border-radius: 12px; background: #172656f2; color: white; z-index: 10; font-size: 13px; line-height: 18px; text-align: center; box-shadow: 0 4px 24px #0002; }
 .clean-view .viewer-toolbar, .clean-view .viewer-footer { display: none; }
 .clean-view .prototype-stage { padding: 0; }
+.clean-view .prototype-stage:has(.is-framed) { padding: 24px; }
 @media (max-width: 680px) { .viewer-brand .viewer-label { display: none; } .viewer-toolbar { padding: 0 16px; gap: 12px; } .figma-link { font-size: 0; gap: 0; } .figma-link span { font-size: 18px; } }
-@media (max-width: 480px) { .viewer-toolbar, .viewer-footer { display: none; } .prototype-stage { padding: 0; } .phone-viewport { box-shadow: none; } body { background: white; } }
+@media (max-width: 480px) { .viewer-toolbar, .viewer-footer { display: none; } .prototype-stage { padding: 0; } .prototype-stage:has(.is-framed) { padding: 24px; } .phone-viewport { box-shadow: none; } body { background: white; } }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 
 /* Fees breakdown (5858:12542): a floating glass sheet 32px above the bottom, swiped down to dismiss. */
@@ -401,3 +403,12 @@ img { display: block; user-select: none; }
    and one copy stays still above both layers. Same positions, so the swap is invisible. */
 .push-chrome { position: absolute; inset: 0; z-index: 60; pointer-events: none; }
 .is-pushing .screen-layer :is(.status-bar, .home-indicator) { visibility: hidden; }
+
+/* iPhone frame (?frame=1). The device box is the bezel at its own 450 × 920 size, scaled to fit;
+   the screen box clips the prototype to the opening's rounded corners, and the bezel PNG sits on
+   top without taking taps. */
+.phone-viewport.is-framed { box-shadow: none; }
+.is-framed .device { position: absolute; left: 0; top: 0; width: 450px; height: 920px; transform: scale(var(--device-scale)); transform-origin: left top; }
+.is-framed .device-screen { position: absolute; overflow: hidden; background: black; isolation: isolate; }
+.is-framed .phone { position: absolute; top: 0; }
+.device-bezel { position: absolute; inset: 0; width: 450px; height: 920px; pointer-events: none; user-select: none; -webkit-user-drag: none; filter: drop-shadow(0 24px 48px #0b122026); }

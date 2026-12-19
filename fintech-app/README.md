@@ -17,6 +17,7 @@ npm run dev
 - Convert: http://127.0.0.1:5174/#convert
 - Confirmation: http://127.0.0.1:5174/#confirmation
 - Vista sin controles: http://127.0.0.1:5174/?embed=1#home
+- Marco de iPhone 17: http://127.0.0.1:5174/?frame=1#home, o el botón “Marco iPhone” abajo a la derecha. Para grabar la demo: http://127.0.0.1:5174/?embed=1&frame=1#home (solo el teléfono, con un margen de 24 px). El marco es `public/assets/bezel/iphone-17.png` (450 × 920); su pantalla mide 402 × 874, así que el prototipo de 375 × 812 se escala ≈1,079 y se recorta con las esquinas redondeadas de la pantalla. Activar o quitar el marco no reinicia la app.
 - Datos de prueba (solo en `npm run dev`): añade `?data=worst`, `?data=empty` o `?data=one` a la URL, o usa el selector “Demo data / Worst case / Empty / One” abajo en el centro (oculto con `?embed=1`, para grabar sin él). “Worst case” usa nombres largos, saldos de $0.00 y de millones, seis activos en una cuenta y un token sin precio (USDG); “Empty” no tiene cuentas ni tokens; “One” tiene una sola cuenta con un activo. Los datos están en `data.ts` y el selector no se incluye en la compilación.
 - Comprobar tipos: `npm run typecheck`.
 - Compilar: `npm run build`.
