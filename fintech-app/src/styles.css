@@ -4,6 +4,8 @@
   --blue: #335cff; --blue-light: #ebf1ff; --surface: #f7f7f7; --line: #ebebeb;
   --muted: #5c5c5c; --success: #1fc16b; --ink: #171717;
   --ease-out: cubic-bezier(.23,1,.32,1); --ease-drawer: cubic-bezier(.32,.72,0,1);
+  /* Sheets: a critically damped spring (damping 1, response 0.3s, apple-design) baked into linear(); settles in 441ms. */
+  --spring-sheet: linear(0.0000 0.0%, 0.0016 0.6%, 0.0134 1.9%, 0.0441 3.6%, 0.0979 5.7%, 0.1735 8.1%, 0.2659 10.9%, 0.3680 13.9%, 0.4723 17.2%, 0.5723 20.8%, 0.6632 24.6%, 0.7419 28.7%, 0.8074 33.0%, 0.8599 37.5%, 0.9005 42.2%, 0.9310 47.1%, 0.9532 52.3%, 0.9690 57.6%, 0.9798 63.1%, 0.9872 68.8%, 0.9920 74.7%, 0.9951 80.8%, 0.9971 87.0%, 0.9983 93.4%, 1);
 }
 * { box-sizing: border-box; }
 /* Phone baseline: no gray tap flash, no landscape font inflation, no pull-to-refresh or
@@ -187,12 +189,12 @@ img { display: block; user-select: none; }
 .convert-dock { position: absolute; left: 0; bottom: 0; width: 375px; }
 .convert-dock .dock-spacer { background: none; }
 .convert-dock .confirm-button-container { padding-bottom: 0; }
-.sheet-backdrop { position: absolute; inset: 0; z-index: 20; background: #2b303ba3; opacity: calc(1 - var(--drawer-swipe-progress, 0)); transition: opacity 500ms var(--ease-drawer); }
+.sheet-backdrop { position: absolute; inset: 0; z-index: 20; background: #2b303ba3; opacity: calc(1 - var(--drawer-swipe-progress, 0)); transition: opacity 441ms var(--spring-sheet); }
 .sheet-backdrop[data-starting-style], .sheet-backdrop[data-ending-style] { opacity: 0; }
 .sheet-backdrop[data-swiping] { transition: none; }
 .sheet-viewport { position: absolute; inset: 0; z-index: 21; display: flex; align-items: flex-end; pointer-events: none; }
 .asset-sheet { pointer-events: auto; user-select: none; -webkit-user-select: none; --ease-drawer: cubic-bezier(.32,.72,0,1); position: absolute; left: 0; bottom: 0; z-index: 21; width: 375px; min-height: 562px; display: flex; flex-direction: column; border-radius: 34px 34px 0 0; background: #f5f5f5e6; backdrop-filter: blur(40px) saturate(1.4); box-shadow: 0 8px 40px #0000001f; outline: none; touch-action: none;
-  transform: translateY(var(--drawer-swipe-movement-y, 0px)); transition: transform calc(500ms * var(--drawer-swipe-strength, 1)) var(--ease-drawer); }
+  transform: translateY(var(--drawer-swipe-movement-y, 0px)); transition: transform calc(441ms * var(--drawer-swipe-strength, 1)) var(--spring-sheet); }
 .asset-sheet[data-starting-style], .asset-sheet[data-ending-style] { transform: translateY(100%); }
 .asset-sheet[data-swiping] { transition: none; }
 .sheet-backdrop { --ease-drawer: cubic-bezier(.32,.72,0,1); }
@@ -283,7 +285,7 @@ img { display: block; user-select: none; }
 
 /* Fees breakdown (5858:12542): a floating glass sheet 32px above the bottom, swiped down to dismiss. */
 .fee-sheet { pointer-events: auto; user-select: none; -webkit-user-select: none; --ease-drawer: cubic-bezier(.32,.72,0,1); position: absolute; left: 16px; bottom: 32px; z-index: 21; width: 343px; height: 260px; display: flex; flex-direction: column; justify-content: center; overflow: hidden; border-radius: 34px; background: #f5f5f5e6; backdrop-filter: blur(40px) saturate(1.4); box-shadow: 0 8px 40px #0000001f, inset 0 -1px 1px #3333330f; outline: none; touch-action: none;
-  transform: translateY(var(--drawer-swipe-movement-y, 0px)); transition: transform calc(500ms * var(--drawer-swipe-strength, 1)) var(--ease-drawer); }
+  transform: translateY(var(--drawer-swipe-movement-y, 0px)); transition: transform calc(441ms * var(--drawer-swipe-strength, 1)) var(--spring-sheet); }
 .fee-sheet[data-starting-style], .fee-sheet[data-ending-style] { transform: translateY(calc(100% + 32px)); }
 .fee-sheet[data-swiping] { transition: none; }
 .fee-header { display: flex; justify-content: flex-end; padding: 0 8px; }
@@ -327,7 +329,7 @@ img { display: block; user-select: none; }
 /* Conversion successful (5858:12544): a white sheet floating 34px above the bottom. */
 .confirmation-screen { --ease-out: cubic-bezier(.23,1,.32,1); }
 .success-sheet { pointer-events: auto; user-select: none; -webkit-user-select: none; --ease-drawer: cubic-bezier(.32,.72,0,1); position: absolute; left: 16px; bottom: 34px; z-index: 21; width: 343px; display: flex; flex-direction: column; gap: 16px; padding-bottom: 28px; overflow: hidden; border-radius: 24px; background: white; box-shadow: 0 16px 32px -12px #0e121b1a; outline: none; touch-action: none;
-  transform: translateY(var(--drawer-swipe-movement-y, 0px)); transition: transform calc(500ms * var(--drawer-swipe-strength, 1)) var(--ease-drawer); }
+  transform: translateY(var(--drawer-swipe-movement-y, 0px)); transition: transform calc(441ms * var(--drawer-swipe-strength, 1)) var(--spring-sheet); }
 .success-sheet[data-starting-style], .success-sheet[data-ending-style] { transform: translateY(calc(100% + 34px)); }
 .success-sheet[data-swiping] { transition: none; }
 .success-grabber { height: 12px; position: relative; flex: none; }
@@ -348,28 +350,12 @@ img { display: block; user-select: none; }
 .data-toggle button { padding: 6px 10px; border-radius: 7px; color: #52525b; white-space: nowrap; }
 .data-toggle button[aria-pressed="true"] { background: white; color: #18181b; box-shadow: 0 1px 2px #0000001f; }
 
-/* Screen push (App.tsx). The deeper screen is on top: it enters from the right while the one
-   below shifts 30% left and dims; back reverses. Same curve as the sheets, so a push and a sheet
-   read as one system. A layer that is already moving retargets from where it is. */
-.screen-layer { position: absolute; inset: 0; transition: transform 450ms var(--ease-drawer), opacity 450ms var(--ease-drawer); }
-.screen-layer::after { content: ''; position: absolute; inset: 0; z-index: 50; background: #0b1220; opacity: 0; pointer-events: none; transition: opacity 450ms var(--ease-drawer); }
-.screen-layer[data-place="current"] { transform: none; }
-.screen-layer[data-place="below"] { transform: translateX(-30%); }
-.screen-layer[data-place="below"]::after { opacity: .12; }
-.screen-layer[data-place="away"] { transform: translateX(100%); box-shadow: -12px 0 32px #0000001a; }
-.screen-layer[data-from="away"] { box-shadow: -12px 0 32px #0000001a; }
-@starting-style {
-  .screen-layer[data-from="away"] { transform: translateX(100%); }
-  .screen-layer[data-from="below"] { transform: translateX(-30%); }
-  .screen-layer[data-from="below"]::after { opacity: .12; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .screen-layer { transition: opacity 200ms var(--ease-out); box-shadow: none !important; }
-  .screen-layer[data-place], .screen-layer[data-from] { transform: none; }
-  .screen-layer[data-place="below"], .screen-layer[data-place="away"] { opacity: 0; }
-  .screen-layer::after { display: none; }
-  @starting-style { .screen-layer[data-from] { transform: none; opacity: 0; } }
-}
+/* Screen stack (ScreenStack.tsx). Layers are positioned by a spring in JS (inline transforms);
+   the stack lets the page scroll vertically and keeps horizontal drags for the edge swipe. */
+.screen-stack { position: absolute; inset: 0; touch-action: pan-y pinch-zoom; }
+.screen-layer { position: absolute; inset: 0; }
+.screen-layer.is-over { box-shadow: -12px 0 32px #0000001a; }
+.layer-dim { position: absolute; inset: 0; z-index: 50; background: #0b1220; opacity: 0; pointer-events: none; }
 
 /* Success moment: the sheet rises (lead, 500ms); the check lands while it is still rising, then
    the sentence follows. Overlapping, so it reads as one gesture. Fill "backwards" holds the start
@@ -412,3 +398,7 @@ img { display: block; user-select: none; }
 .is-framed .device-screen { position: absolute; overflow: hidden; background: black; isolation: isolate; }
 .is-framed .phone { position: absolute; top: 0; }
 .device-bezel { position: absolute; inset: 0; width: 450px; height: 920px; pointer-events: none; user-select: none; -webkit-user-drag: none; filter: drop-shadow(0 24px 48px #0b122026); }
+
+/* Bottom sheets extend below the screen, as on iOS: when one is stretched up past its open
+   position (Base UI's rubber band), the extension fills the gap instead of showing the scrim. */
+.asset-sheet::after { content: ''; position: absolute; left: 0; right: 0; top: calc(100% - 1px); height: 120px; background: inherit; backdrop-filter: inherit; pointer-events: none; }
