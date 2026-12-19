@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import AssetSheet from './AssetSheet';
 import DestinationModal from './DestinationModal';
 import FeeSheet from './FeeSheet';
+import RateSheet from './RateSheet';
 import Numpad from './Numpad';
 import { conversionPricing, convertForm, defaultTarget } from './data';
 import type { SourceAsset, Token } from './data';
@@ -39,6 +40,7 @@ export default function ConvertScreen({ navigate, notify }: { navigate: Navigati
   const [amount, setAmount] = useState('');
   const [keypadOpen, setKeypadOpen] = useState(false);
   const [feesOpen, setFeesOpen] = useState(false);
+  const [rateOpen, setRateOpen] = useState(false);
   const amountButton = useRef<HTMLButtonElement>(null);
   const keypad = useRef<HTMLDivElement>(null);
   const dock = useRef<HTMLDivElement>(null);
@@ -93,7 +95,7 @@ export default function ConvertScreen({ navigate, notify }: { navigate: Navigati
     <ul className="convert-lines" data-node-id="5817:26948">{convertForm.lines.map(line => <li key={line.label}>
       <span className="convert-line-value"><span className="convert-line-icon"><AssetImage name={feeIcons[line.icon]} width={18} /></span>{lineValues[line.icon]}</span>
       {line.link === 'all'
-        ? <button className="convert-line-label underline" onClick={() => notify(line.info)}>{line.label}</button>
+        ? <button className="convert-line-label underline" aria-haspopup="dialog" aria-expanded={rateOpen} onClick={() => { setKeypadOpen(false); setRateOpen(true); }}>{line.label}</button>
         : line.link
           ? <span className="convert-line-label">{line.label.slice(0, -line.link.length)}<button className="underline" aria-haspopup="dialog" aria-expanded={feesOpen} aria-label="Conversion fee breakdown" onClick={() => { setKeypadOpen(false); setFeesOpen(true); }}>{line.link}</button></span>
           : <span className="convert-line-label">{line.label}</span>}
@@ -112,6 +114,7 @@ export default function ConvertScreen({ navigate, notify }: { navigate: Navigati
     <HomeIndicator />
     <AssetSheet open={sheetOpen} onOpenChange={setSheetOpen} onSelect={selectSource} container={screen} />
     <FeeSheet open={feesOpen} onOpenChange={setFeesOpen} lines={breakdown.parts.map(part => ({ label: part.label, value: money(symbol, part.cents) }))} total={money(symbol, breakdown.partsTotal)} container={screen} />
+    <RateSheet open={rateOpen} onOpenChange={setRateOpen} pair={source && live.rate !== null ? { from: source.ticker, to: target.ticker, rate: live.rate } : null} container={screen} />
     <DestinationModal open={targetOpen} onOpenChange={setTargetOpen} onSelect={selectTarget} container={screen} />
   </section>;
 }

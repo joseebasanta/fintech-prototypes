@@ -277,3 +277,22 @@ img { display: block; user-select: none; }
 .fee-total p { margin: 0; display: flex; justify-content: space-between; gap: 16px; font-size: 18px; line-height: 24px; font-weight: 510; letter-spacing: .36px; color: var(--ink); }
 .fee-total small { display: block; text-align: right; font-size: 12px; line-height: 16px; letter-spacing: .24px; }
 @media (prefers-reduced-motion: reduce) { .fee-sheet { transition-property: opacity; } .fee-sheet[data-starting-style], .fee-sheet[data-ending-style] { transform: none; opacity: 0; } }
+
+/* Exchange rate (5858:12543): full-width sheet reusing the asset sheet's glass, motion and swipe. */
+.rate-sheet { min-height: 0; height: 551px; box-shadow: 0 -8px 12px #0000001c; }
+.rate-content { padding-top: 16px; display: flex; flex-direction: column; gap: 16px; }
+.rate-current { padding: 0 16px; display: flex; flex-direction: column; gap: 12px; }
+.rate-tokens { display: flex; filter: drop-shadow(0 1px 1px #0a0d1408); }
+.rate-tokens .asset { border-radius: 50%; }
+.rate-tokens .asset:first-child { margin-right: -16px; }
+.rate-headline { margin: 0; font-size: 24px; line-height: 32px; font-weight: 590; color: var(--ink); }
+.rate-divider { width: 375px; height: 1px; margin: -1px 0 0; }
+.rate-history { padding: 0 16px; display: flex; flex-direction: column; gap: 16px; }
+.rate-history h3 { margin: 0; font-size: 20px; line-height: 28px; font-weight: 590; color: var(--ink); }
+.rate-chart { display: flex; gap: 8px; align-items: flex-start; }
+.rate-y { height: 220px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; }
+.rate-y span, .rate-x span { font-size: 12px; line-height: 16px; font-weight: 510; letter-spacing: .36px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rate-plot { position: relative; width: 265px; display: flex; flex-direction: column; gap: 8px; }
+.rate-line { position: absolute; left: 0; top: 56.5px; }
+.rate-dot { position: absolute; left: 257px; top: 212px; border-radius: 50%; } /* Chromium dilates the spread shadow with a square kernel; the clip restores the round 9px halo. */
+.rate-x { height: 24px; padding: 0 4px; display: flex; justify-content: space-between; }

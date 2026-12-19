@@ -19,7 +19,7 @@ export const convertForm = {
   lines: [
     { icon: 'subtract', value: '$0.50', label: 'Conversion fee', link: 'fee', info: '' },
     { icon: 'equal', value: '$99.95', label: 'Total amount to convert', link: '', info: '' },
-    { icon: 'multiply', value: '0.9988', label: 'Live exchange rate', link: 'all', info: 'Live exchange rate details will be added when their design is ready.' },
+    { icon: 'multiply', value: '0.9988', label: 'Live exchange rate', link: 'all', info: '' },
   ],
 } as const;
 // Convert, step 1 modal: assets the user can convert from, grouped by account.
@@ -54,11 +54,20 @@ export const conversionPricing = {
   feeParts: [{ label: 'Conversion fee', rate: 0.0022 }, { label: 'Exchange provider fee', rate: 0.0022 }],
   usdPrice: { USDC: 1, USDT: 0.9988, PYUSD: 0.9997, EURC: 1.0842, DAI: 0.9999 } as Record<string, number>,
 };
+// Exchange rate sheet (5858:12543). The history keeps the frame's curve; its y-axis labels are the
+// frame's values scaled so the last one ("Today") is the live rate (the frame's ends at 0.9988).
+export const rateHistory = {
+  reference: { text: '1 USDT = 0.9997 USDC', from: 'USDC', to: 'USDT' },
+  baseRate: 0.9988,
+  labels: [1.04418, 1.03318, 1.02518, 1.01618, 1.0018, 0.9988],
+  dates: ['5 Apr', '15 Apr', '25 Apr', 'Today'],
+};
 export const designLinks = {
   home: 'https://www.figma.com/design/QX0nd3vScvln0yTmSlPIoL/01.-Porfolio?node-id=5799-26052',
   convert: 'https://www.figma.com/design/QX0nd3vScvln0yTmSlPIoL/01.-Porfolio?node-id=5817-26946',
   convertSheet: 'https://www.figma.com/design/QX0nd3vScvln0yTmSlPIoL/01.-Porfolio?node-id=5826-30877',
   convertToModal: 'https://www.figma.com/design/QX0nd3vScvln0yTmSlPIoL/01.-Porfolio?node-id=5826-32220',
+  exchangeRate: 'https://www.figma.com/design/QX0nd3vScvln0yTmSlPIoL/01.-Porfolio?node-id=5827-34625',
   feesBreakdown: 'https://www.figma.com/design/QX0nd3vScvln0yTmSlPIoL/01.-Porfolio?node-id=5826-32898',
   confirmation: 'https://www.figma.com/design/QX0nd3vScvln0yTmSlPIoL/01.-Porfolio?node-id=5799-26118',
 };
