@@ -135,6 +135,39 @@ img { display: block; user-select: none; }
 .confirm-button-container { padding: 0 16px 16px; }
 .confirm-button { width: 343px; height: 56px; border-radius: 1000px; background: var(--blue); box-shadow: 0 8px 40px #0000001f; font-size: 18px; line-height: 24px; font-weight: 510; letter-spacing: -.27px; color: white; }
 .dock-safe-area { height: 34px; }
+.convert-screen { background: #f2f4f8; --ease-out: cubic-bezier(.23,1,.32,1); }
+.press { transition: transform 160ms var(--ease-out); }
+.press:active { opacity: 1; transform: scale(.97); }
+.convert-navigation { position: absolute; left: 0; top: 44px; width: 375px; height: 48px; }
+.convert-navigation .back-button { position: absolute; left: 19px; top: 2px; }
+.convert-navigation h1 { position: absolute; left: 0; right: 0; top: 12px; text-align: center; font-size: 18px; line-height: 24px; font-weight: 510; letter-spacing: .36px; pointer-events: none; }
+.convert-card { position: absolute; left: 16px; padding: 8px; overflow: hidden; }
+.convert-source { top: 132px; }
+.convert-target { top: 384px; }
+.convert-account { display: flex; align-items: center; width: 100%; height: 48px; text-align: left; border-radius: 12px; }
+.convert-account-icon { width: 48px; height: 48px; flex: none; display: grid; place-items: center; }
+.convert-account-icon > .asset { box-sizing: content-box; padding: 6px; border-radius: 999px; background: var(--surface); }
+.convert-account-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.convert-account-copy strong { font-size: 16px; line-height: 20px; font-weight: 510; }
+.convert-account-copy span { font-size: 14px; line-height: 20px; letter-spacing: .28px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.convert-chevron { width: 48px; height: 48px; flex: none; display: grid; place-items: center; }
+.convert-divider { width: 100%; height: 1px; margin-top: 4px; }
+.convert-amount { padding: 16px; text-align: center; font-size: 40px; line-height: 48px; font-weight: 590; letter-spacing: -.4px; color: #d1d1d1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.convert-lines { position: absolute; left: 0; top: 296px; width: 375px; height: 72px; margin: 0; padding: 0 32px; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 12px; line-height: 16px; color: var(--muted); }
+.convert-lines li { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 16px; }
+.convert-line-value { display: flex; align-items: center; gap: 16px; font-weight: 510; letter-spacing: .36px; }
+.convert-line-icon { width: 16px; height: 16px; flex: none; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 6px; background: white; box-shadow: 0 1px 2px #0a0d1408; }
+.convert-line-icon > .asset { margin: -1px; }
+.convert-line-label { letter-spacing: .24px; white-space: nowrap; }
+.convert-lines button { font-size: 12px; line-height: 16px; letter-spacing: .24px; color: var(--muted); }
+.underline { text-decoration: underline; text-decoration-skip-ink: none; text-underline-position: from-font; }
+.convert-target-row { position: relative; display: flex; align-items: center; justify-content: space-between; height: 48px; }
+.convert-target-row h2 { padding-left: 6px; font-size: 16px; line-height: 20px; font-weight: 510; }
+.token-select { display: flex; align-items: center; gap: 2px; padding: 6px; border-radius: 8px; background: var(--surface); font-family: 'SF Pro Rounded', ui-rounded, -apple-system, sans-serif; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: .39px; color: black; }
+.convert-dock { position: absolute; left: 0; bottom: 0; width: 375px; }
+.convert-dock .dock-spacer { background: none; }
+.convert-dock .confirm-button-container { padding-bottom: 0; }
+@media (prefers-reduced-motion: reduce) { .press { transition: none; } }
 .toast { position: absolute; bottom: 140px; left: 24px; right: 24px; padding: 12px 16px; border-radius: 12px; background: #172656f2; color: white; z-index: 10; font-size: 13px; line-height: 18px; text-align: center; box-shadow: 0 4px 24px #0002; }
 .clean-view .viewer-toolbar, .clean-view .viewer-footer { display: none; }
 .clean-view .prototype-stage { padding: 0; }

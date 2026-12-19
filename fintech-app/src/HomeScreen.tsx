@@ -10,7 +10,7 @@ function WalletCard({ navigate, notify }: { navigate: Navigation; notify: Notify
     { label: 'Send', icon: 'send', onClick: () => notify('The send flow will be added when its screens are ready.') },
     { label: 'Recibe', icon: 'receive', onClick: () => notify('The receive flow will be added when its screens are ready.') },
     { label: 'Deposit', icon: 'deposit', onClick: () => notify('The deposit flow will be added when its screens are ready.') },
-    { label: 'Convert', icon: 'convert', onClick: () => navigate('confirmation') },
+    { label: 'Convert', icon: 'convert', onClick: () => navigate('convert') },
   ];
   return <section className="wallet-card" aria-label="Account balance" data-node-id="5799:26097"><div className="balance-row"><div><p>Total Balance</p><h1>{wallet.balance}<span>{wallet.cents}</span></h1></div><button className="currency-select" aria-label="Currency: US dollars" onClick={() => notify('US dollars · USD')}><AssetImage name="flag" width={16} /><AssetImage name="chevron" width={20} /></button></div>
     <div className="quick-actions">{actions.map(action => <button key={action.label} className="quick-action" onClick={action.onClick}><AssetImage name={action.icon} /><span>{action.label}</span></button>)}</div>
@@ -43,7 +43,7 @@ export default function HomeScreen({ navigate, notify }: { navigate: Navigation;
     <EdgeBlur /><nav className="tab-bar" aria-label="Main navigation"><LiquidGlassRegularSmall>
       <button className="tab selected" aria-current="page" onClick={() => scroll.current?.scrollTo({ top: 0, behavior: 'smooth' })}><AssetImage name="home" /><span>Home</span></button>
       <button className="tab" onClick={() => notify('The cards screen will be added in a future iteration.')}><AssetImage name="cards" /><span>Cards</span></button>
-      <button className="tab" onClick={() => navigate('confirmation')}><AssetImage name="exchange" /><span>Exchange</span></button>
+      <button className="tab" onClick={() => navigate('convert')}><AssetImage name="exchange" /><span>Exchange</span></button>
       <button className="tab" onClick={viewActivity}><AssetImage name="activity" /><span>Activity</span></button>
     </LiquidGlassRegularSmall></nav><HomeIndicator />
   </section>;

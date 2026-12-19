@@ -11,7 +11,19 @@ export const exchange = {
   toLabel: 'Recive USDT', to: '$100.34',
   fees: '$0.22', rate: '0.9988', account: 'Every day',
 };
+// Convert, step 1: source account not chosen yet. Amounts are the Figma placeholders.
+export const convertForm = {
+  sourceLabel: 'Account', sourcePlaceholder: 'Choose Asset',
+  amountPlaceholder: '$100.00',
+  targetLabel: 'Convert to', targetToken: 'USDT',
+  lines: [
+    { icon: 'subtract', value: '$0.50', label: 'Conversion fee', link: 'fee', info: 'Conversion fee details will be added when their design is ready.' },
+    { icon: 'equal', value: '$99.95', label: 'Total amount to convert', link: '', info: '' },
+    { icon: 'multiply', value: '0.9988', label: 'Live exchange rate', link: 'all', info: 'Live exchange rate details will be added when their design is ready.' },
+  ],
+} as const;
 export const designLinks = {
   home: 'https://www.figma.com/design/QX0nd3vScvln0yTmSlPIoL/01.-Porfolio?node-id=5799-26052',
+  convert: 'https://www.figma.com/design/QX0nd3vScvln0yTmSlPIoL/01.-Porfolio?node-id=5817-26946',
   confirmation: 'https://www.figma.com/design/QX0nd3vScvln0yTmSlPIoL/01.-Porfolio?node-id=5799-26118',
 };

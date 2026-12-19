@@ -13,6 +13,10 @@ export const assets = {
   signal: 'b5676.svg', wifi: 'c8942.svg', battery: '6e97f.svg',
   usdt: '732d0.svg', usdc: '34248.svg', back: '43548.svg',
   smallUsdc: '230c6.svg', smallUsdt: '4d78d.svg',
+  // Convert, step 1 (node 5817:26946)
+  addLine: '64259.svg', divider: '11c02.svg',
+  feeSubtract: 'b6ac6.svg', feeEqual: 'd34a1.svg', feeMultiply: '64c50.svg',
+  tetherUsdt: 'eff80.svg',
 } as const;
 export type Asset = keyof typeof assets;
 export function AssetImage({ name, width = 24, height = width, className = '' }: { name: Asset; width?: number; height?: number; className?: string }) {

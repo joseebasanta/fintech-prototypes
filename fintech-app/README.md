@@ -1,6 +1,6 @@
 # Fintech · Prototipo desde Figma
 
-Aplicación independiente en React, TypeScript y Vite. Incluye el home y la revisión de un intercambio, con una referencia de **375 × 812 px**. Su código y sus assets están separados del prototipo de Banesco.
+Aplicación independiente en React, TypeScript y Vite. Incluye el home, el primer paso de “Convert” y la revisión de un intercambio, con una referencia de **375 × 812 px**. Su código y sus assets están separados del prototipo de Banesco.
 
 ## Ejecutar
 
@@ -14,6 +14,7 @@ npm run dev
 ```
 
 - Home: http://127.0.0.1:5174/#home
+- Convert: http://127.0.0.1:5174/#convert
 - Confirmation: http://127.0.0.1:5174/#confirmation
 - Vista sin controles: http://127.0.0.1:5174/?embed=1#home
 - Comprobar tipos: `npm run typecheck`.
@@ -23,6 +24,7 @@ npm run dev
 ## Estructura
 
 - `src/HomeScreen.tsx`: saldo, accesos, movimientos, pots y navegación.
+- `src/ConvertScreen.tsx`: primer paso de “Convert”: cuenta de origen sin elegir, comisiones y token de destino.
 - `src/ConfirmationScreen.tsx`: revisión del intercambio y sus controles.
 - `src/ChromeCard.tsx`: composición de la tarjeta metálica con los SVG originales.
 - `src/ui.tsx`: imágenes, barra de estado, tokens, material de vidrio y desenfoque.
@@ -30,11 +32,11 @@ npm run dev
 - `src/navigation.ts`: pantallas disponibles; se ampliará con los nuevos pasos.
 - `src/App.tsx`: visor, navegación y mensajes de interacción.
 - `src/styles.css`: colores, medidas y estilos propios de la fintech.
-- `public/assets/`: 39 archivos originales de Figma guardados localmente.
+- `public/assets/`: 45 archivos originales de Figma guardados localmente.
 
 ## Alcance actual y próximos flujos
 
-“Convert” y la pestaña “Exchange” llevan a la pantalla de revisión como puente provisional. “Cancel” y la flecha regresan al home. La pestaña “Activity” y “See all” desplazan el home hacia los movimientos; los pots inferiores se pueden consultar desplazando la pantalla.
+“Convert” y la pestaña “Exchange” abren el primer paso de Convert. Su flecha vuelve al home y “Continue” lleva a la revisión, cuya flecha regresa a Convert; “Cancel” vuelve al home. Elegir cuenta o token, “fee” y “Live exchange rate” muestran mensajes breves hasta que sus pantallas estén diseñadas; los importes son los textos de referencia del frame. La pestaña “Activity” y “See all” desplazan el home hacia los movimientos; los pots inferiores se pueden consultar desplazando la pantalla.
 
 “Confirm” muestra un mensaje de vista previa. No crea una operación, no modifica saldos y no presenta un resultado de éxito inventado. El siguiente paso se añadirá cuando esté diseñado. Los otros controles muestran mensajes breves mientras sus pantallas no estén disponibles.
 
@@ -43,6 +45,7 @@ Para añadir un flujo, incorporar sus pantallas a `navigation.ts`, crear los com
 ## Referencias y fidelidad
 
 - [Home](https://www.figma.com/design/QX0nd3vScvln0yTmSlPIoL/01.-Porfolio?node-id=5799-26052).
+- [Convert — Choose source account](https://www.figma.com/design/QX0nd3vScvln0yTmSlPIoL/01.-Porfolio?node-id=5817-26946).
 - [Confirmation](https://www.figma.com/design/QX0nd3vScvln0yTmSlPIoL/01.-Porfolio?node-id=5799-26118).
 
 Se conservan los textos de los frames, incluidos “Recibe”, “Recive” y “convertion”, y sus importes de referencia. El fondo, reflejos, iconos, avatares y tokens son assets originales; las pantallas están construidas con componentes y texto editable.
