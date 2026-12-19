@@ -410,5 +410,5 @@ img { display: block; user-select: none; }
 .jar-avatar[data-tone='purple'] { --avatar-top: #cbbcfa; --avatar-bottom: #9d84ec; --avatar-ink: #3b2a7a; --avatar-shade: #4a2fb044; }
 .jar-avatar[data-tone='yellow'] { --avatar-top: #fde58a; --avatar-bottom: #f2b830; --avatar-ink: #6b4500; --avatar-shade: #a8650044; }
 .jar-avatar-initials { font-family: 'SF Pro Rounded', ui-rounded, -apple-system, sans-serif; font-weight: 600; font-size: calc(var(--s) * .4); line-height: 1; letter-spacing: -.01em; color: var(--avatar-ink); }
-.jar-avatar-glyph { width: 56%; height: 56%; background: var(--avatar-ink); -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
+.jar-avatar-glyph { width: 84%; height: 84%; background: var(--avatar-ink); -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
 .pot-symbol:has(.jar-avatar) { background: none; }
