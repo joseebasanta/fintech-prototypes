@@ -5,9 +5,17 @@ import ConfirmationScreen from './ConfirmationScreen';
 import ConvertScreen from './ConvertScreen';
 import { emptyDraft } from './conversion';
 import type { ConversionRecord } from './conversion';
-import { designLinks } from './data';
+import { dataMode, dataModes, designLinks } from './data';
+import type { DataMode } from './data';
 import { screenFromHash, screens } from './navigation';
 import type { Screen } from './navigation';
+
+// break-ui: dev-only switch between the demo data and the stress fixtures in data.ts.
+const dataLabels: Record<DataMode, string> = { demo: 'Demo data', worst: 'Worst case', empty: 'Empty', one: 'One' };
+function DataToggle() {
+  const pick = (mode: DataMode) => { const url = new URL(location.href); if (mode === 'demo') url.searchParams.delete('data'); else url.searchParams.set('data', mode); location.href = url.toString(); };
+  return <div className="data-toggle" role="group" aria-label="Test data">{dataModes.map(mode => <button key={mode} aria-pressed={dataMode === mode} onClick={() => pick(mode)}>{dataLabels[mode]}</button>)}</div>;
+}
 
 export default function App() {
   const [screen, setScreen] = useState<Screen>(screenFromHash);
@@ -36,6 +44,7 @@ export default function App() {
       {screen === 'home' ? <HomeScreen key={homeVisit} navigate={navigate} notify={notify} conversions={conversions} /> : screen === 'convert' ? <ConvertScreen navigate={navigate} notify={notify} draft={draft} onDraftChange={setDraft} /> : <ConfirmationScreen navigate={navigate} notify={notify} draft={draft} onConfirmed={record => setConversions(list => [record, ...list])} />}
       {toast ? <div className="toast" role="status">{toast}</div> : null}
     </div></div></main>
+    {import.meta.env.DEV ? <DataToggle /> : null}
     <footer className="viewer-footer"><span>375 × 812 <span className="footer-dot">·</span> {screens[screen].title}</span><button aria-pressed={actualSize} onClick={() => setActualSize(value => !value)}>{actualSize ? 'Ajustar a ventana' : `${Math.round(scale * 100)}% · Tamaño real`}</button><span>Prototipo interactivo</span></footer>
   </div>;
 }

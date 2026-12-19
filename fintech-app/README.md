@@ -17,6 +17,7 @@ npm run dev
 - Convert: http://127.0.0.1:5174/#convert
 - Confirmation: http://127.0.0.1:5174/#confirmation
 - Vista sin controles: http://127.0.0.1:5174/?embed=1#home
+- Datos de prueba (solo en `npm run dev`): añade `?data=worst`, `?data=empty` o `?data=one` a la URL, o usa el selector “Demo data / Worst case / Empty / One” abajo en el centro. “Worst case” usa nombres largos, saldos de $0.00 y de millones, seis activos en una cuenta y un token sin precio (USDG); “Empty” no tiene cuentas ni tokens; “One” tiene una sola cuenta con un activo. Los datos están en `data.ts` y el selector no se incluye en la compilación.
 - Comprobar tipos: `npm run typecheck`.
 - Compilar: `npm run build`.
 - Revisar la compilación: `npm run preview`.
@@ -48,6 +49,10 @@ npm run dev
 La revisión muestra lo elegido en Convert: título “Confirm convertion of USDT to EURC”, iconos de ambos tokens, importe a convertir, importe recibido, comisión (la línea del 0,5 %), tipo de cambio y cuenta de origen. “Continue” queda desactivado (atenuado) hasta elegir una cuenta y escribir un importe. Lo elegido se guarda en `App`, así que volver desde la revisión conserva el formulario; ir al home (flecha, “Cancel”) empieza uno nuevo. Si se abre la revisión sin activo ni importe (desde el selector de pantallas o un enlace), muestra los valores de referencia del frame. “Confirm” abre la hoja “Conversion successful”: un check verde y “You convert $250 USDT for €229.16 EURC” con los importes reales (sin “.00”, como el frame; sin conversión elegida muestra “$100 USDT for $99.21 USDT”). Se cierra sola a los 3 segundos, o antes deslizándola hacia abajo, tocando el fondo o con Escape, y entonces vuelve al home con un Convert nuevo. Cada conversión confirmada aparece arriba en la tarjeta “Activity” del home (por ejemplo, “USDT → EURC · Today, 14:05 · +229.16 EURC / -250.00 USDT”, con los iconos de ambos tokens) y entra con un pequeño deslizamiento la primera vez; la tarjeta sigue mostrando dos filas, así que los movimientos de ejemplo bajan. Es un prototipo: las conversiones se guardan solo en memoria (se pierden al recargar) y no modifican saldos ni pots; “Cancel” no añade nada.
 
 Para añadir un flujo, incorporar sus pantallas a `navigation.ts`, crear los componentes de cada paso y conectar las rutas desde las acciones actuales. El estado de formularios se añadirá cuando se conozcan sus campos y comportamiento.
+
+### En el teléfono
+
+`index.html` no bloquea el zoom y deja que el teclado del sistema reduzca la vista en Android (`interactive-widget=resizes-content`). La barra del navegador usa `#c4d2e1`, el color de la parte superior del home, y la app se declara solo en modo claro. En `styles.css`: sin destello gris al tocar, sin ajuste automático del tamaño de letra al girar, sin “tirar para recargar” ni rebote de la página (las hojas y el home se desplazan por su cuenta), toques inmediatos (`touch-action: manipulation`) y los botones no seleccionan su texto al mantenerlos pulsados. En pantallas táctiles el buscador del modal usa 16 px en lugar de los 14 px de Figma para que iOS no amplíe la página al enfocarlo. No se usa `viewport-fit=cover`: el prototipo dibuja su propia barra de estado e indicador de inicio, así que queda dentro del área segura. Estos ajustes solo se pueden confirmar en un teléfono real.
 
 ## Referencias y fidelidad
 

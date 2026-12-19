@@ -5,8 +5,14 @@
   --muted: #5c5c5c; --success: #1fc16b; --ink: #171717;
 }
 * { box-sizing: border-box; }
-body { margin: 0; }
-button, a { -webkit-tap-highlight-color: transparent; }
+/* Phone baseline: no gray tap flash, no landscape font inflation, no pull-to-refresh or
+   page rubber-band behind the prototype (sheets and the home list scroll on their own). */
+html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overscroll-behavior: none; }
+body { margin: 0; overscroll-behavior: none; }
+/* Taps fire at once (no double-tap-zoom wait), and holding a control doesn't select its
+   label or pop the iOS callout. Body text stays selectable. */
+button, a, [role="button"] { touch-action: manipulation; }
+button, [role="button"] { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; padding: 0; }
 button:focus-visible, a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
 button:active { opacity: .72; }
@@ -214,6 +220,9 @@ img { display: block; user-select: none; }
 .dest-content { padding: 16px 16px 0; }
 .dest-search { position: relative; display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 16px; border-radius: 296px; background: #ffffffb3; box-shadow: 0 8px 40px #00000012, inset .7px 1px .5px #ffffffcc; cursor: text; }
 .dest-search input { flex: 1; min-width: 0; height: 100%; border: 0; outline: none; background: none; padding: 0; font: inherit; font-size: 14px; line-height: 20px; letter-spacing: .28px; color: var(--ink); caret-color: var(--blue); }
+/* The field uses inputMode="none" (the in-app keyboard types into it), so iOS has no reason to
+   zoom; 16px on touch is the safety net if that ever changes. Desktop keeps Figma's 14px. */
+@media (pointer: coarse) { .dest-search input { font-size: 16px; } }
 .dest-search input::placeholder { color: #a3a3a3; opacity: 1; }
 .dest-search input::-webkit-search-cancel-button { display: none; }
 .dest-list { margin: 12px 0 0; padding: 0; list-style: none; }
@@ -322,3 +331,7 @@ img { display: block; user-select: none; }
 .activity-row.is-new { animation: activity-in 400ms cubic-bezier(.23,1,.32,1) 200ms both; }
 .conversion-tokens > .asset, .activity-usdt .asset { border-radius: 50%; }
 @media (prefers-reduced-motion: reduce) { .activity-row.is-new { animation: none; } }
+/* break-ui test-data switch (dev only, never in the build). Plain chrome, not part of the design. */
+.data-toggle { position: fixed; left: 50%; bottom: 12px; z-index: 100; transform: translateX(-50%); display: flex; gap: 2px; padding: 3px; border-radius: 10px; background: #e4e4e7; font: 12px/1 system-ui, sans-serif; box-shadow: 0 1px 2px #0000001a; }
+.data-toggle button { padding: 6px 10px; border-radius: 7px; color: #52525b; white-space: nowrap; }
+.data-toggle button[aria-pressed="true"] { background: white; color: #18181b; box-shadow: 0 1px 2px #0000001f; }

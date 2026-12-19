@@ -25,7 +25,10 @@ export const convertForm = {
   ],
 } as const;
 // Convert, step 1 modal: assets the user can convert from, grouped by account.
-export const sourceAccounts = [
+type TokenIcon = 'usdc40' | 'usdt40' | 'pyusd40' | 'eurc40' | 'dai40';
+export type SourceAccount = { account: string; assets: { id: string; name: string; ticker: string; icon: TokenIcon; balance: string }[] };
+export type SourceAsset = SourceAccount['assets'][number] & { account: string };
+const demoAccounts: SourceAccount[] = [
   { account: 'Every Day', assets: [{ id: 'everyday-usdc', name: 'USDC', ticker: 'USDC', icon: 'usdc40', balance: '$520.83' }] },
   { account: 'Savings', assets: [
     { id: 'savings-usdt', name: 'Tether', ticker: 'USDT', icon: 'usdt40', balance: '$1,000.01' },
@@ -36,17 +39,46 @@ export const sourceAccounts = [
     { id: 'yield-eurc', name: 'EURC', ticker: 'EURC', icon: 'eurc40', balance: '€3,000.38' },
     { id: 'yield-usdc', name: 'USDC', ticker: 'USDC', icon: 'usdc40', balance: '$100.23' },
   ] },
-] as const;
-export type SourceAsset = (typeof sourceAccounts)[number]['assets'][number] & { account: string };
+];
+
+// break-ui fixtures, dev only: ?data=worst | empty | one swaps the data the screens read.
+// "worst" is realistic production data: a zero balance, a long joint-account name, a
+// seven-figure balance, and an account holding six assets.
+const worstAccounts: SourceAccount[] = [
+  { account: 'Everyday spending', assets: [{ id: 'w-everyday-usdc', name: 'USDC', ticker: 'USDC', icon: 'usdc40', balance: '$0.00' }] },
+  { account: 'Emergency fund – joint with Bartholomew', assets: [
+    { id: 'w-joint-usdt', name: 'Tether', ticker: 'USDT', icon: 'usdt40', balance: '$1,284,567.89' },
+    { id: 'w-joint-pyusd', name: 'PayPal USD', ticker: 'PYUSD', icon: 'pyusd40', balance: '$12.40' },
+  ] },
+  { account: 'Yield', assets: [
+    { id: 'w-yield-eurc', name: 'EURC', ticker: 'EURC', icon: 'eurc40', balance: '€3,000.38' },
+    { id: 'w-yield-dai', name: 'Dai Stablecoin', ticker: 'DAI', icon: 'dai40', balance: '$48,210.07' },
+    { id: 'w-yield-usdc', name: 'USDC', ticker: 'USDC', icon: 'usdc40', balance: '$100.23' },
+    { id: 'w-yield-usdt', name: 'Tether', ticker: 'USDT', icon: 'usdt40', balance: '$7.50' },
+    { id: 'w-yield-pyusd', name: 'PayPal USD', ticker: 'PYUSD', icon: 'pyusd40', balance: '$1,120.29' },
+    { id: 'w-yield-eurc-2', name: 'EURC', ticker: 'EURC', icon: 'eurc40', balance: '€0.07' },
+  ] },
+];
+export const dataModes = ['demo', 'worst', 'empty', 'one'] as const;
+export type DataMode = (typeof dataModes)[number];
+const requested = new URLSearchParams(location.search).get('data');
+export const dataMode: DataMode = import.meta.env.DEV && dataModes.includes(requested as DataMode) ? requested as DataMode : 'demo';
+const oneAccount: SourceAccount[] = [{ account: 'Every Day', assets: [{ id: 'one-usdc', name: 'USDC', ticker: 'USDC', icon: 'usdc40', balance: '$520.83' }] }];
+const fixtures: Record<DataMode, SourceAccount[]> = { demo: demoAccounts, worst: worstAccounts, empty: [], one: oneAccount };
+export const sourceAccounts = fixtures[dataMode];
 // Convert, destination modal (5826:32220): tokens the user can convert to. USDT is the card's default.
 export type Token = { id: string; name: string; ticker: string; symbol: '$' | '€'; icon: 'tetherUsdt' | 'usdc40' | 'pyusd40' | 'eurc40' | 'dai40' };
 export const defaultTarget: Token = { id: 'usdt', name: 'Tether', ticker: 'USDT', symbol: '$', icon: 'tetherUsdt' };
-export const destinationTokens: Token[] = [
+const demoTokens: Token[] = [
   { id: 'usdc', name: 'USDC', ticker: 'USDC', symbol: '$', icon: 'usdc40' },
   { id: 'pyusd', name: 'PayPal USD', ticker: 'PYUSD', symbol: '$', icon: 'pyusd40' },
   { id: 'eurc', name: 'EURC', ticker: 'EURC', symbol: '€', icon: 'eurc40' },
   { id: 'dai', name: 'DAI', ticker: 'DAI', symbol: '$', icon: 'dai40' },
 ];
+// Worst case adds a token the backend could list before the app knows its price or icon.
+export const destinationTokens: Token[] = dataMode === 'worst'
+  ? [...demoTokens, { id: 'usdg', name: 'Global Dollar (Paxos)', ticker: 'USDG', symbol: '$', icon: 'usdc40' }]
+  : dataMode === 'empty' ? [] : demoTokens;
 // Example pricing for the live calculation (not market data). The fee line is 0.5% of the amount.
 // The "Fees breakdown" sheet uses the frame's own figures ($0.22 + $0.22 = $0.44 on $100), scaled
 // to the amount, so it does not add up to the fee line, as in Figma. Each token has a USD price,

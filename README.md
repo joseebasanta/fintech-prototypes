@@ -5,7 +5,7 @@ Prototipos interactivos de interfaces móviles creados a partir de diseños en F
 ## Prototipos
 
 - [`banesco-figma/`](./banesco-figma): inicio de Banesco y comprobante de una operación exitosa. Servidor local en el puerto **5173**.
-- [`fintech-app/`](./fintech-app): home de la fintech y revisión de un intercambio USDC → USDT. Servidor local en el puerto **5174**. Los pasos intermedios se incorporarán cuando estén diseñados.
+- [`fintech-app/`](./fintech-app): home de la fintech y flujo completo de Convert (elegir cuenta y token, importe, comisiones, tipo de cambio, revisión, confirmación y Activity). Servidor local en el puerto **5174**.
 
 Cada aplicación tiene sus componentes, estilos, assets, datos de ejemplo y dependencias. Ambas usan una referencia de **375 × 812 px**.
 
