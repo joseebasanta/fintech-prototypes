@@ -15,7 +15,7 @@ export const exchange = {
 };
 // Convert, step 1: source account not chosen yet. Amounts are the Figma placeholders.
 export const convertForm = {
-  sourceLabel: 'Account', sourcePlaceholder: 'Choose Asset',
+  sourceLabel: 'Jar', sourcePlaceholder: 'Choose Asset',
   amountPlaceholder: '$100.00',
   targetLabel: 'Convert to',
   lines: [
