@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import AssetSheet from './AssetSheet';
 import DestinationModal from './DestinationModal';
 import Numpad from './Numpad';
-import { convertForm, defaultTarget } from './data';
+import { conversionPricing, convertForm, defaultTarget } from './data';
 import type { SourceAsset, Token } from './data';
 import type { Navigation, Notify } from './navigation';
 import { AssetImage, HomeIndicator, StatusBar } from './ui';
@@ -15,9 +15,16 @@ const sourceBalance = (asset: SourceAsset) => `${asset.balance.replace(/^[^\d]+/
 
 // The pad has no decimal key, so digits fill from the cents: 1, 0, 0, 0, 0 → $100.00.
 const maxDigits = 9;
-function formatCents(cents: string) {
-  const value = Number(cents);
-  return `$${Math.floor(value / 100).toLocaleString('en-US')}.${String(value % 100).padStart(2, '0')}`;
+const money = (symbol: string, cents: number) => `${symbol}${Math.floor(cents / 100).toLocaleString('en-US')}.${String(cents % 100).padStart(2, '0')}`;
+const currencyOf = (asset: SourceAsset | null) => asset?.balance.match(/^[^\d]+/)?.[0] ?? '$';
+
+// Fee and total come off the source amount; the target receives total × rate. All in whole cents.
+function quote(cents: number, source: SourceAsset | null, target: Token) {
+  const { feeRate, usdPrice } = conversionPricing;
+  const rate = source ? usdPrice[source.ticker] / usdPrice[target.ticker] : null;
+  const fee = Math.round(cents * feeRate);
+  const total = cents - fee;
+  return { rate, fee, total, received: rate === null ? null : Math.round(total * rate) };
 }
 
 export default function ConvertScreen({ navigate, notify }: { navigate: Navigation; notify: Notify }) {
@@ -49,6 +56,16 @@ export default function ConvertScreen({ navigate, notify }: { navigate: Navigati
     const node = screen.current;
     return () => { removeEventListener('keydown', onKey); node?.removeEventListener('pointerdown', onPointer); };
   }, [keypadOpen]);
+  const symbol = currencyOf(source);
+  const cents = Number(amount || 0);
+  const live = quote(cents, source, target);
+  // Before an amount is typed, the lines keep the frame's reference values next to the $100.00 placeholder.
+  const lineValues = {
+    subtract: cents ? money(symbol, live.fee) : convertForm.lines[0].value,
+    equal: cents ? money(symbol, live.total) : convertForm.lines[1].value,
+    multiply: live.rate === null ? convertForm.lines[2].value : live.rate.toFixed(4),
+  };
+  const received = cents && live.received !== null ? money(target.symbol, live.received) : null;
   function selectSource(asset: SourceAsset) { setSource(asset); setSheetOpen(false); }
   function selectTarget(token: Token) { setTarget(token); setTargetOpen(false); }
   // 5817:26946 (nothing chosen) and 5817:26953 (source selected) are two states of one screen.
@@ -64,11 +81,11 @@ export default function ConvertScreen({ navigate, notify }: { navigate: Navigati
         <span className="convert-chevron"><AssetImage name="chevron" width={20} /></span>
       </button>
       <AssetImage name="divider" width={327} height={1} className="convert-divider" />
-      <button ref={amountButton} className={`convert-amount${amount ? ' filled' : ''}`} aria-label={`Amount to convert: ${amount ? formatCents(amount) : 'not entered'}`} aria-expanded={keypadOpen} onClick={() => setKeypadOpen(true)}>{amount ? formatCents(amount) : convertForm.amountPlaceholder}</button>
+      <button ref={amountButton} className={`convert-amount${amount ? ' filled' : ''}`} aria-label={`Amount to convert: ${amount ? money(symbol, cents) : 'not entered'}`} aria-expanded={keypadOpen} onClick={() => setKeypadOpen(true)}>{amount ? money(symbol, cents) : convertForm.amountPlaceholder}</button>
     </section>
 
     <ul className="convert-lines" data-node-id="5817:26948">{convertForm.lines.map(line => <li key={line.label}>
-      <span className="convert-line-value"><span className="convert-line-icon"><AssetImage name={feeIcons[line.icon]} width={18} /></span>{line.value}</span>
+      <span className="convert-line-value"><span className="convert-line-icon"><AssetImage name={feeIcons[line.icon]} width={18} /></span>{lineValues[line.icon]}</span>
       {line.link === 'all'
         ? <button className="convert-line-label underline" onClick={() => notify(line.info)}>{line.label}</button>
         : line.link
@@ -81,7 +98,7 @@ export default function ConvertScreen({ navigate, notify }: { navigate: Navigati
         <span className="convert-target-label">{convertForm.targetLabel}</span>
         <span className="token-select"><AssetImage name={target.icon} width={20} className="token-select-icon" /><span>{target.ticker}</span><AssetImage name="chevron" width={20} /></span>
       </button>
-      <p className="convert-amount">{convertForm.amountPlaceholder}</p>
+      <p className={`convert-amount${received ? ' filled' : ''}`} aria-label={`You receive: ${received ? `${received} ${target.ticker}` : 'not calculated yet'}`}>{received ?? convertForm.amountPlaceholder}</p>
     </section>
 
     <div ref={dock} className="convert-dock" data-node-id="5817:26952"><div className="dock-spacer" /><div className="confirm-button-container"><button className="confirm-button press" onClick={() => { setKeypadOpen(false); navigate('confirmation'); }}>Continue</button></div><div className="dock-safe-area" /></div>

@@ -37,14 +37,20 @@ export const sourceAccounts = [
 ] as const;
 export type SourceAsset = (typeof sourceAccounts)[number]['assets'][number] & { account: string };
 // Convert, destination modal (5826:32220): tokens the user can convert to. USDT is the card's default.
-export type Token = { id: string; name: string; ticker: string; icon: 'tetherUsdt' | 'usdc40' | 'pyusd40' | 'eurc40' | 'dai40' };
-export const defaultTarget: Token = { id: 'usdt', name: 'Tether', ticker: 'USDT', icon: 'tetherUsdt' };
+export type Token = { id: string; name: string; ticker: string; symbol: '$' | '€'; icon: 'tetherUsdt' | 'usdc40' | 'pyusd40' | 'eurc40' | 'dai40' };
+export const defaultTarget: Token = { id: 'usdt', name: 'Tether', ticker: 'USDT', symbol: '$', icon: 'tetherUsdt' };
 export const destinationTokens: Token[] = [
-  { id: 'usdc', name: 'USDC', ticker: 'USDC', icon: 'usdc40' },
-  { id: 'pyusd', name: 'PayPal USD', ticker: 'PYUSD', icon: 'pyusd40' },
-  { id: 'eurc', name: 'EURC', ticker: 'EURC', icon: 'eurc40' },
-  { id: 'dai', name: 'DAI', ticker: 'DAI', icon: 'dai40' },
+  { id: 'usdc', name: 'USDC', ticker: 'USDC', symbol: '$', icon: 'usdc40' },
+  { id: 'pyusd', name: 'PayPal USD', ticker: 'PYUSD', symbol: '$', icon: 'pyusd40' },
+  { id: 'eurc', name: 'EURC', ticker: 'EURC', symbol: '€', icon: 'eurc40' },
+  { id: 'dai', name: 'DAI', ticker: 'DAI', symbol: '$', icon: 'dai40' },
 ];
+// Example pricing for the live calculation (not market data). The fee is a share of the amount;
+// each token has a USD price, and the rate is source price ÷ target price (USDT → USDC = 0.9988).
+export const conversionPricing = {
+  feeRate: 0.005,
+  usdPrice: { USDC: 1, USDT: 0.9988, PYUSD: 0.9997, EURC: 1.0842, DAI: 0.9999 } as Record<string, number>,
+};
 export const designLinks = {
   home: 'https://www.figma.com/design/QX0nd3vScvln0yTmSlPIoL/01.-Porfolio?node-id=5799-26052',
   convert: 'https://www.figma.com/design/QX0nd3vScvln0yTmSlPIoL/01.-Porfolio?node-id=5817-26946',
