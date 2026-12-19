@@ -16,6 +16,8 @@ button, a, [role="button"] { touch-action: manipulation; }
 button, [role="button"] { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; padding: 0; }
 button:focus-visible, a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+/* Text buttons dim on press (as iOS does) and fade back instead of snapping. */
+button { transition: opacity 160ms var(--ease-out); }
 button:active { opacity: .72; }
 h1, h2, h3, p, dl, dd { margin: 0; }
 a { color: inherit; }
@@ -145,8 +147,8 @@ img { display: block; user-select: none; }
 .confirm-button { width: 343px; height: 56px; border-radius: 1000px; background: var(--blue); box-shadow: 0 8px 40px #0000001f; font-size: 18px; line-height: 24px; font-weight: 510; letter-spacing: -.27px; color: white; }
 .dock-safe-area { height: 34px; }
 .convert-screen { background: #f2f4f8; --ease-out: cubic-bezier(.23,1,.32,1); }
-.press, .quick-action, .tab, .activity-row, .pot-tile, .confirmation-navigation .back-button { transition: transform 160ms var(--ease-out); }
-.press:active, .quick-action:active, .tab:active, .pot-tile:active, .confirmation-navigation .back-button:active { opacity: 1; transform: scale(.97); }
+.press, .quick-action, .tab, .activity-row, .pot-tile, .glass-button, .currency-select { transition: transform 160ms var(--ease-out); }
+.press:active, .quick-action:active, .tab:active, .pot-tile:active, .glass-button:active, .currency-select:active { opacity: 1; transform: scale(.97); }
 /* Wide rows scale less, so their edges don't visibly pull in. */
 .activity-row:active { opacity: 1; transform: scale(.985); }
 .convert-navigation { position: absolute; left: 0; top: 44px; width: 375px; height: 48px; }
@@ -269,7 +271,7 @@ img { display: block; user-select: none; }
 .np-delete { background: none; color: #595959; font-size: 22px; }
 .np-delete:active { background: #0000000f; }
 @media (prefers-reduced-motion: reduce) { .convert-dock, .numpad { transition: none; } }
-@media (prefers-reduced-motion: reduce) { .press, .quick-action, .tab, .activity-row, .pot-tile, .confirmation-navigation .back-button { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .press, .quick-action, .tab, .activity-row, .pot-tile, .glass-button, .currency-select { transition: none; } }
 .toast { position: absolute; bottom: 140px; left: 24px; right: 24px; padding: 12px 16px; border-radius: 12px; background: #172656f2; color: white; z-index: 10; font-size: 13px; line-height: 18px; text-align: center; box-shadow: 0 4px 24px #0002; }
 .clean-view .viewer-toolbar, .clean-view .viewer-footer { display: none; }
 .clean-view .prototype-stage { padding: 0; }
@@ -384,3 +386,13 @@ img { display: block; user-select: none; }
 
 /* Over-balance: amount and balance line ease into red instead of snapping. */
 .convert-amount, .convert-account-copy span { transition: color 160ms var(--ease-out); }
+
+/* Sheets leave faster than they arrive: the user already decided to close, so the system
+   responds quickly (enter 500ms, exit 350ms; a fast swipe still shortens it). */
+.asset-sheet[data-ending-style], .fee-sheet[data-ending-style], .success-sheet[data-ending-style] { transition-duration: calc(350ms * var(--drawer-swipe-strength, 1)); }
+.sheet-backdrop[data-ending-style] { transition-duration: 350ms; }
+
+/* Toasts rise into place instead of appearing. */
+.toast { transition: opacity 250ms var(--ease-out), transform 250ms var(--ease-out); }
+@starting-style { .toast { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { @starting-style { .toast { transform: none; } } }
