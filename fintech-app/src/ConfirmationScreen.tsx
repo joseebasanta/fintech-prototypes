@@ -40,7 +40,7 @@ export default function ConfirmationScreen({ navigate, draft, onConfirmed }: { n
   }
   // 5817:28761 replaces the blurred art of 5799:26118 with the flat Convert background.
   return <section ref={screen} className="screen confirmation-screen" aria-label="Confirm conversion" data-node-id="5817:28761"><StatusBar />
-    <header className="confirmation-navigation"><button className="back-button glass-button" aria-label="Back to convert" onClick={() => navigate('convert')}><AssetImage name="back" /></button><button className="cancel-button glass-button" onClick={() => navigate('home')}>Cancel</button></header>
+    <header className="confirmation-navigation"><button className="back-button glass-button" aria-label="Back to convert" onClick={() => navigate('convert')}><AssetImage name="back" /></button></header>
     <div className="confirmation-intro" data-node-id="5817:28779"><ConversionTokens large tokens={[tokenArt[details.from].large, tokenArt[details.to].large]} /><h1>{details.title}</h1></div>
     <dl className="confirmation-details white-card" data-node-id="5817:28772">
       <div><dt>Convert {details.from}</dt><dd><AssetImage name={tokenArt[details.from].small} width={16} />{details.amount}</dd></div>
