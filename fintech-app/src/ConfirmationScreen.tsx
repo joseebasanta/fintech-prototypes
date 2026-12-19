@@ -1,9 +1,10 @@
 import { exchange } from './data';
 import type { Navigation, Notify } from './navigation';
-import { AssetImage, Avatar, Background, ConversionTokens, HomeIndicator, StatusBar } from './ui';
+import { AssetImage, Avatar, ConversionTokens, HomeIndicator, StatusBar } from './ui';
 
 export default function ConfirmationScreen({ navigate, notify }: { navigate: Navigation; notify: Notify }) {
-  return <section className="screen confirmation-screen" aria-label="Confirm conversion" data-node-id="5799:26118"><Background /><StatusBar />
+  // 5817:28761 replaces the blurred art of 5799:26118 with the flat Convert background.
+  return <section className="screen confirmation-screen" aria-label="Confirm conversion" data-node-id="5817:28761"><StatusBar />
     <header className="confirmation-navigation"><button className="back-button glass-button" aria-label="Back to convert" onClick={() => navigate('convert')}><AssetImage name="back" /></button><button className="cancel-button glass-button" onClick={() => navigate('home')}>Cancel</button></header>
     <div className="confirmation-intro" data-node-id="5799:26136"><ConversionTokens large /><h1>{exchange.title}</h1></div>
     <dl className="confirmation-details white-card" data-node-id="5799:26129">

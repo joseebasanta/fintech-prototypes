@@ -30,7 +30,7 @@ npm run dev
 - `src/FeeSheet.tsx`: hoja flotante “Fees breakdown” con el desglose de comisiones (Base UI Drawer).
 - `src/RateSheet.tsx`: hoja inferior “Exchange Rate” con el tipo de cambio y su historial (Base UI Drawer).
 - `src/Numpad.tsx`: teclado numérico para escribir el importe de origen.
-- `src/ConfirmationScreen.tsx`: revisión del intercambio y sus controles.
+- `src/ConfirmationScreen.tsx`: revisión del intercambio y sus controles, sobre el mismo fondo plano (#f2f4f8) que Convert.
 - `src/ChromeCard.tsx`: composición de la tarjeta metálica con los SVG originales.
 - `src/ui.tsx`: imágenes, barra de estado, tokens, material de vidrio y desenfoque.
 - `src/data.ts`: textos e importes de ejemplo, separados de la presentación.
@@ -57,7 +57,7 @@ Para añadir un flujo, incorporar sus pantallas a `navigation.ts`, crear los com
 - [Convert — Fees breakdown (Modal)](https://www.figma.com/design/QX0nd3vScvln0yTmSlPIoL/01.-Porfolio?node-id=5826-32898).
 - [Convert — Exchange rate (Modal)](https://www.figma.com/design/QX0nd3vScvln0yTmSlPIoL/01.-Porfolio?node-id=5827-34625).
 - [Convert — Enter source amount](https://www.figma.com/design/QX0nd3vScvln0yTmSlPIoL/01.-Porfolio?node-id=5817-26960).
-- [Confirmation](https://www.figma.com/design/QX0nd3vScvln0yTmSlPIoL/01.-Porfolio?node-id=5799-26118).
+- [Convert — Review and confirm](https://www.figma.com/design/QX0nd3vScvln0yTmSlPIoL/01.-Porfolio?node-id=5817-28761) (sustituye al frame anterior [Confirmation](https://www.figma.com/design/QX0nd3vScvln0yTmSlPIoL/01.-Porfolio?node-id=5799-26118), que tenía el fondo desenfocado del home).
 
 Se conservan los textos de los frames, incluidos “Recibe”, “Recive” y “convertion”, y sus importes de referencia (salvo “$99.95”, que en el cálculo real con 0,5 % de comisión es $99.50); “Contunie” se corrige a “Continue” y la etiqueta “Rate” se mantiene como “Live exchange rate”. El fondo, reflejos, iconos, avatares y tokens son assets originales; las pantallas están construidas con componentes y texto editable.
 

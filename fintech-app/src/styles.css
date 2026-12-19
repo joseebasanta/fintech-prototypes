@@ -130,7 +130,9 @@ img { display: block; user-select: none; }
 .confirmation-details > div { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 16px; font-size: 12px; line-height: 16px; font-weight: 510; letter-spacing: .36px; }
 .confirmation-details dt { color: var(--muted); }
 .confirmation-details dd { display: flex; align-items: center; gap: 6px; text-align: right; white-space: nowrap; }
+.confirmation-screen { background: #f2f4f8; }
 .confirmation-dock { position: absolute; left: 0; bottom: 0; width: 375px; }
+.confirmation-dock .dock-spacer { background: none; }
 .dock-spacer { height: 16px; background: white; }
 .confirm-button-container { padding: 0 16px 16px; }
 .confirm-button { width: 343px; height: 56px; border-radius: 1000px; background: var(--blue); box-shadow: 0 8px 40px #0000001f; font-size: 18px; line-height: 24px; font-weight: 510; letter-spacing: -.27px; color: white; }
