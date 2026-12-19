@@ -4,7 +4,7 @@ import { currencyOf, money, quote, tokenArt } from './conversion';
 import type { ConversionRecord, ConvertDraft } from './conversion';
 import { exchange } from './data';
 import type { Navigation, Notify } from './navigation';
-import { AssetImage, Avatar, ConversionTokens, HomeIndicator, StatusBar } from './ui';
+import { AssetImage, ConversionTokens, JarAvatar, HomeIndicator, StatusBar } from './ui';
 
 // Shows what was chosen on Convert. Opened without a source and amount (from the screen
 // switcher or a link), it falls back to the frame's reference values.
@@ -47,7 +47,7 @@ export default function ConfirmationScreen({ navigate, draft, onConfirmed }: { n
       <div><dt>Recive {details.to}</dt><dd><AssetImage name={tokenArt[details.to].small} width={16} />{details.received}</dd></div>
       <div><dt>Fees</dt><dd>{details.fees}</dd></div>
       <div><dt>Convertion rate</dt><dd>{details.rate}</dd></div>
-      <div><dt>From jar</dt><dd><Avatar size={16} />{details.account}</dd></div>
+      <div><dt>From jar</dt><dd><JarAvatar name={details.account} size={16} />{details.account}</dd></div>
     </dl>
     <div className="confirmation-dock"><div className="dock-spacer" /><div className="confirm-button-container"><button className="confirm-button press" aria-haspopup="dialog" onClick={confirm}>Confirm</button></div><div className="dock-safe-area" /></div>
     <HomeIndicator />

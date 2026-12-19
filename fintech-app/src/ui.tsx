@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
+import { jarAvatar } from './data';
 
 export const assets = {
   flag: '21c9f.svg', activityUsdc: '46661.svg', activityUsdt: 'e9e8f.svg',
@@ -47,6 +48,13 @@ export function LiquidGlassRegularSmall({ children }: { children: ReactNode }) {
 export function EdgeBlur() { return <div className="edge-blur" aria-hidden="true"><div className="edge-progressive" /><div className="edge-middle" /><div className="edge-deep" /><div className="edge-soft" /></div>; }
 export function Avatar({ size }: { size: number }) {
   return <span className="avatar-image" style={{ width: size, height: size }}><AssetImage name="avatar" width={size} /><AssetImage name="avatarOverlay" width={size} /></span>;
+}
+// Glossy jar badge (CSS only): tone gradient, lit top rim, tinted glow.
+export function JarAvatar({ name, size, className = '' }: { name: string; size: number; className?: string }) {
+  const { tone, initials } = jarAvatar(name);
+  return <span className={`jar-avatar ${className}`.trim()} data-tone={tone} aria-hidden="true" style={{ '--size': size, '--glyph': `url(./assets/${assets.pot})` } as CSSProperties}>
+    {initials ? <span className="jar-avatar-initials">{initials}</span> : <span className="jar-avatar-glyph" />}
+  </span>;
 }
 export function ConversionTokens({ large = false, tokens }: { large?: boolean; tokens?: [Asset, Asset] }) {
   const [from, to] = tokens ?? (large ? ['usdc', 'usdt'] : ['activityUsdc', 'activityUsdt']);

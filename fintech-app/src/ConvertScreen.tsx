@@ -10,7 +10,7 @@ import type { SourceAsset, Token } from './data';
 import { currencyOf, money, quote } from './conversion';
 import type { ConvertDraft } from './conversion';
 import type { Navigation, Notify } from './navigation';
-import { AssetImage, HomeIndicator, StatusBar } from './ui';
+import { AssetImage, HomeIndicator, JarAvatar, StatusBar } from './ui';
 import type { Asset } from './ui';
 
 const feeIcons: Record<(typeof convertForm.lines)[number]['icon'], Asset> = { subtract: 'feeSubtract', equal: 'feeEqual', multiply: 'feeMultiply' };
@@ -90,7 +90,7 @@ export default function ConvertScreen({ navigate, draft, onDraftChange }: { navi
 
     <section className="convert-card white-card convert-source" aria-label="Convert from" data-node-id="5817:26947">
       <button className="convert-account press" aria-haspopup="dialog" aria-expanded={sheetOpen} onClick={() => setSheetOpen(true)}>
-        <span className="convert-account-icon">{source ? <AssetImage name="user6" width={20} /> : <AssetImage name="addLine" width={20} />}</span>
+        <span className="convert-account-icon">{source ? <JarAvatar key={source.account} name={source.account} size={36} className={swapped(source.account !== opened.current.source?.account)} /> : <AssetImage name="addLine" width={20} />}</span>
         <span key={source ? `${source.account}-${source.id}` : 'empty'} className={['convert-account-copy', swapped(source !== opened.current.source)].filter(Boolean).join(' ')}>{source
           ? <><strong>{source.account}</strong><span className={overBalance ? 'is-error' : undefined} aria-live="polite">{overBalance ? `Only ${sourceBalance(source)} available` : sourceBalance(source)}</span></>
           : <><strong>{convertForm.sourceLabel}</strong><span>{convertForm.sourcePlaceholder}</span></>}</span>

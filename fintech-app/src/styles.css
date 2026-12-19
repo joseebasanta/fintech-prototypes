@@ -159,7 +159,6 @@ img { display: block; user-select: none; }
 .convert-navigation h1 { position: absolute; left: 0; right: 0; top: 12px; text-align: center; font-size: 18px; line-height: 24px; font-weight: 510; letter-spacing: .36px; pointer-events: none; }
 .convert-card { position: absolute; left: 16px; padding: 8px; overflow: hidden; }
 .convert-source { top: 132px; }
-.has-source .convert-account-icon > .asset { border-radius: 4px; }
 .convert-target { top: 384px; }
 .convert-account { display: flex; align-items: center; width: 100%; height: 48px; text-align: left; border-radius: 12px; }
 .convert-account-icon { width: 48px; height: 48px; flex: none; display: grid; place-items: center; }
@@ -402,3 +401,14 @@ img { display: block; user-select: none; }
 /* Bottom sheets extend below the screen, as on iOS: when one is stretched up past its open
    position (Base UI's rubber band), the extension fills the gap instead of showing the scrim. */
 .asset-sheet::after { content: ''; position: absolute; left: 0; right: 0; top: calc(100% - 1px); height: 120px; background: inherit; backdrop-filter: inherit; pointer-events: none; }
+
+/* Jar avatars: glossy round badge, lighter on top, lit rim, tinted glow (CSS only). */
+.jar-avatar { --size: 36; --s: calc(var(--size) * 1px); position: relative; flex: none; width: var(--s); height: var(--s); border-radius: 50%; display: grid; place-items: center; overflow: hidden;
+  background: radial-gradient(120% 70% at 50% 0%, #ffffff59, #fff0 60%), linear-gradient(180deg, var(--avatar-top), var(--avatar-bottom));
+  box-shadow: inset 0 calc(var(--s) / 36) 0 #ffffffb3, inset 0 calc(var(--s) / -36) calc(var(--s) / 24) var(--avatar-shade), inset 0 0 0 .5px #ffffff4d, 0 calc(var(--s) / 18) calc(var(--s) / 6) var(--avatar-glow); }
+.jar-avatar[data-tone='gray'] { --avatar-top: #d3d6dc; --avatar-bottom: #9fa4ae; --avatar-ink: #3c4049; --avatar-shade: #4b505b40; --avatar-glow: #4b505b40; }
+.jar-avatar[data-tone='purple'] { --avatar-top: #cbbcfa; --avatar-bottom: #9d84ec; --avatar-ink: #3b2a7a; --avatar-shade: #4a2fb044; --avatar-glow: #6a4fd84d; }
+.jar-avatar[data-tone='yellow'] { --avatar-top: #fde58a; --avatar-bottom: #f2b830; --avatar-ink: #6b4500; --avatar-shade: #a8650044; --avatar-glow: #d1900055; }
+.jar-avatar-initials { font-family: 'SF Pro Rounded', ui-rounded, -apple-system, sans-serif; font-weight: 600; font-size: calc(var(--s) * .4); line-height: 1; letter-spacing: -.01em; color: var(--avatar-ink); }
+.jar-avatar-glyph { width: 56%; height: 56%; background: var(--avatar-ink); -webkit-mask: var(--glyph) center / contain no-repeat; mask: var(--glyph) center / contain no-repeat; }
+.pot-symbol:has(.jar-avatar) { background: none; }

@@ -3,7 +3,7 @@ import { wallet, pots } from './data';
 import { activityTime, money, tokenArt } from './conversion';
 import type { ConversionRecord } from './conversion';
 import type { Navigation, Notify } from './navigation';
-import { AssetImage, Avatar, Background, ConversionTokens, EdgeBlur, HomeIndicator, LiquidGlassRegularSmall, StatusBar } from './ui';
+import { AssetImage, Background, ConversionTokens, EdgeBlur, HomeIndicator, JarAvatar, LiquidGlassRegularSmall, StatusBar } from './ui';
 import type { Asset } from './ui';
 import ChromeCard from './ChromeCard';
 
@@ -39,7 +39,7 @@ function ActivityCard({ notify, viewAll, conversions }: { notify: Notify; viewAl
 }
 
 function PotTile({ pot, notify }: { pot: typeof pots[number]; notify: Notify }) {
-  return <button className="pot-tile" onClick={() => notify(`${pot.name} · ${pot.balance}`)}><span className="pot-heading"><span className="pot-symbol">{pot.avatar ? <Avatar size={20} /> : <AssetImage name="pot" width={20} />}</span><span>{pot.name}</span></span><span className="pot-balance">{'apy' in pot ? <span className="pot-apy">{pot.apy}</span> : null}<strong>{pot.balance}</strong></span></button>;
+  return <button className="pot-tile" onClick={() => notify(`${pot.name} · ${pot.balance}`)}><span className="pot-heading"><span className="pot-symbol">{pot.avatar ? <JarAvatar name={pot.name} size={24} /> : <AssetImage name="pot" width={20} />}</span><span>{pot.name}</span></span><span className="pot-balance">{'apy' in pot ? <span className="pot-apy">{pot.apy}</span> : null}<strong>{pot.balance}</strong></span></button>;
 }
 
 export default function HomeScreen({ navigate, notify, conversions }: { navigate: Navigation; notify: Notify; conversions: ConversionRecord[] }) {

@@ -5,6 +5,15 @@ export const pots = [
   { id: 'savings', name: 'Savings', balance: '$4,402.38', apy: '+6.00% APY' },
   { id: 'yield', name: 'Yield', balance: '$8,342.81', apy: '+6.00% APY' },
 ];
+// Jar avatars: Every Day is the user's own jar (their initials); the others show
+// the jar glyph in their own tone. Names differ in case between home and the sheet.
+export type JarTone = 'gray' | 'purple' | 'yellow';
+const jarAvatars: Record<string, { tone: JarTone; initials?: string }> = {
+  'every day': { tone: 'gray', initials: wallet.initials },
+  savings: { tone: 'purple' },
+  yield: { tone: 'yellow' },
+};
+export function jarAvatar(name: string) { return jarAvatars[name.trim().toLowerCase()] ?? { tone: 'gray' as JarTone }; }
 export const exchange = {
   title: 'Confirm convertion of USDC to USDT',
   from: '$99.52',
