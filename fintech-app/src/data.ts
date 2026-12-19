@@ -1,7 +1,7 @@
 // Preserve the current Figma copy and amounts. These are editable display data.
 export const wallet = { initials: 'JB', balance: '$14,480', cents: '.00', currency: 'USD' };
 export const pots = [
-  { id: 'every-day', name: 'Every day', balance: '$600.42', avatar: true },
+  { id: 'every-day', name: 'Every day', balance: '$600.42' },
   { id: 'savings', name: 'Savings', balance: '$4,402.38', apy: '+6.00% APY' },
   { id: 'yield', name: 'Yield', balance: '$8,342.81', apy: '+6.00% APY' },
 ];
