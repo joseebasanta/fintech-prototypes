@@ -8,22 +8,25 @@ import type { Asset } from './ui';
 
 const feeIcons: Record<(typeof convertForm.lines)[number]['icon'], Asset> = { subtract: 'feeSubtract', equal: 'feeEqual', multiply: 'feeMultiply' };
 
+// "$520.83" + USDC → "520.83 USDC", as in the selected-state frame.
+const sourceBalance = (asset: SourceAsset) => `${asset.balance.replace(/^[^\d]+/, '')} ${asset.ticker}`;
+
 export default function ConvertScreen({ navigate, notify }: { navigate: Navigation; notify: Notify }) {
   const screen = useRef<HTMLElement>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
-  const [, setSource] = useState<SourceAsset | null>(null);
+  const [source, setSource] = useState<SourceAsset | null>(null);
   const pickTarget = () => notify('The receive-token picker will be added when its design is ready.');
-  function selectSource(asset: SourceAsset) {
-    setSource(asset); setSheetOpen(false);
-    notify(`${asset.account} · ${asset.name} selected. The filled card will be added when its design is ready.`);
-  }
-  return <section ref={screen} className="screen convert-screen" aria-label="Convert" data-node-id="5817:26946"><StatusBar />
+  function selectSource(asset: SourceAsset) { setSource(asset); setSheetOpen(false); }
+  // 5817:26946 (nothing chosen) and 5817:26953 (source selected) are two states of one screen.
+  return <section ref={screen} className={`screen convert-screen${source ? ' has-source' : ''}`} aria-label="Convert" data-node-id={source ? '5817:26953' : '5817:26946'}><StatusBar />
     <header className="convert-navigation" data-node-id="5817:26950"><button className="back-button glass-button press" aria-label="Back to home" onClick={() => navigate('home')}><AssetImage name="back" /></button><h1>Convert</h1></header>
 
     <section className="convert-card white-card convert-source" aria-label="Convert from" data-node-id="5817:26947">
       <button className="convert-account press" aria-haspopup="dialog" aria-expanded={sheetOpen} onClick={() => setSheetOpen(true)}>
-        <span className="convert-account-icon"><AssetImage name="addLine" width={20} /></span>
-        <span className="convert-account-copy"><strong>{convertForm.sourceLabel}</strong><span>{convertForm.sourcePlaceholder}</span></span>
+        <span className="convert-account-icon">{source ? <AssetImage name="user6" width={20} /> : <AssetImage name="addLine" width={20} />}</span>
+        <span className="convert-account-copy">{source
+          ? <><strong>{source.account}</strong><span>{sourceBalance(source)}</span></>
+          : <><strong>{convertForm.sourceLabel}</strong><span>{convertForm.sourcePlaceholder}</span></>}</span>
         <span className="convert-chevron"><AssetImage name="chevron" width={20} /></span>
       </button>
       <AssetImage name="divider" width={327} height={1} className="convert-divider" />

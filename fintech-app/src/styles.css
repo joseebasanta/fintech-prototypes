@@ -143,6 +143,10 @@ img { display: block; user-select: none; }
 .convert-navigation h1 { position: absolute; left: 0; right: 0; top: 12px; text-align: center; font-size: 18px; line-height: 24px; font-weight: 510; letter-spacing: .36px; pointer-events: none; }
 .convert-card { position: absolute; left: 16px; padding: 8px; overflow: hidden; }
 .convert-source { top: 132px; }
+/* Selected state (5817:26953) sits 16px higher. The shift rides the sheet's close curve so the two read as one motion. */
+.convert-source, .convert-lines, .convert-target { transition: transform 500ms cubic-bezier(.32,.72,0,1); }
+.has-source :is(.convert-source, .convert-lines, .convert-target) { transform: translateY(-16px); }
+.has-source .convert-account-icon > .asset { border-radius: 4px; }
 .convert-target { top: 384px; }
 .convert-account { display: flex; align-items: center; width: 100%; height: 48px; text-align: left; border-radius: 12px; }
 .convert-account-icon { width: 48px; height: 48px; flex: none; display: grid; place-items: center; }
@@ -151,7 +155,7 @@ img { display: block; user-select: none; }
 .convert-account-copy strong { font-size: 16px; line-height: 20px; font-weight: 510; }
 .convert-account-copy span { font-size: 14px; line-height: 20px; letter-spacing: .28px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .convert-chevron { width: 48px; height: 48px; flex: none; display: grid; place-items: center; }
-.convert-divider { width: 100%; height: 1px; margin-top: 4px; }
+.convert-divider { width: 100%; height: 1px; margin-top: 3px; }
 .convert-amount { padding: 16px; text-align: center; font-size: 40px; line-height: 48px; font-weight: 590; letter-spacing: -.4px; color: #d1d1d1; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .convert-lines { position: absolute; left: 0; top: 296px; width: 375px; height: 72px; margin: 0; padding: 0 32px; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 12px; line-height: 16px; color: var(--muted); }
 .convert-lines li { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 16px; }
@@ -197,7 +201,7 @@ img { display: block; user-select: none; }
 .sheet-home-indicator { margin-top: auto; height: 34px; position: relative; flex: none; }
 .sheet-home-indicator::after { content: ''; position: absolute; bottom: 8px; left: 116px; width: 144px; height: 5px; border-radius: 100px; background: black; }
 @media (prefers-reduced-motion: reduce) { .asset-sheet, .sheet-backdrop { transition-property: opacity; } .asset-sheet[data-starting-style], .asset-sheet[data-ending-style] { transform: none; opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .press { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .press, .convert-source, .convert-lines, .convert-target { transition: none; } }
 .toast { position: absolute; bottom: 140px; left: 24px; right: 24px; padding: 12px 16px; border-radius: 12px; background: #172656f2; color: white; z-index: 10; font-size: 13px; line-height: 18px; text-align: center; box-shadow: 0 4px 24px #0002; }
 .clean-view .viewer-toolbar, .clean-view .viewer-footer { display: none; }
 .clean-view .prototype-stage { padding: 0; }

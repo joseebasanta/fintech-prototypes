@@ -33,11 +33,11 @@ npm run dev
 - `src/navigation.ts`: pantallas disponibles; se ampliará con los nuevos pasos.
 - `src/App.tsx`: visor, navegación y mensajes de interacción.
 - `src/styles.css`: colores, medidas y estilos propios de la fintech.
-- `public/assets/`: 52 archivos originales de Figma guardados localmente.
+- `public/assets/`: 53 archivos originales de Figma guardados localmente.
 
 ## Alcance actual y próximos flujos
 
-“Convert” y la pestaña “Exchange” abren el primer paso de Convert. Su flecha vuelve al home y “Continue” lleva a la revisión, cuya flecha regresa a Convert; “Cancel” vuelve al home. Tocar la tarjeta “Account” abre la hoja “Select Asset”; se cierra con la X, Escape, tocando el fondo o deslizándola hacia abajo. Elegir un activo cierra la hoja y muestra un aviso hasta que esté diseñada la tarjeta con el activo elegido. Elegir el token de destino, “fee” y “Live exchange rate” muestran mensajes breves hasta que sus pantallas estén diseñadas; los importes son los textos de referencia del frame. La pestaña “Activity” y “See all” desplazan el home hacia los movimientos; los pots inferiores se pueden consultar desplazando la pantalla.
+“Convert” y la pestaña “Exchange” abren el primer paso de Convert. Su flecha vuelve al home y “Continue” lleva a la revisión, cuya flecha regresa a Convert; “Cancel” vuelve al home. Tocar la tarjeta “Account” abre la hoja “Select Asset”; se cierra con la X, Escape, tocando el fondo o deslizándola hacia abajo. Elegir un activo cierra la hoja y la tarjeta pasa al estado seleccionado: muestra la cuenta y su saldo (por ejemplo, “Every Day · 520.83 USDC”) y el contenido sube 16 px, como en el frame, con la misma curva con la que se cierra la hoja. Se puede volver a abrir la hoja para cambiar el activo. Elegir el token de destino, “fee” y “Live exchange rate” muestran mensajes breves hasta que sus pantallas estén diseñadas; los importes son los textos de referencia del frame. La pestaña “Activity” y “See all” desplazan el home hacia los movimientos; los pots inferiores se pueden consultar desplazando la pantalla.
 
 “Confirm” muestra un mensaje de vista previa. No crea una operación, no modifica saldos y no presenta un resultado de éxito inventado. El siguiente paso se añadirá cuando esté diseñado. Los otros controles muestran mensajes breves mientras sus pantallas no estén disponibles.
 
@@ -48,6 +48,7 @@ Para añadir un flujo, incorporar sus pantallas a `navigation.ts`, crear los com
 - [Home](https://www.figma.com/design/QX0nd3vScvln0yTmSlPIoL/01.-Porfolio?node-id=5799-26052).
 - [Convert — Choose source account](https://www.figma.com/design/QX0nd3vScvln0yTmSlPIoL/01.-Porfolio?node-id=5817-26946).
 - [Convert — Select source asset (Modal)](https://www.figma.com/design/QX0nd3vScvln0yTmSlPIoL/01.-Porfolio?node-id=5826-30877).
+- [Convert — Source account selected](https://www.figma.com/design/QX0nd3vScvln0yTmSlPIoL/01.-Porfolio?node-id=5817-26953).
 - [Confirmation](https://www.figma.com/design/QX0nd3vScvln0yTmSlPIoL/01.-Porfolio?node-id=5799-26118).
 
 Se conservan los textos de los frames, incluidos “Recibe”, “Recive” y “convertion”, y sus importes de referencia. El fondo, reflejos, iconos, avatares y tokens son assets originales; las pantallas están construidas con componentes y texto editable.

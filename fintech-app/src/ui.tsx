@@ -19,7 +19,7 @@ export const assets = {
   tetherUsdt: 'eff80.svg',
   // Convert, step 1 modal (node 5826:30877)
   closeLarge: 'ba507.svg', sheetDivider: 'f9910.svg', listDivider: '5152c.svg',
-  usdc40: '2f31a.svg', usdt40: 'b9adf.svg', pyusd40: 'cd4c3.png', eurc40: '56e3f.png',
+  user6: '76839.svg', usdc40: '2f31a.svg', usdt40: 'b9adf.svg', pyusd40: 'cd4c3.png', eurc40: '56e3f.png',
 } as const;
 export type Asset = keyof typeof assets;
 export function AssetImage({ name, width = 24, height = width, className = '' }: { name: Asset; width?: number; height?: number; className?: string }) {
