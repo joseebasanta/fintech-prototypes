@@ -21,12 +21,13 @@ const currencyOf = (asset: SourceAsset | null) => asset?.balance.match(/^[^\d]+/
 
 // Fee and total come off the source amount; the target receives total × rate. All in whole cents.
 function quote(cents: number, source: SourceAsset | null, target: Token) {
-  const { feeParts, usdPrice } = conversionPricing;
+  const { feeRate, feeParts, usdPrice } = conversionPricing;
   const rate = source ? usdPrice[source.ticker] / usdPrice[target.ticker] : null;
-  const parts = feeParts.map(part => ({ label: part.label, cents: Math.round(cents * part.rate) }));
-  const fee = parts.reduce((sum, part) => sum + part.cents, 0);
+  const fee = Math.round(cents * feeRate);
   const total = cents - fee;
-  return { rate, parts, fee, total, received: rate === null ? null : Math.round(total * rate) };
+  const parts = feeParts.map(part => ({ label: part.label, cents: Math.round(cents * part.rate) }));
+  const partsTotal = parts.reduce((sum, part) => sum + part.cents, 0);
+  return { rate, fee, total, parts, partsTotal, received: rate === null ? null : Math.round(total * rate) };
 }
 
 export default function ConvertScreen({ navigate, notify }: { navigate: Navigation; notify: Notify }) {
@@ -68,7 +69,7 @@ export default function ConvertScreen({ navigate, notify }: { navigate: Navigati
     equal: cents ? money(symbol, live.total) : convertForm.lines[1].value,
     multiply: live.rate === null ? convertForm.lines[2].value : live.rate.toFixed(4),
   };
-  // The breakdown always adds up to the fee line: with no amount typed it uses the $100.00 placeholder.
+  // With no amount typed, the breakdown uses the $100.00 placeholder, which gives the frame's $0.22 + $0.22 = $0.44.
   const breakdown = quote(cents || 10000, source, target);
   const received = cents && live.received !== null ? money(target.symbol, live.received) : null;
   function selectSource(asset: SourceAsset) { setSource(asset); setSheetOpen(false); }
@@ -110,7 +111,7 @@ export default function ConvertScreen({ navigate, notify }: { navigate: Navigati
     <div className="numpad-slot" inert={!keypadOpen}><Numpad ref={keypad} onDigit={typeDigit} onDelete={deleteDigit} /></div>
     <HomeIndicator />
     <AssetSheet open={sheetOpen} onOpenChange={setSheetOpen} onSelect={selectSource} container={screen} />
-    <FeeSheet open={feesOpen} onOpenChange={setFeesOpen} lines={breakdown.parts.map(part => ({ label: part.label, value: money(symbol, part.cents) }))} total={money(symbol, breakdown.fee)} container={screen} />
+    <FeeSheet open={feesOpen} onOpenChange={setFeesOpen} lines={breakdown.parts.map(part => ({ label: part.label, value: money(symbol, part.cents) }))} total={money(symbol, breakdown.partsTotal)} container={screen} />
     <DestinationModal open={targetOpen} onOpenChange={setTargetOpen} onSelect={selectTarget} container={screen} />
   </section>;
 }

@@ -45,11 +45,13 @@ export const destinationTokens: Token[] = [
   { id: 'eurc', name: 'EURC', ticker: 'EURC', symbol: '€', icon: 'eurc40' },
   { id: 'dai', name: 'DAI', ticker: 'DAI', symbol: '$', icon: 'dai40' },
 ];
-// Example pricing for the live calculation (not market data). The fee is the sum of the parts in
-// the "Fees breakdown" sheet, each a share of the amount; each token has a USD price, and the
-// rate is source price ÷ target price (USDT → USDC = 0.9988).
+// Example pricing for the live calculation (not market data). The fee line is 0.5% of the amount.
+// The "Fees breakdown" sheet uses the frame's own figures ($0.22 + $0.22 = $0.44 on $100), scaled
+// to the amount, so it does not add up to the fee line, as in Figma. Each token has a USD price,
+// and the rate is source price ÷ target price (USDT → USDC = 0.9988).
 export const conversionPricing = {
-  feeParts: [{ label: 'Conversion fee', rate: 0.0025 }, { label: 'Exchange provider fee', rate: 0.0025 }],
+  feeRate: 0.005,
+  feeParts: [{ label: 'Conversion fee', rate: 0.0022 }, { label: 'Exchange provider fee', rate: 0.0022 }],
   usdPrice: { USDC: 1, USDT: 0.9988, PYUSD: 0.9997, EURC: 1.0842, DAI: 0.9999 } as Record<string, number>,
 };
 export const designLinks = {
