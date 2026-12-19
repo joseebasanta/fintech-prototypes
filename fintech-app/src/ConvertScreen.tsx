@@ -17,6 +17,8 @@ const feeIcons: Record<(typeof convertForm.lines)[number]['icon'], Asset> = { su
 
 // "$520.83" + USDC → "520.83 USDC", as in the selected-state frame.
 const sourceBalance = (asset: SourceAsset) => `${asset.balance.replace(/^[^\d]+/, '')} ${asset.ticker}`;
+// "$1,284,567.89" → 128456789 cents, to compare against the typed amount.
+const balanceCents = (asset: SourceAsset) => Math.round(Number(asset.balance.replace(/[^\d.]/g, '')) * 100);
 
 // The pad has no decimal key, so digits fill from the cents: 1, 0, 0, 0, 0 → $100.00.
 const maxDigits = 9;
@@ -56,8 +58,18 @@ export default function ConvertScreen({ navigate, draft, onDraftChange }: { navi
   const symbol = currencyOf(source);
   const cents = Number(amount || 0);
   const live = quote(cents, source, target);
-  // Continue needs both a source and an amount; until then it stays disabled.
-  const ready = source !== null && cents > 0;
+  // The fee comes out of the typed amount, so the amount itself can't be more than the balance.
+  const overBalance = source !== null && cents > balanceCents(source);
+  // Continue needs a source and an amount within its balance; until then it stays disabled.
+  const ready = source !== null && cents > 0 && !overBalance;
+  // The moment the amount goes over the balance, it shakes once (a single, non-reversible cue).
+  useEffect(() => {
+    if (!overBalance || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    amountButton.current?.animate(
+      [{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(5px)' }, { transform: 'translateX(-3px)' }, { transform: 'translateX(1px)' }, { transform: 'translateX(0)' }],
+      { duration: 360, easing: 'cubic-bezier(.23,1,.32,1)' },
+    );
+  }, [overBalance]);
   // Before an amount is typed, the lines keep the frame's reference values next to the $100.00 placeholder.
   const lineValues = {
     subtract: cents ? money(symbol, live.fee) : convertForm.lines[0].value,
@@ -77,12 +89,12 @@ export default function ConvertScreen({ navigate, draft, onDraftChange }: { navi
       <button className="convert-account press" aria-haspopup="dialog" aria-expanded={sheetOpen} onClick={() => setSheetOpen(true)}>
         <span className="convert-account-icon">{source ? <AssetImage name="user6" width={20} /> : <AssetImage name="addLine" width={20} />}</span>
         <span className="convert-account-copy">{source
-          ? <><strong>{source.account}</strong><span>{sourceBalance(source)}</span></>
+          ? <><strong>{source.account}</strong><span className={overBalance ? 'is-error' : undefined} aria-live="polite">{overBalance ? `Only ${sourceBalance(source)} available` : sourceBalance(source)}</span></>
           : <><strong>{convertForm.sourceLabel}</strong><span>{convertForm.sourcePlaceholder}</span></>}</span>
         <span className="convert-chevron"><AssetImage name="chevron" width={20} /></span>
       </button>
       <AssetImage name="divider" width={327} height={1} className="convert-divider" />
-      <button ref={amountButton} className={`convert-amount${amount ? ' filled' : ''}`} aria-label={`Amount to convert: ${amount ? money(symbol, cents) : 'not entered'}`} aria-expanded={keypadOpen} onClick={() => setKeypadOpen(true)}>{amount ? money(symbol, cents) : convertForm.amountPlaceholder}</button>
+      <button ref={amountButton} className={`convert-amount${amount ? ' filled' : ''}${overBalance ? ' is-error' : ''}`} aria-label={`Amount to convert: ${amount ? money(symbol, cents) : 'not entered'}${overBalance ? ', more than your balance' : ''}`} aria-expanded={keypadOpen} onClick={() => setKeypadOpen(true)}>{amount ? money(symbol, cents) : convertForm.amountPlaceholder}</button>
     </section>
 
     <ul className="convert-lines" data-node-id="5817:26948">{convertForm.lines.map(line => <li key={line.label}>
@@ -102,7 +114,7 @@ export default function ConvertScreen({ navigate, draft, onDraftChange }: { navi
       <p className={`convert-amount${received ? ' filled' : ''}`} aria-label={`You receive: ${received ? `${received} ${target.ticker}` : 'not calculated yet'}`}>{received ?? convertForm.amountPlaceholder}</p>
     </section>
 
-    <div ref={dock} className="convert-dock" data-node-id="5817:26952"><div className="dock-spacer" /><div className="confirm-button-container"><button className="confirm-button press" disabled={!ready} aria-describedby={ready ? undefined : 'convert-continue-hint'} onClick={() => { setKeypadOpen(false); navigate('confirmation'); }}>Continue</button><span id="convert-continue-hint" hidden>Choose an account and enter an amount to continue.</span></div><div className="dock-safe-area" /></div>
+    <div ref={dock} className="convert-dock" data-node-id="5817:26952"><div className="dock-spacer" /><div className="confirm-button-container"><button className="confirm-button press" disabled={!ready} aria-describedby={ready ? undefined : 'convert-continue-hint'} onClick={() => { setKeypadOpen(false); navigate('confirmation'); }}>Continue</button><span id="convert-continue-hint" hidden>{overBalance ? 'The amount is more than your balance.' : 'Choose an account and enter an amount to continue.'}</span></div><div className="dock-safe-area" /></div>
     <div className="numpad-slot" inert={!keypadOpen}><Numpad ref={keypad} onDigit={typeDigit} onDelete={deleteDigit} /></div>
     <HomeIndicator />
     <AssetSheet open={sheetOpen} onOpenChange={setSheetOpen} onSelect={selectSource} container={screen} />

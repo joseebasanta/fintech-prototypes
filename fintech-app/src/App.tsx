@@ -44,7 +44,7 @@ export default function App() {
       {screen === 'home' ? <HomeScreen key={homeVisit} navigate={navigate} notify={notify} conversions={conversions} /> : screen === 'convert' ? <ConvertScreen navigate={navigate} notify={notify} draft={draft} onDraftChange={setDraft} /> : <ConfirmationScreen navigate={navigate} notify={notify} draft={draft} onConfirmed={record => setConversions(list => [record, ...list])} />}
       {toast ? <div className="toast" role="status">{toast}</div> : null}
     </div></div></main>
-    {import.meta.env.DEV ? <DataToggle /> : null}
+    {import.meta.env.DEV && !clean ? <DataToggle /> : null}
     <footer className="viewer-footer"><span>375 × 812 <span className="footer-dot">·</span> {screens[screen].title}</span><button aria-pressed={actualSize} onClick={() => setActualSize(value => !value)}>{actualSize ? 'Ajustar a ventana' : `${Math.round(scale * 100)}% · Tamaño real`}</button><span>Prototipo interactivo</span></footer>
   </div>;
 }

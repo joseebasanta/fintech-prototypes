@@ -248,6 +248,8 @@ img { display: block; user-select: none; }
 @media (prefers-reduced-motion: reduce) { .dest-card, .keyboard { transition: none; } .dest-popup[data-starting-style] :is(.dest-card, .keyboard), .dest-popup[data-ending-style] :is(.dest-card, .keyboard) { transform: none; } }
 /* Enter source amount (5817:26960): the pad slides up and Continue rides above it on the same curve. */
 .convert-amount.filled { color: var(--ink); }
+/* Amount over the balance: the amount and the balance line turn red (AlignUI error base). */
+.convert-amount.filled.is-error, .convert-account-copy span.is-error { color: #fb3748; }
 .convert-source .convert-amount { border-radius: 16px; }
 .convert-source .convert-amount:focus-visible { outline-offset: -6px; }
 .convert-dock { z-index: 2; pointer-events: none; transition: transform 400ms cubic-bezier(.32,.72,0,1); }
@@ -309,8 +311,10 @@ img { display: block; user-select: none; }
 .rate-x { height: 24px; padding: 0 4px; display: flex; justify-content: space-between; }
 .conversion-tokens-large .asset, .confirmation-details dd > .asset { border-radius: 50%; }
 /* Continue waits for an account and an amount. Fading in when it becomes ready is a one-off state change. */
-.convert-dock .confirm-button { transition: transform 160ms var(--ease-out), opacity 200ms var(--ease-out); }
-.convert-dock .confirm-button:disabled { opacity: .4; cursor: default; }
+/* Disabled is a solid tint (the blue at 40% over white), not opacity: the button sits over
+   the "Convert to" card while the pad is open, and a see-through button let the amount show. */
+.convert-dock .confirm-button { transition: transform 160ms var(--ease-out), background-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out); }
+.convert-dock .confirm-button:disabled { opacity: 1; background: #adbeff; box-shadow: 0 8px 40px #0000000d; cursor: default; }
 .convert-dock .confirm-button:disabled:active { transform: none; }
 
 /* Conversion successful (5858:12544): a white sheet floating 34px above the bottom. */
