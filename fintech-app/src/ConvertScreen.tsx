@@ -102,7 +102,7 @@ export default function ConvertScreen({ navigate, draft, onDraftChange }: { navi
         <span className="convert-chevron"><AssetImage name="chevron" width={20} /></span>
       </button>
       <AssetImage name="divider" width={327} height={1} className="convert-divider" />
-      <button ref={amountButton} className={`convert-amount${amount ? ' filled' : ''}${overBalance ? ' is-error' : ''}`} aria-label={`Amount to convert: ${amount ? money(symbol, cents) : 'not entered'}${overBalance ? ', more than your balance' : ''}`} aria-expanded={keypadOpen} onClick={() => setKeypadOpen(true)}><RollingMoney symbol={amount ? symbol : '$'} cents={amount ? cents : centsOf(convertForm.amountPlaceholder)} /></button>
+      <button ref={amountButton} className={`convert-amount${amount ? ' filled' : ''}${overBalance ? ' is-error' : ''}`} aria-label={`Amount to convert: ${amount ? money(symbol, cents) : 'not entered'}${overBalance ? ', more than your balance' : ''}`} aria-expanded={keypadOpen} onClick={() => setKeypadOpen(true)}><RollingMoney typed symbol={amount ? symbol : '$'} cents={amount ? cents : centsOf(convertForm.amountPlaceholder)} /></button>
     </section>
 
     <ul className="convert-lines" data-node-id="5817:26948">{convertForm.lines.map(line => <li key={line.label}>
