@@ -50,6 +50,12 @@ img { display: block; user-select: none; }
 .home-scroll { position: relative; height: 812px; overflow: auto; overscroll-behavior: contain; scrollbar-width: none; padding-bottom: 144px; }
 .home-scroll::-webkit-scrollbar { display: none; }
 .home-header { position: relative; height: 100px; }
+.home-screen > .status-bar { z-index: 3; }
+/* Scroll edge under the fixed status bar: content that passes beneath blurs and fades, only once scrolled. */
+.home-top-edge { position: absolute; top: 0; left: 0; width: 375px; height: 64px; z-index: 2; pointer-events: none; opacity: 0; transition: opacity 200ms var(--ease-out);
+  background: linear-gradient(#f3f4f7e6, #f3f4f700); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); -webkit-mask: linear-gradient(#000 55%, #0000); mask: linear-gradient(#000 55%, #0000); }
+.home-screen[data-scrolled='true'] .home-top-edge { opacity: 1; }
+@media (prefers-reduced-transparency: reduce) { .home-top-edge { -webkit-backdrop-filter: none; backdrop-filter: none; background: linear-gradient(#f3f4f7, #f3f4f700); } }
 .top-navigation { position: absolute; top: 56px; left: 16px; right: 16px; height: 44px; display: flex; align-items: center; justify-content: space-between; }
 .glass-button { background: #ffffffa6; box-shadow: 0 8px 40px #0000001f, inset .7px 1px .5px #ffffffb3; backdrop-filter: blur(8px); }
 .profile-button, .notification-button { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; }

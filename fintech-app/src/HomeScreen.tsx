@@ -44,14 +44,18 @@ function PotTile({ pot, notify }: { pot: typeof pots[number]; notify: Notify }) 
 
 export default function HomeScreen({ navigate, notify, conversions }: { navigate: Navigation; notify: Notify; conversions: ConversionRecord[] }) {
   const scroll = useRef<HTMLDivElement>(null);
+  const screen = useRef<HTMLElement>(null);
+  // The status bar stays put while the list scrolls; a soft blur fades in behind it once content passes under.
+  const onScroll = () => { const el = scroll.current, host = screen.current; if (el && host) host.dataset.scrolled = String(el.scrollTop > 2); };
   const activity = useRef<HTMLDivElement>(null);
   const viewActivity = () => { activity.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
-  return <section className="screen home-screen" aria-label="Fintech home" data-node-id="5799:26052"><Background />
-    <div className="home-scroll" ref={scroll}><div className="home-header"><StatusBar /><div className="top-navigation"><button className="profile-button glass-button" aria-label="Profile" onClick={() => notify('Profile · JB')}>{wallet.initials}</button><button className="notification-button glass-button" aria-label="Notifications" onClick={() => notify('No new notifications.')}><AssetImage name="bell" /></button></div></div>
+  return <section ref={screen} className="screen home-screen" aria-label="Fintech home" data-node-id="5799:26052"><Background />
+    <div className="home-scroll" ref={scroll} onScroll={onScroll}><div className="home-header"><div className="top-navigation"><button className="profile-button glass-button" aria-label="Profile" onClick={() => notify('Profile · JB')}>{wallet.initials}</button><button className="notification-button glass-button" aria-label="Notifications" onClick={() => notify('No new notifications.')}><AssetImage name="bell" /></button></div></div>
       <div className="wallet-stack"><ChromeCard notify={notify} /><WalletCard navigate={navigate} notify={notify} /></div>
       <div ref={activity} className="activity-anchor"><ActivityCard notify={notify} viewAll={viewActivity} conversions={conversions} /></div>
       <section className="pots-card white-card" aria-labelledby="pots-title" data-node-id="5799:26056"><div className="section-heading"><h2 id="pots-title">Accounts</h2><button aria-label="More account options" onClick={() => notify('More account options will be added in a future iteration.')}><AssetImage name="more" /></button></div><div className="pot-grid">{pots.map(pot => <PotTile key={pot.id} pot={pot} notify={notify} />)}<button className="pot-tile add-pot" aria-label="Add account" onClick={() => notify('The new account screen has not been designed yet.')}><AssetImage name="addPot" width={28} /></button></div></section>
     </div>
+    <div className="home-top-edge" aria-hidden="true" /><StatusBar />
     <EdgeBlur /><nav className="tab-bar" aria-label="Main navigation"><LiquidGlassRegularSmall>
       <button className="tab selected" aria-current="page" onClick={() => scroll.current?.scrollTo({ top: 0, behavior: 'smooth' })}><AssetImage name="home" /><span>Home</span></button>
       <button className="tab" onClick={() => notify('The cards screen will be added in a future iteration.')}><AssetImage name="cards" /><span>Cards</span></button>
