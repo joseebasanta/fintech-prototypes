@@ -47,7 +47,7 @@ export default function ConfirmationScreen({ navigate, draft, onConfirmed }: { n
       <div><dt>Receive {details.to}</dt><dd><AssetImage name={tokenArt[details.to].small} width={16} />{details.received}</dd></div>
       <div><dt>Fees</dt><dd>{details.fees}</dd></div>
       <div><dt>Conversion rate</dt><dd>{details.rate}</dd></div>
-      <div><dt>From jar</dt><dd><JarAvatar name={details.account} size={16} />{details.account}</dd></div>
+      <div><dt>From account</dt><dd><JarAvatar name={details.account} size={16} />{details.account}</dd></div>
     </dl>
     <div className="confirmation-dock"><div className="dock-spacer" /><div className="confirm-button-container"><button className="confirm-button press" aria-haspopup="dialog" onClick={confirm}>Confirm</button></div><div className="dock-safe-area" /></div>
     <HomeIndicator />
