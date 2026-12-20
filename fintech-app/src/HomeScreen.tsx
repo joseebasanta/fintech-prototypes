@@ -10,7 +10,7 @@ import ChromeCard from './ChromeCard';
 function WalletCard({ navigate, notify }: { navigate: Navigation; notify: Notify }) {
   const actions: { label: string; icon: Asset; onClick: () => void }[] = [
     { label: 'Send', icon: 'send', onClick: () => notify('The send flow will be added when its screens are ready.') },
-    { label: 'Recibe', icon: 'receive', onClick: () => notify('The receive flow will be added when its screens are ready.') },
+    { label: 'Receive', icon: 'receive', onClick: () => notify('The receive flow will be added when its screens are ready.') },
     { label: 'Deposit', icon: 'deposit', onClick: () => notify('The deposit flow will be added when its screens are ready.') },
     { label: 'Convert', icon: 'convert', onClick: () => navigate('convert') },
   ];

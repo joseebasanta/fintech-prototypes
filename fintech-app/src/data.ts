@@ -15,7 +15,7 @@ const jarAvatars: Record<string, { tone: JarTone; initials?: string }> = {
 };
 export function jarAvatar(name: string) { return jarAvatars[name.trim().toLowerCase()] ?? { tone: 'gray' as JarTone }; }
 export const exchange = {
-  title: 'Confirm convertion of USDC to USDT',
+  title: 'Confirm conversion of USDC to USDT',
   from: '$99.52',
   to: '$100.34',
   fees: '$0.22', rate: '0.9988', account: 'Every day',
@@ -30,7 +30,7 @@ export const convertForm = {
   lines: [
     { icon: 'subtract', value: '$0.50', label: 'Conversion fee', link: 'fee', info: '' },
     { icon: 'equal', value: '$99.95', label: 'Total amount to convert', link: '', info: '' },
-    { icon: 'multiply', value: '0.9988', label: 'Live exchange rate', link: 'all', info: '' },
+    { icon: 'multiply', value: '0.9988', label: 'Rate', link: 'all', info: '' },
   ],
 } as const;
 // Convert, step 1 modal: assets the user can convert from, grouped by account.

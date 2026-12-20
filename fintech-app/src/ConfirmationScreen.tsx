@@ -19,7 +19,7 @@ function review(draft: ConvertDraft) {
   }
   const symbol = currencyOf(source);
   return {
-    title: `Confirm convertion of ${source.ticker} to ${target.ticker}`, from: source.ticker, to: target.ticker,
+    title: `Confirm conversion of ${source.ticker} to ${target.ticker}`, from: source.ticker, to: target.ticker,
     amount: money(symbol, cents), received: money(target.symbol, live.received), fees: money(symbol, live.fee), rate: live.rate.toFixed(4), account: source.account,
     // The success sheet drops whole-number cents, as the frame does ("$100 USDT").
     paid: `${short(money(symbol, cents))} ${source.ticker}`, got: `${short(money(target.symbol, live.received))} ${target.ticker}`,
@@ -44,9 +44,9 @@ export default function ConfirmationScreen({ navigate, draft, onConfirmed }: { n
     <div className="confirmation-intro" data-node-id="5817:28779"><ConversionTokens large tokens={[tokenArt[details.from].large, tokenArt[details.to].large]} /><h1>{details.title}</h1></div>
     <dl className="confirmation-details white-card" data-node-id="5817:28772">
       <div><dt>Convert {details.from}</dt><dd><AssetImage name={tokenArt[details.from].small} width={16} />{details.amount}</dd></div>
-      <div><dt>Recive {details.to}</dt><dd><AssetImage name={tokenArt[details.to].small} width={16} />{details.received}</dd></div>
+      <div><dt>Receive {details.to}</dt><dd><AssetImage name={tokenArt[details.to].small} width={16} />{details.received}</dd></div>
       <div><dt>Fees</dt><dd>{details.fees}</dd></div>
-      <div><dt>Convertion rate</dt><dd>{details.rate}</dd></div>
+      <div><dt>Conversion rate</dt><dd>{details.rate}</dd></div>
       <div><dt>From jar</dt><dd><JarAvatar name={details.account} size={16} />{details.account}</dd></div>
     </dl>
     <div className="confirmation-dock"><div className="dock-spacer" /><div className="confirm-button-container"><button className="confirm-button press" aria-haspopup="dialog" onClick={confirm}>Confirm</button></div><div className="dock-safe-area" /></div>
