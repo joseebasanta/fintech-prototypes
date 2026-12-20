@@ -49,14 +49,14 @@ export function EdgeBlur() { return <div className="edge-blur" aria-hidden="true
 export function Avatar({ size }: { size: number }) {
   return <span className="avatar-image" style={{ width: size, height: size }}><AssetImage name="avatar" width={size} /><AssetImage name="avatarOverlay" width={size} /></span>;
 }
-// Glossy jar badge (CSS only): tone gradient, lit top rim, tinted glow.
+// Jar badge (CSS only): tone gradient, lit top rim and inner shade, with the jar glyph.
 export function JarAvatar({ name, size, className = '' }: { name: string; size: number; className?: string }) {
-  const { tone, initials } = jarAvatar(name);
+  const { tone } = jarAvatar(name);
   // The glyph URL goes on the element itself: inline url() resolves against the page,
   // while a url() passed through a CSS variable resolves against the built CSS file.
   const glyph = `url(./assets/${assets.pot})`;
   return <span className={`jar-avatar ${className}`.trim()} data-tone={tone} aria-hidden="true" style={{ '--size': size } as CSSProperties}>
-    {initials ? <span className="jar-avatar-initials">{initials}</span> : <span className="jar-avatar-glyph" style={{ maskImage: glyph, WebkitMaskImage: glyph }} />}
+    <span className="jar-avatar-glyph" style={{ maskImage: glyph, WebkitMaskImage: glyph }} />
   </span>;
 }
 export function ConversionTokens({ large = false, tokens }: { large?: boolean; tokens?: [Asset, Asset] }) {
