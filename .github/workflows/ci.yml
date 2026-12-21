@@ -21,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        app: [banesco-figma, fintech-app]
+        app: [banesco-figma, fintech-app, savings-app]
     defaults:
       run:
         working-directory: ${{ matrix.app }}
