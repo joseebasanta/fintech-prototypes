@@ -155,7 +155,7 @@ number-flow-react { line-height: inherit; vertical-align: top; margin-block: cal
 .add-popup[data-keypad] .add-dock { height: calc(250px + var(--pad)); }
 
 .add-header { display: flex; flex-direction: column; align-items: center; }
-.add-title-row { width: 100%; height: 32px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.add-title-row { width: 100%; height: 32px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
 .add-title { font-size: 20px; line-height: 28px; font-weight: 700; letter-spacing: -.2px; color: var(--ink); }
 .add-divider { margin-bottom: -1px; } /* Figma counts the divider as 0 tall. */
 .add-close { position: relative; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 999px; background: var(--surface); transition: transform 160ms var(--ease-out); }
@@ -163,13 +163,16 @@ number-flow-react { line-height: inherit; vertical-align: top; margin-block: cal
 .touch-target { position: absolute; top: 50%; left: 50%; width: calc(44px / var(--zoom, 1)); height: calc(44px / var(--zoom, 1)); transform: translate(-50%, -50%); }
 .add-close:active { opacity: 1; transform: scale(.92); }
 
-.add-content { position: relative; display: flex; flex-direction: column; align-items: center; padding-top: 48px; outline: none; }
-.add-amount-slot { width: 100%; height: 64px; display: flex; align-items: center; justify-content: center; margin-bottom: 56px; }
+/* Tighter than Figma (48px above the amount, 28px under the yield): the amount and its yield sit midway between the
+   divider and the tiles. The sheet's 484px also keep it from cutting through "Future projection" or, with the number
+   pad up, through the balance behind it. */
+.add-content { position: relative; display: flex; flex-direction: column; align-items: center; padding-top: 30px; outline: none; }
+.add-amount-slot { width: 100%; height: 64px; display: flex; align-items: center; justify-content: center; margin-bottom: 62px; }
 .add-amount { display: flex; align-items: center; justify-content: center; font-size: 56px; line-height: 64px; font-weight: 800; letter-spacing: -.01em; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .add-amount[data-empty] { color: #a3a3a3; }
 .add-caret { width: 3px; height: .8em; margin-left: 4px; border-radius: 2px; background: var(--ink); animation: caret 1s steps(1) infinite; }
 @keyframes caret { 50% { opacity: 0; } }
-.add-yield { position: absolute; top: 120px; left: 0; right: 0; text-align: center; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: -.084px; color: var(--success); white-space: nowrap; }
+.add-yield { position: absolute; top: 102px; left: 0; right: 0; text-align: center; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: -.084px; color: var(--success); white-space: nowrap; }
 
 /* The tile group is 302 wide in a 295 column (x −3.5 in Figma); the slot adds room so the
    selected tile's 4px ring isn't clipped, and folds away while the number pad is up. */
