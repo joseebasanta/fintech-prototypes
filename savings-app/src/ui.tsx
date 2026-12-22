@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react';
 
-// Downloaded from the Figma frame (node 5909:23681); each keeps its own root width and height.
+// Downloaded from the Figma frames (nodes 5924:923 and 5909:23681); each keeps its own root width and height.
 export const assets = {
   signal: 'signal.svg', wifi: 'wifi.svg', battery: 'battery.svg',
   avatarGlyph: 'avatar-glyph.svg', analytics: 'analytics.svg',
   close: 'close.svg', divider: 'divider.svg',
+  balance: 'balance.svg', interest: 'interest.svg',
 } as const;
 export type Asset = keyof typeof assets;
 

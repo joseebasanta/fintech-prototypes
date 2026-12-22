@@ -1,12 +1,13 @@
 :root {
   font-family: 'Nunito Variable', Nunito, -apple-system, BlinkMacSystemFont, sans-serif;
   color: #171717; background: #eef0f3; font-synthesis: none; -webkit-font-smoothing: antialiased;
-  /* Tokens from the Figma frame (5909:23681). */
-  --screen: #f7f7f7; --ink: #171717; --sub: #5c5c5c; --success: #1fc16b; --surface: #f7f7f7; --tile: #f6f8fa; --slate-700: #2b303b;
-  --metal-text: linear-gradient(-77.68deg, #e6e7e9 -43.908%, #858992 4.232%, #171a21 43.933%, #060709 90.087%);
+  /* Tokens from the Figma frames (5924:923, 5909:23681). */
+  --screen: #ffffff; --ink: #171717; --sub: #5c5c5c; --success: #1fc16b; --surface: #f7f7f7; --tile: #f6f8fa; --slate-700: #2b303b;
   --metal-button: linear-gradient(180deg, #e6e7e9 0%, #858992 32.212%, #171a21 68.269%, #060709 100%);
-  /* Figma's Liquid Glass layers darken that fill; these stops are sampled from its render of the Continue button. */
-  --metal-button-render: linear-gradient(180deg, #82858d 0%, #a5a8ae 15%, #7e818a 33%, #44484f 52%, #22262c 65%, #14161c 77%, #13151a 85%, #21252c 100%);
+  /* Figma's Glass effect bends that fill inward at the edges; these stops are sampled from its render of the Add Money
+     button (5924:972): down the middle, and around the round ends from bottom to top. */
+  --metal-button-render: linear-gradient(180deg, #7e8189 1.2px, #878b93 2px, #92969d 3px, #9a9da5 4px, #a3a7ad 6px, #a5a8ae 8px, #a0a4aa 10px, #999ca4 12px, #888b94 15px, #757980 18px, #62666e 21px, #50525b 24px, #3c4048 27px, #2a2e34 30px, #1c2026 33px, #15181e 36px, #13161a 39px, #14161b 42px, #17191e 44px, #191c22 45px, #1d2027 46px, #24282e 46.8px);
+  --metal-button-end: conic-gradient(from 180deg at 100% 50%, #20222900 0deg, #20232a99 15deg, #24272d 30deg, #2a2d34 45deg, #34373e 60deg, #41444c 75deg, #4f525a 90deg, #5d6069 105deg, #6a6e76 120deg, #757880 135deg, #7d8189 150deg, #82868e99 165deg, #84889000 180deg, #0000 180deg);
   --ease-out: cubic-bezier(.23,1,.32,1); --ease-drawer: cubic-bezier(.32,.72,0,1);
   /* Sheets: a critically damped spring (damping 1, response 0.3s) baked into linear(); settles in 441ms. */
   --spring-sheet: linear(0.0000 0.0%, 0.0016 0.6%, 0.0134 1.9%, 0.0441 3.6%, 0.0979 5.7%, 0.1735 8.1%, 0.2659 10.9%, 0.3680 13.9%, 0.4723 17.2%, 0.5723 20.8%, 0.6632 24.6%, 0.7419 28.7%, 0.8074 33.0%, 0.8599 37.5%, 0.9005 42.2%, 0.9310 47.1%, 0.9532 52.3%, 0.9690 57.6%, 0.9798 63.1%, 0.9872 68.8%, 0.9920 74.7%, 0.9951 80.8%, 0.9971 87.0%, 0.9983 93.4%, 1);
@@ -52,17 +53,17 @@ number-flow-react { line-height: inherit; vertical-align: top; margin-block: cal
 
 /* Screen */
 .screen { position: relative; width: 375px; height: 812px; overflow: hidden; background: var(--screen); font-feature-settings: 'calt' 0, 'liga' 0; }
-.status-bar { width: 375px; height: 44px; position: absolute; left: 0; top: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 29px 0 50px; color: black; z-index: 1;
+.status-bar { width: 375px; height: 44px; position: absolute; left: 0; top: 0; display: flex; align-items: center; justify-content: space-between; padding: 2px 29px 0 50px; color: black; z-index: 1;
   font-family: -apple-system, BlinkMacSystemFont, 'SF Pro', 'SF Pro Text', sans-serif; }
 .status-bar > span { font-size: 17px; font-weight: 590; line-height: 22px; margin-top: 1.5px; }
 .status-levels { display: flex; align-items: center; gap: 7px; padding-top: 1px; }
 .home-indicator { position: absolute; bottom: 8px; left: 116px; width: 144px; height: 5px; background: black; border-radius: 100px; z-index: 3; pointer-events: none; }
 
-.top-row { position: absolute; top: 60px; left: 16px; width: 343px; display: flex; align-items: center; justify-content: space-between; }
+.top-row { position: absolute; top: 52px; left: 16px; width: 343px; display: flex; align-items: center; justify-content: space-between; }
 /* Liquid Glass button (5909:23694, 5909:23687). The three fills resolve to a flat #f7f7f7. Figma's Glass effect
    (light 315deg at 80%, depth 16) has no CSS equivalent, so its two visible parts are drawn from its 4x render:
    ::before tints the body dark at the top left and white at the bottom right, fading out 16px in from the edge;
-   ::after is the 1px rim, white except where it crosses the light's axis. Both only read on the #f7f7f7 screen. */
+   ::after is the 1px rim, white except where it crosses the light's axis. */
 .glass-button { position: relative; display: grid; place-items: center; flex: none; border-radius: 50%; background: #f7f7f7; box-shadow: 0 8px 40px #00000038;
   transition: transform 160ms var(--ease-out); }
 .glass-button::before, .glass-button::after { content: ''; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; }
@@ -81,49 +82,40 @@ number-flow-react { line-height: inherit; vertical-align: top; margin-block: cal
   /* 27.88 x 22.93 at (5.56, 8.22): browsers snap an image's box to whole pixels, but not its transform. */
   transform-origin: 0 0; transform: translate(5.56px, 8.22px) scale(.99571, .99696); }
 
-.balance { position: absolute; top: 124px; left: 50%; min-width: 185px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center; white-space: nowrap; border-radius: 16px;
+.balance { position: absolute; top: 104px; left: 50%; min-width: 185px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center; white-space: nowrap; border-radius: 16px;
   transition: transform 160ms var(--ease-out); }
 .balance:active { opacity: 1; transform: translateX(-50%) scale(.97); }
 .balance-label { font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: -.176px; color: var(--sub); }
-.balance-amount { position: relative; isolation: isolate; width: 100%; display: flex; align-items: baseline; justify-content: center; height: 56px; line-height: 56px; font-weight: 800; color: black; background: var(--screen); box-shadow: 0 0 0 2px var(--screen); }
-/* Metallic text (Figma's gradient fill). NumberFlow draws its digits in a shadow root, where
-   background-clip: text can't reach, so the gradient is laid over black digits on the screen colour with
-   "lighten": the digits take the gradient and the lighter screen around them stays as it is. */
-.balance-amount::after { content: ''; position: absolute; inset: 0; background: var(--metal-text); mix-blend-mode: lighten; pointer-events: none; }
+.balance-amount { width: 100%; display: flex; align-items: baseline; justify-content: center; height: 56px; line-height: 56px; font-weight: 800; color: var(--ink); }
 .balance-dollars { font-size: 48px; letter-spacing: -.96px; }
 .balance-cents { font-size: 32px; letter-spacing: -.32px; }
 .balance-earning { font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: -.084px; color: var(--success); }
 
 /* Future projection (below the balance) */
-.projection { position: absolute; top: 250px; left: 16px; right: 16px; display: flex; flex-direction: column; align-items: center; }
-.projection-card { width: 100%; padding: 16px; border-radius: 24px; background: white; text-align: center; }
+.projection { position: absolute; top: 254px; left: 16px; width: 343px; padding: 16px; border-radius: 32px; background: white; text-align: center; box-shadow: 0 0 57px #0a0d141f; }
 .projection-title { font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: -.176px; color: var(--ink); }
-.projection-caption { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--sub); }
+.projection-caption { margin-top: 2px; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--sub); }
 .projection-plot { position: relative; margin-top: 12px; }
-.projection-badge { --number-flow-mask-height: .1em; position: absolute; display: flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 100px; background: #171a21; color: white; font-size: 16px; line-height: 1; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; pointer-events: none; box-shadow: 0 0 0 3px white, 0 6px 16px #00000029; }
+.projection-badge { --number-flow-mask-height: .1em; position: absolute; display: flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 100px; background: white; color: var(--success); font-size: 14px; line-height: 20px; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; pointer-events: none; box-shadow: 0 0 0 2px var(--ink), 0 6px 16px #00000029; }
 .projection-chart { display: block; overflow: visible; touch-action: none; cursor: grab; outline: none; border-radius: 12px; }
 .projection-chart:active { cursor: grabbing; }
 .projection-chart:focus-visible { outline: 2px solid var(--slate-700); outline-offset: 6px; }
 .projection-floor { fill: #f0f0f2; }
-.projection-grid line { stroke: #2b303b1a; stroke-dasharray: 2 4; }
+.projection-grid line { stroke: #2b303b1a; stroke-dasharray: 1.99 3.98; stroke-dashoffset: 1; }
 .projection-line { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 .projection-before { fill: none; stroke: #8b8f97; stroke-width: 1.5; stroke-dasharray: 3 4; }
-.projection-handle circle { fill: #171a21; stroke: white; stroke-width: 3; filter: drop-shadow(0 2px 6px #0000003d); }
+.projection-handle circle { fill: var(--ink); stroke: white; stroke-width: 2; filter: drop-shadow(0 2px 3px #0000003d); }
 .projection-handle path { fill: white; stroke: white; stroke-width: 1; stroke-linejoin: round; }
-.projection-axis { display: flex; justify-content: space-between; margin-top: 4px; font-size: 12px; line-height: 16px; font-weight: 600; color: #70747c; }
-.projection-rows { display: flex; flex-direction: column; gap: 8px; margin: 12px -16px 0; padding: 12px 16px 0; border-top: 1px solid #ebebed; text-align: left; font-size: 14px; line-height: 20px; }
+.projection-axis { display: flex; justify-content: space-between; margin-top: 16px; font-size: 12px; line-height: 16px; font-weight: 600; color: #70747c; }
+.projection-rows { display: flex; flex-direction: column; gap: 16px; margin: 12px -16px 0; padding: 24px 16px 0; border-top: 1px solid #f7f7f7; text-align: left; font-size: 14px; line-height: 20px; }
 .projection-row { display: flex; align-items: flex-start; gap: 10px; white-space: nowrap; }
 .projection-row dt { flex: 1; min-width: 0; display: flex; gap: 10px; font-weight: 600; color: var(--sub); }
-.projection-row dt svg { flex: none; }
-.projection-row dt span { min-width: 0; } /* A long note runs on under the amount instead of pushing it out. */
+.projection-row dt span { min-width: 0; }
 .projection-row small { display: block; font-size: 12px; line-height: 16px; font-weight: 500; color: #70747c; }
 .projection-row dd { margin: 0; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
-.projection-chips { display: flex; gap: 4px; margin-top: 12px; padding: 4px; border-radius: 100px; background: #ebebed; }
-.projection-chip { min-width: 52px; height: 32px; padding: 0 12px; border-radius: 100px; font-size: 14px; line-height: 20px; font-weight: 700; color: var(--sub); transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out), box-shadow 200ms var(--ease-out); }
-.projection-chip[aria-checked="true"] { background: white; color: var(--ink); box-shadow: 0 2px 8px #00000014; }
 .add-continue.home-add { position: absolute; left: 32px; bottom: 34px; margin: 0; }
 
-.toast { position: absolute; bottom: 96px; left: 24px; right: 24px; padding: 12px 16px; border-radius: 16px; background: #171717f2; color: white; z-index: 40; font-size: 14px; line-height: 20px; font-weight: 600; text-align: center; box-shadow: 0 8px 24px #0003;
+.toast { position: absolute; bottom: 88px; left: 24px; right: 24px; padding: 12px 16px; border-radius: 16px; background: #171717f2; color: white; z-index: 40; font-size: 14px; line-height: 20px; font-weight: 600; text-align: center; box-shadow: 0 8px 24px #0003;
   transition: opacity 250ms var(--ease-out), transform 250ms var(--ease-out); }
 @starting-style { .toast { opacity: 0; transform: translateY(8px); } }
 
@@ -170,8 +162,12 @@ number-flow-react { line-height: inherit; vertical-align: top; margin-block: cal
 .add-tile:active { opacity: 1; transform: scale(.96); }
 .add-tile[aria-checked='true'] { box-shadow: 0 0 0 2px white, 0 0 0 4px var(--slate-700); }
 
-.add-continue { width: 311px; height: 48px; margin: 0 -8px; flex: none; display: grid; place-items: center; padding: 6px 20px; border-radius: 1000px; background: var(--metal-button-render); filter: drop-shadow(0 8px 20px #0000001f);
+.add-continue { width: 311px; height: 48px; margin: 0 -8px; flex: none; display: grid; place-items: center; padding: 6px 20px; border-radius: 1000px; position: relative; background: var(--metal-button-render); box-shadow: inset 0 0 0 .5px #ffffff80;
   font-size: 20px; line-height: 20px; font-weight: 700; letter-spacing: -.2px; color: white; font-feature-settings: 'ss16' 1; transition: transform 160ms var(--ease-out), opacity 200ms var(--ease-out); }
+.add-continue::before, .add-continue::after { content: ''; position: absolute; top: 0; left: 0; width: 24px; height: 48px; border-radius: 24px 0 0 24px; background: var(--metal-button-end); pointer-events: none;
+  --fade: radial-gradient(circle at 100% 50%, #0000 10px, #00000017 14px, #0000003b 16px, #0000005c 18px, #00000080 19px, #000000c4 21px, #000 22.5px, #000 23.5px, #0000 24px);
+  -webkit-mask: var(--fade); mask: var(--fade); }
+.add-continue::after { left: auto; right: 0; transform: scaleX(-1); }
 .add-continue:active { opacity: 1; transform: scale(.97); }
 .add-continue:disabled { opacity: .35; cursor: default; transform: none; }
 
@@ -190,7 +186,7 @@ number-flow-react { line-height: inherit; vertical-align: top; margin-block: cal
 @media (prefers-reduced-motion: reduce) {
   .add-popup, .sheet-backdrop { transition-property: opacity; }
   .add-popup[data-starting-style], .add-popup[data-ending-style] { transform: none; opacity: 0; }
-  .add-dock, .add-tiles-slot, .numpad, .add-tile, .add-close, .add-continue, .glass-button, .balance, .toast, .projection-chip { transition: none; }
+  .add-dock, .add-tiles-slot, .numpad, .add-tile, .add-close, .add-continue, .glass-button, .balance, .toast { transition: none; }
   .add-caret { animation: none; }
   @starting-style { .toast { transform: none; } }
 }

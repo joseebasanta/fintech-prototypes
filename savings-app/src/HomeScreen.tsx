@@ -9,7 +9,7 @@ import { AssetImage, GlassButton, HomeIndicator, StatusBar } from './ui';
 
 const rolling = { transformTiming: roll, spinTiming: roll, opacityTiming: fade };
 
-// Home with the "Add Money" sheet (Figma 5909:23681). The sheet is open on arrival, as in the frame.
+// Home (Figma 5924:923) with the "Add Money" sheet (5909:23702), which is open on arrival.
 export default function HomeScreen() {
   const screen = useRef<HTMLDivElement>(null);
   const [balance, setBalance] = useState(startingBalanceCents);
@@ -29,14 +29,14 @@ export default function HomeScreen() {
     notify(`Added ${formatCents(cents)} to your balance`);
   };
 
-  return <div ref={screen} className="screen home-screen" data-node-id="5909:23681">
+  return <div ref={screen} className="screen home-screen" data-node-id="5924:923">
     <StatusBar />
-    <div className="top-row" data-node-id="5909:23834">
+    <div className="top-row" data-node-id="5924:930">
       <GlassButton size={40} label="Profile" onClick={() => notify('Profile isn’t part of this prototype yet')}><AssetImage name="avatarGlyph" width={27.88} height={22.93} className="avatar-glyph" /></GlassButton>
       <GlassButton size={32} label="Insights" onClick={() => notify('Insights isn’t part of this prototype yet')}><AssetImage name="analytics" width={20} /></GlassButton>
     </div>
-    {/* The frame has no "Add" button: tapping the balance opens the sheet again. */}
-    <button type="button" className="balance" data-node-id="5909:23833" aria-label={`Current balance ${formatCents(balance)}. Add money`} onClick={() => setOpen(true)}>
+    {/* Tapping the balance opens the sheet too. */}
+    <button type="button" className="balance" data-node-id="5924:926" aria-label={`Current balance ${formatCents(balance)}. Add money`} onClick={() => setOpen(true)}>
       <span className="balance-label">Current balance</span>
       <span className="balance-amount" aria-hidden="true">
         <NumberFlow className="balance-dollars" value={Math.floor(balance / 100)} prefix="$" suffix="." locales="en-US" {...rolling} willChange />
@@ -45,8 +45,7 @@ export default function HomeScreen() {
       <span className="balance-earning">Earning {(apy * 100).toFixed(2)}% · <RollingMoney cents={yearlyYieldCents(balance)} /> / year</span>
     </button>
     <GrowthProjection balanceCents={balance} lastDeposit={lastDeposit} />
-    {/* Not in the Figma frame: an explicit way back into the sheet now that the screen has content. */}
-    <button type="button" className="add-continue home-add" onClick={() => setOpen(true)}>Add Money</button>
+    <button type="button" className="add-continue home-add" data-node-id="5924:972" onClick={() => setOpen(true)}>Add Money</button>
     <HomeIndicator />
     <AddMoneySheet open={open} onOpenChange={setOpen} onSettled={settle} container={screen}
       onContinue={cents => { pending.current = cents; setOpen(false); }} />
