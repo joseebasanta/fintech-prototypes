@@ -43,7 +43,7 @@ export default function HomeScreen() {
     setBeforeDeposit(balance);
     setBalance(balance + cents);
     clearTimeout(messageTimer.current);
-    messageTimer.current = setTimeout(() => notify(`Added ${formatCents(cents)} to your balance`, true), messageAfter);
+    messageTimer.current = setTimeout(() => notify(`Added ${formatCents(cents)}`, true), messageAfter);
   };
   // Reopening mid-sequence: the deposit lands at once and the message gets out of the sheet's way.
   const changeOpen = (next: boolean) => { if (next) { deposit(); hide(); } setOpen(next); };
@@ -57,8 +57,8 @@ export default function HomeScreen() {
   return <div ref={screen} className="screen home-screen" data-node-id="5924:923">
     <StatusBar />
     <div className="top-row" data-node-id="5924:930">
-      <GlassButton size={40} label="Profile" onClick={() => notify('Profile isn’t part of this prototype yet')}><AssetImage name="avatarGlyph" width={27.88} height={22.93} className="avatar-glyph" /></GlassButton>
-      <GlassButton size={32} label="Insights" onClick={() => notify('Insights isn’t part of this prototype yet')}><AssetImage name="analytics" width={20} /></GlassButton>
+      <GlassButton size={40} label="Profile" onClick={() => notify('Profile isn’t built yet')}><AssetImage name="avatarGlyph" width={27.88} height={22.93} className="avatar-glyph" /></GlassButton>
+      <GlassButton size={32} label="Insights" onClick={() => notify('Insights isn’t built yet')}><AssetImage name="analytics" width={20} /></GlassButton>
     </div>
     {/* Tapping the balance opens the sheet too. */}
     <button type="button" className="balance" data-node-id="5924:926" aria-label={`Current balance ${formatCents(balance)}. Add money`} onClick={openSheet}>
