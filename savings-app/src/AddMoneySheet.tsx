@@ -11,9 +11,8 @@ type Choice = number | 'custom'; // a preset in dollars, or the Custom tile
 
 // "Add Money" floating sheet (Figma 5909:23702). Base UI's Drawer handles swipe-to-dismiss,
 // focus trapping, Escape and the backdrop tap; the motion lives in styles.css.
-// onSettled runs once the open or close animation has finished.
-export default function AddMoneySheet({ open, onOpenChange, onSettled, onContinue, container }: {
-  open: boolean; onOpenChange: (open: boolean) => void; onSettled: (open: boolean) => void; onContinue: (cents: number) => void; container: RefObject<HTMLElement | null>;
+export default function AddMoneySheet({ open, onOpenChange, onContinue, container }: {
+  open: boolean; onOpenChange: (open: boolean) => void; onContinue: (cents: number) => void; container: RefObject<HTMLElement | null>;
 }) {
   const [choice, setChoice] = useState<Choice>(defaultPreset);
   const [digits, setDigits] = useState('');
@@ -46,7 +45,7 @@ export default function AddMoneySheet({ open, onOpenChange, onSettled, onContinu
   // Long custom amounts step the 56px figure down so "$99,999.99" still fits the 295px line.
   const size = label.length <= 7 ? 56 : label.length <= 8 ? 50 : label.length <= 9 ? 46 : 42;
 
-  return <Drawer.Root open={open} swipeDirection="down" onOpenChangeComplete={onSettled} onOpenChange={(next, details) => {
+  return <Drawer.Root open={open} swipeDirection="down" onOpenChange={(next, details) => {
     // Escape first puts the number pad away, then closes the sheet.
     if (!next && keypad && details.reason === 'escape-key') { details.cancel(); setKeypad(false); return; }
     onOpenChange(next);

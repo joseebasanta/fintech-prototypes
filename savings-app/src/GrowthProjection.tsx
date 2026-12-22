@@ -17,17 +17,18 @@ const gridYears = [0, 5, 10, 15, 20, 25, 30];
 const growth = (years: number) => (1 + apy) ** years;
 const valueAt = (cents: number, years: number) => Math.round(cents * growth(years));
 
-// Eases a number to its new value over ~0.9s (the same ease-out the toast and sheet use), so the
-// curve grows instead of jumping. Reduced motion: it changes at once.
+// Eases a number to its new value, a beat after the balance starts rolling and done before it settles: the
+// projection answers the balance. A new target mid-way continues from the current value. Reduced motion: at once.
+const answer = { delay: 100, duration: 700 };
 function useTween(target: number) {
   const [value, setValue] = useState(target);
   const current = useRef(target);
   useEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { current.current = target; setValue(target); return; }
-    const from = current.current, start = performance.now();
+    const from = current.current, start = performance.now() + answer.delay;
     let frame = 0;
-    const step = (now: number) => { // a frame's time can be just before start, hence the max
-      const t = Math.min(1, Math.max(0, (now - start) / 900)), eased = 1 - (1 - t) ** 3;
+    const step = (now: number) => {
+      const t = Math.min(1, Math.max(0, (now - start) / answer.duration)), eased = 1 - (1 - t) ** 3;
       current.current = from + (target - from) * eased;
       setValue(current.current);
       if (t < 1) frame = requestAnimationFrame(step);
@@ -46,9 +47,9 @@ const line = trace(), area = `${line}L${W},${BASE}L0,${BASE}Z`;
 
 const BAR = 14; // width of the bar under the handle
 
-type Props = { balanceCents: number; lastDeposit: { cents: number; before: number } | null };
+type Props = { balanceCents: number; beforeDeposit: number | null };
 
-export default function GrowthProjection({ balanceCents, lastDeposit }: Props) {
+export default function GrowthProjection({ balanceCents, beforeDeposit }: Props) {
   const handle = useRef<SVGGElement>(null), bar = useRef<SVGRectElement>(null), badge = useRef<HTMLParagraphElement>(null);
 
   // Handle, bar and badge are all placed from this one position, on every frame and without a React render.
@@ -68,9 +69,11 @@ export default function GrowthProjection({ balanceCents, lastDeposit }: Props) {
   const { years, motion, handlers } = useYearSlider({ min: 1, max: projectionYears, initial: defaultProjectionYears, pxPerYear: W / projectionYears, paint });
   const titleId = useId(), fillId = useId(), strokeId = useId(), barId = useId(), clipId = useId();
 
-  // The curve is the same for any balance, so a deposit shows as the dashed curve dropping away from it.
   const shown = useTween(balanceCents);
-  const before = lastDeposit ? trace(lastDeposit.before / shown) : null;
+  // The curve is the same for any balance, so a deposit shows as the dashed curve dropping away from it. The next
+  // deposit moves that same line to its new place.
+  const share = useTween(beforeDeposit === null ? 1 : beforeDeposit / balanceCents);
+  const before = beforeDeposit === null ? null : trace(share);
 
   const projected = valueAt(balanceCents, years);
   const yearLabel = `${years} ${years === 1 ? 'year' : 'years'}`;
@@ -106,14 +109,15 @@ export default function GrowthProjection({ balanceCents, lastDeposit }: Props) {
       <p ref={badge} className="projection-badge">{formatCents(valueAt(Math.round(shown), years))}</p>
     </div>
     <div className="projection-axis" aria-hidden="true"><span>Today</span><span>30Y</span></div>
+    {/* The rows repeat what the balance and the badge already show moving, so they change without rolling. */}
     <dl className="projection-rows">
       <div className="projection-row">
         <dt><AssetImage name="balance" width={20} /><span>Current balance</span></dt>
-        <dd><RollingMoney cents={balanceCents} /></dd>
+        <dd><RollingMoney cents={balanceCents} typed /></dd>
       </div>
       <div className="projection-row">
         <dt><AssetImage name="interest" width={20} /><span>Interest earned<small>Rate at {(apy * 100).toFixed(2)}%</small></span></dt>
-        <dd>+ <RollingMoney cents={projected - balanceCents} typed={motion !== 'idle'} /></dd>
+        <dd>+ <RollingMoney cents={projected - balanceCents} typed /></dd>
       </div>
     </dl>
   </section>;
