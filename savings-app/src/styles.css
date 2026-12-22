@@ -96,7 +96,7 @@ number-flow-react { line-height: inherit; vertical-align: top; margin-block: cal
 .projection-title { font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: -.176px; color: var(--ink); }
 .projection-caption { margin-top: 2px; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--sub); }
 .projection-plot { position: relative; margin-top: 12px; }
-.projection-badge { --number-flow-mask-height: .1em; position: absolute; display: flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 100px; background: white; color: var(--success); font-size: 14px; line-height: 20px; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; pointer-events: none; box-shadow: 0 0 0 2px var(--ink), 0 6px 16px #00000029; }
+.projection-badge { position: absolute; display: flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 100px; background: white; color: var(--success); font-size: 14px; line-height: 20px; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; pointer-events: none; box-shadow: 0 0 0 2px var(--ink), 0 6px 16px #00000029; }
 .projection-chart { display: block; overflow: visible; touch-action: none; cursor: grab; outline: none; border-radius: 12px; }
 .projection-chart:active { cursor: grabbing; }
 .projection-chart:focus-visible { outline: 2px solid var(--slate-700); outline-offset: 6px; }

@@ -23,7 +23,7 @@ npm run dev
 - Elegir un importe ($5, $10, $20, $50, $100) actualiza el importe grande y la línea verde: “+$0.80 / year with this deposit” es el importe por el 4,00 % anual.
 - “Custom” oculta los importes, sube la hoja y muestra el teclado numérico (el mismo de `fintech-app`). Las cifras entran como centavos (1, 2, 5, 0 → $12.50; máximo 7 cifras), ⌫ borra, y el teclado físico también escribe. Tocar el importe, Enter o Escape guardan el teclado; “Continue” se desactiva con $0.00.
 - “Continue” cierra la hoja y, cuando termina de bajar, el saldo y “$9.62 / year” ruedan a sus nuevos valores (NumberFlow) y aparece un aviso “Added $12.50 to your balance”. Se guarda solo en memoria: al recargar vuelve a $240.54.
-- Bajo el saldo, la tarjeta “Future projection” (basada en la pantalla del mismo nombre de Aave en Mobbin): el valor estimado de todo el saldo, con los depósitos incluidos, al 4,00 % anual en el año elegido, de hoy a 30 años. El valor va en una etiqueta que se mueve con el asa, para que el saldo sea el único número grande de la pantalla. La franja gris es el dinero que ya hay y la zona sobre ella, los intereses (la curva empieza en la franja, no en cero, así que su forma es la misma con cualquier saldo); las dos filas de abajo (saldo actual e intereses) suman ese valor. El año se elige arrastrando sobre la curva o con las flechas del teclado. Tras un depósito, la curva sin ese depósito queda punteada.
+- Bajo el saldo, la tarjeta “Future projection” (basada en la pantalla del mismo nombre de Aave en Mobbin): el valor estimado de todo el saldo, con los depósitos incluidos, al 4,00 % anual en el año elegido, de hoy a 30 años. El valor va en una etiqueta que se mueve con el asa, de la que baja una barra gris hasta el pie del gráfico, para que el saldo sea el único número grande de la pantalla. La franja gris es el dinero que ya hay y la zona sobre ella, los intereses (la curva empieza en la franja, no en cero, así que su forma es la misma con cualquier saldo); las dos filas de abajo (saldo actual e intereses) suman ese valor. El año se elige arrastrando sobre la curva (el asa sigue al dedo y al soltar se ajusta al año más cercano) o con las flechas del teclado. Tras un depósito, la curva sin ese depósito queda punteada.
 - Los botones de perfil e informes muestran un aviso: no forman parte del prototipo todavía.
 - Con movimiento reducido la hoja aparece con un fundido y las cifras cambian sin rodar.
 
@@ -41,7 +41,7 @@ npm run dev
 ## Fidelidad
 
 - El frame dice “5$”; se muestra “$5”, igual que los importes rápidos.
-- En el frame el asa está 3 px a la izquierda de la línea de 10 años; aquí va justo sobre el año elegido.
+- En el frame el asa está 3 px a la izquierda de la línea de 10 años; aquí va justo sobre el año elegido. La barra gris bajo el asa tampoco está en el frame.
 - En el render de Figma, las esquinas inferiores de la tarjeta salen cortadas por la sombra; aquí son redondas (32 px), como indica la capa.
 - Los botones “Add Money” y “Continue” usan colores medidos en el render de Figma: el efecto Glass oscurece el degradado declarado (#e6e7e9 → #060709) y lo curva en los extremos.
 - Los botones de vidrio reproducen el efecto Glass de Figma (sin equivalente en CSS) con degradados medidos en su render a 4x: cuerpo oscuro arriba a la izquierda y blanco abajo a la derecha, borde blanco de 1px y la sombra del frame (0 8px 40px, 22 %).
