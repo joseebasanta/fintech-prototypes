@@ -98,9 +98,10 @@ number-flow-react { line-height: inherit; vertical-align: top; margin-block: cal
 .projection { position: absolute; top: 250px; left: 16px; right: 16px; display: flex; flex-direction: column; align-items: center; }
 .projection-card { width: 100%; padding: 16px; border-radius: 24px; background: white; text-align: center; }
 .projection-title { font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: -.176px; color: var(--ink); }
-.projection-value { --number-flow-mask-height: .08em; /* rolling digits fade before they reach the lines above and below */ margin-top: 8px; height: 40px; font-size: 32px; line-height: 40px; font-weight: 800; letter-spacing: -.32px; color: var(--ink); font-variant-numeric: tabular-nums; }
 .projection-caption { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--sub); }
-.projection-chart { display: block; margin-top: 12px; overflow: visible; touch-action: none; cursor: grab; outline: none; border-radius: 12px; }
+.projection-plot { position: relative; margin-top: 12px; }
+.projection-badge { --number-flow-mask-height: .1em; position: absolute; display: flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 100px; background: #171a21; color: white; font-size: 16px; line-height: 1; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; pointer-events: none; box-shadow: 0 0 0 3px white, 0 6px 16px #00000029; }
+.projection-chart { display: block; overflow: visible; touch-action: none; cursor: grab; outline: none; border-radius: 12px; }
 .projection-chart:active { cursor: grabbing; }
 .projection-chart:focus-visible { outline: 2px solid var(--slate-700); outline-offset: 6px; }
 .projection-floor { fill: #f0f0f2; }
