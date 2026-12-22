@@ -8,3 +8,8 @@ export const presetAmounts = [5, 10, 20, 50, 100]; // dollars; the sixth tile is
 export const defaultPreset = 5;
 // Custom entry: digits arrive as cents (1, 2, 5, 0 → $12.50); 7 digits keeps it under $100,000.
 export const maxCustomDigits = 7;
+
+// Growth projection: years shown on the chart, the year picked at first, and the quick-pick chips.
+export const projectionYears = 30;
+export const defaultProjectionYears = 10;
+export const projectionYearChips = [1, 5, 10, 20, 30];

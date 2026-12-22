@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import NumberFlow from '@number-flow/react';
 import AddMoneySheet from './AddMoneySheet';
+import GrowthProjection from './GrowthProjection';
 import { apy, startingBalanceCents } from './data';
 import { formatCents, yearlyYieldCents } from './money';
 import { RollingMoney, fade, roll } from './RollingNumber';
@@ -13,6 +14,7 @@ export default function HomeScreen() {
   const screen = useRef<HTMLDivElement>(null);
   const [balance, setBalance] = useState(startingBalanceCents);
   const [open, setOpen] = useState(true);
+  const [lastDeposit, setLastDeposit] = useState<{ cents: number; before: number } | null>(null);
   const pending = useRef(0);
   const [toast, setToast] = useState('');
   const toastTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -22,6 +24,7 @@ export default function HomeScreen() {
   const settle = (isOpen: boolean) => {
     if (isOpen || !pending.current) return;
     const cents = pending.current; pending.current = 0;
+    setLastDeposit({ cents, before: balance });
     setBalance(value => value + cents);
     notify(`Added ${formatCents(cents)} to your balance`);
   };
@@ -41,6 +44,9 @@ export default function HomeScreen() {
       </span>
       <span className="balance-earning">Earning {(apy * 100).toFixed(2)}% · <RollingMoney cents={yearlyYieldCents(balance)} /> / year</span>
     </button>
+    <GrowthProjection balanceCents={balance} lastDeposit={lastDeposit} />
+    {/* Not in the Figma frame: an explicit way back into the sheet now that the screen has content. */}
+    <button type="button" className="add-continue home-add" onClick={() => setOpen(true)}>Add Money</button>
     <HomeIndicator />
     <AddMoneySheet open={open} onOpenChange={setOpen} onSettled={settle} container={screen}
       onContinue={cents => { pending.current = cents; setOpen(false); }} />
