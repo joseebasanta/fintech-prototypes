@@ -1,13 +1,15 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { apy, defaultProjectionYears, projectionYearChips, projectionYears } from './data';
 import { formatAmount, formatCents } from './money';
+import { RollingMoney } from './RollingNumber';
 
 // Growth projection under the balance (pattern from Aave's "Estimated value" screen on Mobbin):
 // what the balance becomes at the account's APY if it's left alone, from today to 30 years.
-// Drag along the curve, tap a year chip or use the arrow keys to pick the year. After a deposit
+// Drag along the curve, tap a year chip or use the arrow keys to pick the year; the line at the top
+// of the card reads the value for it. After a deposit
 // the curve rises from where it was (kept as a dashed line) and a tag shows what that deposit adds.
 
-const W = 311, H = 332, TOP = 20; // chart drawing area in px (fixed: the screen is always 375 wide)
+const W = 311, H = 292, TOP = 20; // chart drawing area in px (fixed: the screen is always 375 wide)
 const valueAt = (cents: number, years: number) => Math.round(cents * (1 + apy) ** years);
 
 // Round ceiling for the vertical scale: each step splits into quarters of plain amounts (1200 → 300, 600, 900).
@@ -81,6 +83,8 @@ export default function GrowthProjection({ balanceCents, lastDeposit }: Props) {
 
   return <section className="projection" aria-label="Growth projection">
     <div className="projection-card">
+      {/* The value rolls after a tap or a deposit, and follows the finger at once while dragging. */}
+      <p className="projection-value"><span>In {yearLabel}</span> <strong><RollingMoney cents={projected} typed={dragging} /></strong></p>
       <div className="projection-plot">
         <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} className="projection-chart" tabIndex={0} role="slider"
           aria-label="Projection year" aria-valuemin={1} aria-valuemax={projectionYears} aria-valuenow={years}
