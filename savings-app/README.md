@@ -42,9 +42,10 @@ npm run dev
 ## Fidelidad
 
 - El frame dice “5$”; se muestra “$5”, igual que los importes rápidos.
-- El degradado metálico del saldo se coloca sobre las cifras con `mix-blend-mode: lighten`, porque NumberFlow dibuja las cifras en un shadow root donde `background-clip: text` no llega. Requiere el fondo blanco del frame.
+- El degradado metálico del saldo se coloca sobre las cifras con `mix-blend-mode: lighten`, porque NumberFlow dibuja las cifras en un shadow root donde `background-clip: text` no llega. Requiere un fondo liso y claro (el #f7f7f7 del frame).
 - El botón “Continue” usa colores medidos en el render de Figma: las capas de Liquid Glass oscurecen el degradado declarado (#e6e7e9 → #060709).
-- Los botones de vidrio aproximan en CSS las capas de Liquid Glass del frame.
+- Los botones de vidrio reproducen el efecto Glass de Figma (sin equivalente en CSS) con degradados medidos en su render a 4x: cuerpo oscuro arriba a la izquierda y blanco abajo a la derecha, borde blanco de 1px y la sombra del frame (0 8px 40px, 22 %). Dependen del fondo #f7f7f7.
+- El frame tiene ahora oculta la capa “Modal Overlay”; el prototipo la mantiene cuando la hoja está abierta.
 
 ## Vercel
 

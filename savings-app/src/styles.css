@@ -2,7 +2,7 @@
   font-family: 'Nunito Variable', Nunito, -apple-system, BlinkMacSystemFont, sans-serif;
   color: #171717; background: #eef0f3; font-synthesis: none; -webkit-font-smoothing: antialiased;
   /* Tokens from the Figma frame (5909:23681). */
-  --ink: #171717; --sub: #5c5c5c; --success: #1fc16b; --surface: #f7f7f7; --tile: #f6f8fa; --slate-700: #2b303b;
+  --screen: #f7f7f7; --ink: #171717; --sub: #5c5c5c; --success: #1fc16b; --surface: #f7f7f7; --tile: #f6f8fa; --slate-700: #2b303b;
   --metal-text: linear-gradient(-77.68deg, #e6e7e9 -43.908%, #858992 4.232%, #171a21 43.933%, #060709 90.087%);
   --metal-button: linear-gradient(180deg, #e6e7e9 0%, #858992 32.212%, #171a21 68.269%, #060709 100%);
   /* Figma's Liquid Glass layers darken that fill; these stops are sampled from its render of the Continue button. */
@@ -34,7 +34,7 @@ number-flow-react { line-height: inherit; vertical-align: top; margin-block: cal
 .figma-link { text-decoration: none; font-size: 12px; color: #667381; display: flex; gap: 14px; }
 .prototype-stage { flex: 1; display: grid; place-items: center; padding: 24px; }
 .phone-viewport { flex: none; position: relative; box-shadow: 0 16px 60px #13182212, 0 0 0 1px #2b303b15; }
-.phone { width: 375px; height: 812px; position: relative; isolation: isolate; overflow: hidden; background: white; transform: scale(var(--preview-scale)); transform-origin: left top; }
+.phone { width: 375px; height: 812px; position: relative; isolation: isolate; overflow: hidden; background: var(--screen); transform: scale(var(--preview-scale)); transform-origin: left top; }
 .viewer-footer { display: flex; align-items: center; justify-content: space-between; padding: 0 32px 20px; flex: none; min-height: 36px; font-size: 11px; line-height: 16px; color: #7a838d; gap: 20px; }
 .viewer-footer button { color: #526173; font-size: 11px; }
 .footer-group { display: flex; align-items: center; gap: 20px; }
@@ -43,7 +43,7 @@ number-flow-react { line-height: inherit; vertical-align: top; margin-block: cal
 .clean-view .prototype-stage { padding: 0; }
 .clean-view .prototype-stage:has(.is-framed) { padding: 24px; }
 @media (max-width: 680px) { .viewer-brand .viewer-label { display: none; } .viewer-toolbar { padding: 0 16px; gap: 12px; } }
-@media (max-width: 480px) { .viewer-toolbar, .viewer-footer { display: none; } .prototype-stage { padding: 0; } .prototype-stage:has(.is-framed) { padding: 24px; } .phone-viewport { box-shadow: none; } body { background: white; } }
+@media (max-width: 480px) { .viewer-toolbar, .viewer-footer { display: none; } .prototype-stage { padding: 0; } .prototype-stage:has(.is-framed) { padding: 24px; } .phone-viewport { box-shadow: none; } body { background: var(--screen); } }
 .phone-viewport.is-framed { box-shadow: none; }
 .is-framed .device { position: absolute; left: 0; top: 0; width: 450px; height: 920px; transform: scale(var(--device-scale)); transform-origin: left top; }
 .is-framed .device-screen { position: absolute; overflow: hidden; background: black; isolation: isolate; }
@@ -51,7 +51,7 @@ number-flow-react { line-height: inherit; vertical-align: top; margin-block: cal
 .device-bezel { position: absolute; inset: 0; width: 450px; height: 920px; pointer-events: none; user-select: none; -webkit-user-drag: none; filter: drop-shadow(0 24px 48px #0b122026); }
 
 /* Screen */
-.screen { position: relative; width: 375px; height: 812px; overflow: hidden; background: white; font-feature-settings: 'calt' 0, 'liga' 0; }
+.screen { position: relative; width: 375px; height: 812px; overflow: hidden; background: var(--screen); font-feature-settings: 'calt' 0, 'liga' 0; }
 .status-bar { width: 375px; height: 44px; position: absolute; left: 0; top: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 29px 0 50px; color: black; z-index: 1;
   font-family: -apple-system, BlinkMacSystemFont, 'SF Pro', 'SF Pro Text', sans-serif; }
 .status-bar > span { font-size: 17px; font-weight: 590; line-height: 22px; margin-top: 1.5px; }
@@ -59,21 +59,36 @@ number-flow-react { line-height: inherit; vertical-align: top; margin-block: cal
 .home-indicator { position: absolute; bottom: 8px; left: 116px; width: 144px; height: 5px; background: black; border-radius: 100px; z-index: 3; pointer-events: none; }
 
 .top-row { position: absolute; top: 60px; left: 16px; width: 343px; display: flex; align-items: center; justify-content: space-between; }
-/* Stronger than the frame's single soft shadow: a hairline edge, a contact shadow and two wider ones lift the button off the white screen. */
-.glass-button { position: relative; display: grid; place-items: center; flex: none; border-radius: 50%; background: #ffffffe6; box-shadow: 0 0 0 .5px #0000001a, 0 1px 2px #0000001f, 0 4px 10px #00000024, 0 10px 24px #0000001a, inset 0 1px 0 white; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+/* Liquid Glass button (5909:23694, 5909:23687). The three fills resolve to a flat #f7f7f7. Figma's Glass effect
+   (light 315deg at 80%, depth 16) has no CSS equivalent, so its two visible parts are drawn from its 4x render:
+   ::before tints the body dark at the top left and white at the bottom right, fading out 16px in from the edge;
+   ::after is the 1px rim, white except where it crosses the light's axis. Both only read on the #f7f7f7 screen. */
+.glass-button { position: relative; display: grid; place-items: center; flex: none; border-radius: 50%; background: #f7f7f7; box-shadow: 0 8px 40px #00000038;
   transition: transform 160ms var(--ease-out); }
+.glass-button::before, .glass-button::after { content: ''; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; }
+.glass-button::before {
+  background: conic-gradient(from 135deg, #fff 0deg, #ffffffde 30deg, #ffffff80 60deg, #fff0 90deg, #0000 90deg, #00000006 120deg, #0000000a 150deg, #0000000c 180deg, #0000000a 210deg, #00000006 240deg, #0000 270deg, #fff0 270deg, #ffffff80 300deg, #ffffffde 330deg, #fff 360deg);
+  --fade: radial-gradient(closest-side, #0000 calc(100% - 16px), #00000026 calc(100% - 11px), #00000040 calc(100% - 9px), #0000006b calc(100% - 7px), #000000a3 calc(100% - 5px), #000000d1 calc(100% - 3px), #000 calc(100% - 1.5px));
+  -webkit-mask: var(--fade); mask: var(--fade); }
+.glass-button::after {
+  background: conic-gradient(#fff 14deg, #fff0 21deg 64deg, #fff 74deg 196deg, #fff0 206deg 248deg, #fff 256deg);
+  --rim: radial-gradient(closest-side, #0000 calc(100% - 1.1px), #000 calc(100% - .7px));
+  -webkit-mask: var(--rim); mask: var(--rim); }
+.glass-button > .asset { position: relative; z-index: 1; } /* above the tint */
 .glass-button:active { opacity: 1; transform: scale(.94); }
 /* Group 12 sits off-centre in Figma (inset 20.55% 16.4% 22.13% 13.9%). */
-.avatar-glyph { position: absolute; left: 5.56px; top: 8.22px; }
+.glass-button > .avatar-glyph { position: absolute; left: 0; top: 0; width: 28px; height: 23px; object-fit: fill;
+  /* 27.88 x 22.93 at (5.56, 8.22): browsers snap an image's box to whole pixels, but not its transform. */
+  transform-origin: 0 0; transform: translate(5.56px, 8.22px) scale(.99571, .99696); }
 
 .balance { position: absolute; top: 124px; left: 50%; min-width: 185px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center; white-space: nowrap; border-radius: 16px;
   transition: transform 160ms var(--ease-out); }
 .balance:active { opacity: 1; transform: translateX(-50%) scale(.97); }
 .balance-label { font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: -.176px; color: var(--sub); }
-.balance-amount { position: relative; isolation: isolate; width: 100%; display: flex; align-items: baseline; justify-content: center; height: 56px; line-height: 56px; font-weight: 800; color: black; background: white; box-shadow: 0 0 0 2px white; }
+.balance-amount { position: relative; isolation: isolate; width: 100%; display: flex; align-items: baseline; justify-content: center; height: 56px; line-height: 56px; font-weight: 800; color: black; background: var(--screen); box-shadow: 0 0 0 2px var(--screen); }
 /* Metallic text (Figma's gradient fill). NumberFlow draws its digits in a shadow root, where
-   background-clip: text can't reach, so the gradient is laid over black digits on white with
-   "lighten": the digits take the gradient and the white around them stays white. */
+   background-clip: text can't reach, so the gradient is laid over black digits on the screen colour with
+   "lighten": the digits take the gradient and the lighter screen around them stays as it is. */
 .balance-amount::after { content: ''; position: absolute; inset: 0; background: var(--metal-text); mix-blend-mode: lighten; pointer-events: none; }
 .balance-dollars { font-size: 48px; letter-spacing: -.96px; }
 .balance-cents { font-size: 32px; letter-spacing: -.32px; }
@@ -81,13 +96,13 @@ number-flow-react { line-height: inherit; vertical-align: top; margin-block: cal
 
 /* Growth projection (below the balance) */
 .projection { position: absolute; top: 258px; left: 16px; right: 16px; display: flex; flex-direction: column; align-items: center; }
-.projection-card { width: 100%; padding: 16px; border-radius: 24px; background: var(--tile); }
+.projection-card { width: 100%; padding: 16px; border-radius: 24px; background: white; }
 .projection-plot { position: relative; }
 .projection-chart { display: block; overflow: visible; touch-action: none; cursor: grab; outline: none; border-radius: 12px; }
 .projection-chart:active { cursor: grabbing; }
 .projection-chart:focus-visible { outline: 2px solid var(--slate-700); outline-offset: 6px; }
 .projection-grid line { stroke: #2b303b1a; stroke-dasharray: 2 4; }
-.projection-grid text { font-size: 11px; font-weight: 600; fill: #8b8f97; paint-order: stroke; stroke: var(--tile); stroke-width: 4px; stroke-linejoin: round; }
+.projection-grid text { font-size: 11px; font-weight: 600; fill: #8b8f97; paint-order: stroke; stroke: white; stroke-width: 4px; stroke-linejoin: round; }
 .projection-band { fill: #2b303b0d; }
 .projection-line { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 .projection-before { fill: none; stroke: #b9bcc2; stroke-width: 1.5; stroke-dasharray: 3 4; }
@@ -95,7 +110,7 @@ number-flow-react { line-height: inherit; vertical-align: top; margin-block: cal
 .projection-handle path { fill: none; stroke: #171a21; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .projection-tag { position: absolute; transform: translate(-50%, -100%); padding: 4px 10px; border-radius: 100px; background: white; color: var(--success); font-size: 12px; line-height: 16px; font-weight: 700; white-space: nowrap; pointer-events: none; box-shadow: 0 4px 12px #0000001a; font-variant-numeric: tabular-nums; }
 .projection-axis { display: flex; justify-content: space-between; margin-top: 8px; font-size: 12px; line-height: 16px; font-weight: 600; color: #8b8f97; }
-.projection-chips { display: flex; gap: 4px; margin-top: 16px; padding: 4px; border-radius: 100px; background: var(--tile); }
+.projection-chips { display: flex; gap: 4px; margin-top: 16px; padding: 4px; border-radius: 100px; background: #ebebed; }
 .projection-chip { min-width: 52px; height: 32px; padding: 0 12px; border-radius: 100px; font-size: 14px; line-height: 20px; font-weight: 700; color: var(--sub); transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out), box-shadow 200ms var(--ease-out); }
 .projection-chip[aria-checked="true"] { background: white; color: var(--ink); box-shadow: 0 2px 8px #00000014; }
 .add-continue.home-add { position: absolute; left: 32px; bottom: 34px; margin: 0; }

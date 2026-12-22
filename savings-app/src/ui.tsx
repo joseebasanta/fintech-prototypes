@@ -16,7 +16,7 @@ export function StatusBar() {
 }
 export function HomeIndicator() { return <div className="home-indicator" aria-hidden="true" data-node-id="5909:23682" />; }
 
-// "Liquid Glass - Regular - Small": a round frosted button (fill, color-burn and darken layers in Figma, approximated in CSS).
+// "Liquid Glass - Regular - Small": a round glass button; its layers are drawn in styles.css.
 export function GlassButton({ size, label, onClick, children }: { size: 32 | 40; label: string; onClick: () => void; children: ReactNode }) {
   return <button type="button" className="glass-button" style={{ width: size, height: size }} aria-label={label} onClick={onClick}>{children}</button>;
 }
