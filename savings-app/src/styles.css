@@ -17,6 +17,7 @@ html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
 body { margin: 0; overscroll-behavior: none; }
 button, a, [role="button"] { touch-action: manipulation; }
 button, [role="button"] { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+body { touch-action: manipulation; } /* quick taps never zoom; pinching still does */
 button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; padding: 0; transition: opacity 160ms var(--ease-out); }
 button:focus-visible, a:focus-visible { outline: 2px solid var(--slate-700); outline-offset: 4px; }
 h1, h2, h3, p { margin: 0; }
@@ -43,6 +44,15 @@ number-flow-react { line-height: inherit; vertical-align: top; margin-block: cal
 .clean-view .viewer-toolbar, .clean-view .viewer-footer { display: none; }
 .clean-view .prototype-stage { padding: 0; }
 .clean-view .prototype-stage:has(.is-framed) { padding: 24px; }
+/* On a real phone (App.tsx): the app fills the screen and its content keeps clear of the notch and the home indicator.
+   --bleed is the width left on each side of the 375px design. */
+:root { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px); }
+.on-phone { position: fixed; inset: 0; min-height: 0; overflow: hidden; }
+.on-phone .viewer-toolbar, .on-phone .viewer-footer, .on-phone .status-bar, .on-phone .home-indicator { display: none; }
+.on-phone .prototype-stage { display: block; padding: 0; }
+.on-phone .phone-viewport { width: 100%; height: 100%; box-shadow: none; }
+.on-phone .phone { width: var(--width); height: var(--height); }
+.on-phone .screen { height: 100%; margin: 0 auto; overflow: visible; --top: calc(var(--safe) - 44px); --dock: var(--bottom); --pad: calc(8px + var(--bottom)); }
 @media (max-width: 680px) { .viewer-brand .viewer-label { display: none; } .viewer-toolbar { padding: 0 16px; gap: 12px; } }
 @media (max-width: 480px) { .viewer-toolbar, .viewer-footer { display: none; } .prototype-stage { padding: 0; } .prototype-stage:has(.is-framed) { padding: 24px; } .phone-viewport { box-shadow: none; } body { background: var(--screen); } }
 .phone-viewport.is-framed { box-shadow: none; }
@@ -52,14 +62,15 @@ number-flow-react { line-height: inherit; vertical-align: top; margin-block: cal
 .device-bezel { position: absolute; inset: 0; width: 450px; height: 920px; pointer-events: none; user-select: none; -webkit-user-drag: none; filter: drop-shadow(0 24px 48px #0b122026); }
 
 /* Screen */
-.screen { position: relative; width: 375px; height: 812px; overflow: hidden; background: var(--screen); font-feature-settings: 'calt' 0, 'liga' 0; }
+.screen { --top: 0px; --dock: 30px; --pad: 76px;
+  position: relative; width: 375px; height: 812px; overflow: hidden; background: var(--screen); font-feature-settings: 'calt' 0, 'liga' 0; }
 .status-bar { width: 375px; height: 44px; position: absolute; left: 0; top: 0; display: flex; align-items: center; justify-content: space-between; padding: 2px 29px 0 50px; color: black; z-index: 1;
   font-family: -apple-system, BlinkMacSystemFont, 'SF Pro', 'SF Pro Text', sans-serif; }
 .status-bar > span { font-size: 17px; font-weight: 590; line-height: 22px; margin-top: 1.5px; }
 .status-levels { display: flex; align-items: center; gap: 7px; padding-top: 1px; }
 .home-indicator { position: absolute; bottom: 8px; left: 116px; width: 144px; height: 5px; background: black; border-radius: 100px; z-index: 3; pointer-events: none; }
 
-.top-row { position: absolute; top: 52px; left: 16px; width: 343px; display: flex; align-items: center; justify-content: space-between; }
+.top-row { position: absolute; top: calc(52px + var(--top)); left: 16px; width: 343px; display: flex; align-items: center; justify-content: space-between; }
 /* Liquid Glass button (5909:23694, 5909:23687). The three fills resolve to a flat #f7f7f7. Figma's Glass effect
    (light 315deg at 80%, depth 16) has no CSS equivalent, so its two visible parts are drawn from its 4x render:
    ::before tints the body dark at the top left and white at the bottom right, fading out 16px in from the edge;
@@ -82,7 +93,7 @@ number-flow-react { line-height: inherit; vertical-align: top; margin-block: cal
   /* 27.88 x 22.93 at (5.56, 8.22): browsers snap an image's box to whole pixels, but not its transform. */
   transform-origin: 0 0; transform: translate(5.56px, 8.22px) scale(.99571, .99696); }
 
-.balance { position: absolute; top: 104px; left: 50%; min-width: 185px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center; white-space: nowrap; border-radius: 16px;
+.balance { position: absolute; top: calc(104px + var(--top)); left: 50%; min-width: 185px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center; white-space: nowrap; border-radius: 16px;
   transition: transform 160ms var(--ease-out); }
 .balance:active { opacity: 1; transform: translateX(-50%) scale(.97); }
 .balance-label { font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: -.176px; color: var(--sub); }
@@ -92,10 +103,10 @@ number-flow-react { line-height: inherit; vertical-align: top; margin-block: cal
 .balance-earning { font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: -.084px; color: var(--success); }
 
 /* Future projection (below the balance) */
-.projection { position: absolute; top: 254px; left: 16px; width: 343px; padding: 16px; border-radius: 32px; background: white; text-align: center; box-shadow: 0 0 57px #0a0d141f; }
+.projection { position: absolute; top: calc(254px + var(--top)); left: 16px; width: 343px; padding: 16px; border-radius: 32px; background: white; text-align: center; box-shadow: 0 0 57px #0a0d141f; }
 .projection-title { font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: -.176px; color: var(--ink); }
 .projection-caption { margin-top: 2px; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--sub); }
-.projection-plot { position: relative; margin-top: 12px; }
+.projection-plot { position: relative; margin-top: 12px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; } /* holding the slider never selects text */
 .projection-badge { position: absolute; left: 0; top: 0; will-change: transform; display: flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 100px; background: white; color: var(--success); font-size: 14px; line-height: 20px; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; pointer-events: none; box-shadow: 0 0 0 2px var(--ink), 0 6px 16px #00000029; }
 .projection-chart { display: block; overflow: visible; touch-action: none; cursor: grab; outline: none; border-radius: 12px; }
 .projection-chart[data-motion='held'] { cursor: grabbing; }
@@ -117,15 +128,15 @@ number-flow-react { line-height: inherit; vertical-align: top; margin-block: cal
 .projection-row dt span { min-width: 0; }
 .projection-row small { display: block; font-size: 12px; line-height: 16px; font-weight: 500; color: #70747c; }
 .projection-row dd { margin: 0; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
-.add-continue.home-add { position: absolute; left: 32px; bottom: 34px; margin: 0; }
+.add-continue.home-add { position: absolute; left: 32px; bottom: var(--bottom, 34px); margin: 0; }
 
-.toast { position: absolute; bottom: 88px; left: 24px; right: 24px; padding: 12px 16px; border-radius: 16px; background: #171717f2; color: white; z-index: 40; font-size: 14px; line-height: 20px; font-weight: 600; text-align: center; box-shadow: 0 8px 24px #0003;
+.toast { position: absolute; bottom: calc(var(--bottom, 34px) + 54px); left: 24px; right: 24px; padding: 12px 16px; border-radius: 16px; background: #171717f2; color: white; z-index: 40; font-size: 14px; line-height: 20px; font-weight: 600; text-align: center; box-shadow: 0 8px 24px #0003;
   opacity: 0; transform: translateY(8px); visibility: hidden; pointer-events: none;
   transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out), visibility 180ms; }
 .toast[data-shown] { opacity: 1; transform: none; visibility: visible; transition-duration: 250ms, 250ms, 0s; }
 
 /* Add Money sheet (5909:23702) */
-.sheet-backdrop { position: absolute; inset: 0; z-index: 20; background: #2b303b66; opacity: calc(1 - var(--drawer-swipe-progress, 0)); transition: opacity 441ms var(--spring-sheet); }
+.sheet-backdrop { position: absolute; inset: 0 calc(-1 * var(--bleed, 0px)); z-index: 20; background: #2b303b66; opacity: calc(1 - var(--drawer-swipe-progress, 0)); transition: opacity 441ms var(--spring-sheet); }
 .sheet-backdrop[data-starting-style], .sheet-backdrop[data-ending-style] { opacity: 0; }
 .sheet-backdrop[data-ending-style] { transition-duration: 350ms; }
 .sheet-backdrop[data-swiping] { transition: none; }
@@ -133,19 +144,23 @@ number-flow-react { line-height: inherit; vertical-align: top; margin-block: cal
 /* The popup holds the card, the gap under it and the number pad; only the card and pad take taps,
    so a tap in the gap reaches the backdrop and closes the sheet. */
 .add-popup { position: absolute; left: 0; bottom: 0; width: 375px; display: flex; flex-direction: column; align-items: center; pointer-events: none; outline: none; touch-action: none; user-select: none; -webkit-user-select: none;
-  transform: translateY(var(--drawer-swipe-movement-y, 0px)); transition: transform calc(441ms * var(--drawer-swipe-strength, 1)) var(--spring-sheet); }
-.add-popup[data-starting-style], .add-popup[data-ending-style] { transform: translateY(100%); }
+  transform: translateY(var(--drawer-swipe-movement-y, 0px)); transition: transform calc(441ms * var(--drawer-swipe-strength, 1)) var(--spring-sheet), translate calc(441ms * var(--drawer-swipe-strength, 1)) var(--spring-sheet);
+  /* Base UI moves the sheet by the finger's distance in screen pixels; this adds what the scaled screen takes away. */
+  translate: 0 calc(var(--drawer-swipe-movement-y, 0px) * (1 / var(--zoom, 1) - 1)); }
+.add-popup[data-starting-style], .add-popup[data-ending-style] { transform: translateY(100%); translate: none; }
 .add-popup[data-ending-style] { transition-duration: calc(350ms * var(--drawer-swipe-strength, 1)); }
 .add-popup[data-swiping] { transition: none; }
 .add-sheet { pointer-events: auto; width: 343px; padding: 24px; border-radius: 34px; background: white; display: flex; flex-direction: column; }
-.add-dock { flex: none; height: 30px; transition: height 400ms var(--ease-drawer); }
-.add-popup[data-keypad] .add-dock { height: 326px; }
+.add-dock { flex: none; height: var(--dock); transition: height 400ms var(--ease-drawer); }
+.add-popup[data-keypad] .add-dock { height: calc(250px + var(--pad)); }
 
 .add-header { display: flex; flex-direction: column; align-items: center; }
 .add-title-row { width: 100%; height: 32px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
 .add-title { font-size: 20px; line-height: 28px; font-weight: 700; letter-spacing: -.2px; color: var(--ink); }
 .add-divider { margin-bottom: -1px; } /* Figma counts the divider as 0 tall. */
-.add-close { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 999px; background: var(--surface); transition: transform 160ms var(--ease-out); }
+.add-close { position: relative; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 999px; background: var(--surface); transition: transform 160ms var(--ease-out); }
+/* Buttons drawn smaller than a fingertip take taps up to 44px. */
+.touch-target { position: absolute; top: 50%; left: 50%; width: calc(44px / var(--zoom, 1)); height: calc(44px / var(--zoom, 1)); transform: translate(-50%, -50%); }
 .add-close:active { opacity: 1; transform: scale(.92); }
 
 .add-content { position: relative; display: flex; flex-direction: column; align-items: center; padding-top: 48px; outline: none; }
@@ -178,7 +193,7 @@ number-flow-react { line-height: inherit; vertical-align: top; margin-block: cal
 
 /* Number pad (from the fintech-app prototype), slid up under the card while typing a custom amount. */
 .add-numpad { position: absolute; left: 0; bottom: 0; width: 375px; pointer-events: none; }
-.numpad { width: 375px; height: 318px; padding: 24px 7.667px 76px; display: flex; flex-direction: column; gap: 6px; border-radius: 27px 27px 0 0; background: #e6e9edf2; -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6); user-select: none; -webkit-user-select: none; touch-action: manipulation;
+.numpad { width: calc(375px + 2 * var(--bleed, 0px)); height: calc(242px + var(--pad)); margin: 0 calc(-1 * var(--bleed, 0px)); padding: 24px 7.667px var(--pad); display: flex; flex-direction: column; gap: 6px; border-radius: 27px 27px 0 0; background: #e6e9edf2; -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6); user-select: none; -webkit-user-select: none; touch-action: manipulation;
   transform: translateY(100%); transition: transform 400ms var(--ease-drawer); }
 .add-popup[data-keypad] .numpad { transform: none; pointer-events: auto; }
 .np-row { display: flex; gap: 6px; }

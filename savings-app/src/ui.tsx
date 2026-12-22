@@ -19,5 +19,5 @@ export function HomeIndicator() { return <div className="home-indicator" aria-hi
 
 // "Liquid Glass - Regular - Small": a round glass button; its layers are drawn in styles.css.
 export function GlassButton({ size, label, onClick, children }: { size: 32 | 40; label: string; onClick: () => void; children: ReactNode }) {
-  return <button type="button" className="glass-button" style={{ width: size, height: size }} aria-label={label} onClick={onClick}>{children}</button>;
+  return <button type="button" className="glass-button" style={{ width: size, height: size }} aria-label={label} onClick={onClick}><span className="touch-target" />{children}</button>;
 }

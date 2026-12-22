@@ -33,6 +33,9 @@ export default function HomeScreen() {
   const notify = (text: string) => { clearTimeout(messageTimer.current); setMessage({ text, shown: true }); messageTimer.current = setTimeout(hide, 3200); };
   useEffect(() => () => { clearTimeout(depositTimer.current); clearTimeout(messageTimer.current); }, []);
 
+  // Phone browsers tint their bars with this colour: white, or white under the sheet's backdrop.
+  useEffect(() => { document.querySelector('meta[name="theme-color"]')?.setAttribute('content', open ? '#aaacb1' : '#ffffff'); }, [open]);
+
   const deposit = () => {
     clearTimeout(depositTimer.current);
     const cents = pending.current; pending.current = 0;

@@ -36,8 +36,8 @@ export default function AddMoneySheet({ open, onOpenChange, onContinue, containe
 
   const custom = choice === 'custom';
   const cents = custom ? Number(digits || '0') : choice * 100;
-  const typeDigit = (digit: string) => setDigits(value => (value + digit).replace(/^0+/, '').slice(0, maxCustomDigits));
-  const deleteDigit = () => setDigits(value => value.slice(0, -1));
+  const typeDigit = (digit: string) => open && setDigits(value => (value + digit).replace(/^0+/, '').slice(0, maxCustomDigits));
+  const deleteDigit = () => open && setDigits(value => value.slice(0, -1));
 
   // The physical keyboard types too while the number pad is up; Enter puts it away.
   useEffect(() => {
@@ -72,7 +72,7 @@ export default function AddMoneySheet({ open, onOpenChange, onContinue, containe
             <header className="add-header" data-node-id="5909:23703">
               <div className="add-title-row">
                 <Drawer.Title className="add-title">Add Money</Drawer.Title>
-                <Drawer.Close className="add-close" aria-label="Close" data-base-ui-swipe-ignore=""><AssetImage name="close" width={20} /></Drawer.Close>
+                <Drawer.Close className="add-close" aria-label="Close" data-base-ui-swipe-ignore=""><span className="touch-target" /><AssetImage name="close" width={20} /></Drawer.Close>
               </div>
               <AssetImage name="divider" width={279} height={1} className="add-divider" />
             </header>
