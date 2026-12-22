@@ -35,8 +35,10 @@ export default function App() {
         <div className="phone" style={{ '--preview-scale': framed ? bezelScale : scale, ...(framed ? { left: (bezel.screen.width - 375 * bezelScale) / 2 } : {}) } as CSSProperties}>
           <HomeScreen />
         </div>
-      </div></div>
-      {framed ? <img className="device-bezel" src="./assets/bezel/iphone-17.png" alt="" width={bezel.width} height={bezel.height} draggable={false} /> : null}
+      </div>
+        {/* Inside .device, so the bezel scales together with the screen. */}
+        {framed ? <img className="device-bezel" src="./assets/bezel/iphone-17.png" alt="" width={bezel.width} height={bezel.height} draggable={false} /> : null}
+      </div>
     </div></main>
     <footer className="viewer-footer"><span className="footer-group"><span>{framed ? 'iPhone 17' : '375 × 812'} <span className="footer-dot">·</span> Home · Add Money</span><button aria-pressed={actualSize} onClick={() => setActualSize(value => !value)}>{actualSize ? 'Ajustar a ventana' : `${Math.round(scale * 100)}% · Tamaño real`}</button></span><button aria-pressed={framed} onClick={toggleFrame}>{framed ? 'Quitar marco iPhone' : 'Marco iPhone'}</button></footer>
   </div>;
