@@ -80,11 +80,7 @@ number-flow-react { line-height: inherit; vertical-align: top; margin-block: cal
 
 /* Growth projection (below the balance) */
 .projection { position: absolute; top: 258px; left: 16px; right: 16px; display: flex; flex-direction: column; align-items: center; }
-.projection-head { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
-.projection-eyebrow { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--sub); }
-.projection-value { font-size: 32px; line-height: 40px; font-weight: 800; letter-spacing: -.32px; color: var(--ink); font-variant-numeric: tabular-nums; }
-.projection-interest { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--success); font-variant-numeric: tabular-nums; }
-.projection-card { width: 100%; margin-top: 16px; padding: 16px; border-radius: 24px; background: var(--tile); }
+.projection-card { width: 100%; padding: 16px; border-radius: 24px; background: var(--tile); }
 .projection-plot { position: relative; }
 .projection-chart { display: block; overflow: visible; touch-action: none; cursor: grab; outline: none; border-radius: 12px; }
 .projection-chart:active { cursor: grabbing; }

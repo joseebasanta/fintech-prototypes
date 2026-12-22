@@ -1,14 +1,13 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { apy, defaultProjectionYears, projectionYearChips, projectionYears } from './data';
 import { formatAmount, formatCents } from './money';
-import { RollingMoney } from './RollingNumber';
 
 // Growth projection under the balance (pattern from Aave's "Estimated value" screen on Mobbin):
 // what the balance becomes at the account's APY if it's left alone, from today to 30 years.
 // Drag along the curve, tap a year chip or use the arrow keys to pick the year. After a deposit
 // the curve rises from where it was (kept as a dashed line) and a tag shows what that deposit adds.
 
-const W = 311, H = 232, TOP = 20; // chart drawing area in px (fixed: the screen is always 375 wide)
+const W = 311, H = 332, TOP = 20; // chart drawing area in px (fixed: the screen is always 375 wide)
 const valueAt = (cents: number, years: number) => Math.round(cents * (1 + apy) ** years);
 
 // Round ceiling for the vertical scale: each step splits into quarters of plain amounts (1200 → 300, 600, 900).
@@ -50,7 +49,7 @@ type Props = { balanceCents: number; lastDeposit: { cents: number; before: numbe
 
 export default function GrowthProjection({ balanceCents, lastDeposit }: Props) {
   const [years, setYears] = useState(defaultProjectionYears);
-  const [dragging, setDragging] = useState(false);
+  const [dragging, setDragging] = useState(false); // while held, pointer moves pick the year
   const fillId = useId(), strokeId = useId();
 
   const ceiling = useTween(niceCeil(valueAt(balanceCents, projectionYears) * 1.08));
@@ -59,7 +58,6 @@ export default function GrowthProjection({ balanceCents, lastDeposit }: Props) {
   const before = lastDeposit ? curve(lastDeposit.before, ceiling) : null;
 
   const projected = valueAt(balanceCents, years);
-  const interest = projected - balanceCents;
   const depositAdds = lastDeposit ? valueAt(lastDeposit.cents, years) : 0;
   const px = x(years), py = now.y(shown * (1 + apy) ** years);
   const grid = [0.25, 0.5, 0.75].map(f => ({ cents: ceiling * f, y: now.y(ceiling * f) }));
@@ -77,13 +75,7 @@ export default function GrowthProjection({ balanceCents, lastDeposit }: Props) {
   };
   const yearLabel = `${years} ${years === 1 ? 'year' : 'years'}`;
 
-  return <section className="projection" aria-labelledby="projection-title">
-    <header className="projection-head">
-      <h2 id="projection-title" className="projection-eyebrow">Estimated value in {yearLabel}</h2>
-      <p className="projection-value"><RollingMoney cents={projected} typed={dragging} /></p>
-      <p className="projection-interest">+<RollingMoney cents={interest} typed={dragging} /> in interest at {(apy * 100).toFixed(2)}%</p>
-    </header>
-
+  return <section className="projection" aria-label="Growth projection">
     <div className="projection-card">
       <div className="projection-plot">
         <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} className="projection-chart" tabIndex={0} role="slider"
