@@ -5,8 +5,10 @@ import type { MouseEvent, PointerEvent, Ref } from 'react';
 export default function Numpad({ onDigit, onDelete, ref }: { onDigit: (digit: string) => void; onDelete: () => void; ref?: Ref<HTMLDivElement> }) {
   // Keys answer as the finger lands, so fast typing with two thumbs loses nothing: phones send no click for touches
   // that overlap. A click with detail 0 comes from a keyboard or a screen reader.
+  const release = (event: PointerEvent<HTMLElement>) => { delete event.currentTarget.dataset.pressed; };
   const press = (action: () => void) => ({
-    onPointerDown: (event: PointerEvent) => { event.preventDefault(); if (event.button === 0) action(); },
+    onPointerDown: (event: PointerEvent<HTMLElement>) => { event.preventDefault(); if (event.button !== 0) return; event.currentTarget.dataset.pressed = ''; action(); },
+    onPointerUp: release, onPointerCancel: release, onPointerLeave: release,
     onClick: (event: MouseEvent) => { if (event.detail === 0) action(); },
   });
   const key = (digit: string) => <button key={digit} type="button" className="np-key" {...press(() => onDigit(digit))}>{digit}</button>;

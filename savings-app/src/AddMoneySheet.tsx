@@ -79,10 +79,10 @@ export default function AddMoneySheet({ open, onOpenChange, onContinue, containe
             <Drawer.Content className="add-content" data-node-id="5909:23712">
               <div className="add-amount-slot">
                 {custom
-                  ? <button type="button" className="add-amount" data-empty={!digits || undefined} style={{ fontSize: size }} aria-label={`Amount ${label}. ${keypad ? 'Done editing' : 'Edit amount'}`} onClick={() => setKeypad(value => !value)} data-base-ui-swipe-ignore="">{label}{keypad ? <span className="add-caret" aria-hidden="true" /> : null}</button>
+                  ? <button type="button" className="add-amount" data-empty={!digits || undefined} style={{ fontSize: size }} aria-label={`Amount ${label}. ${keypad ? 'Done editing' : 'Edit amount'}`} onClick={() => setKeypad(value => !value)} data-base-ui-swipe-ignore="">{label}{keypad ? <span key={digits} className="add-caret" aria-hidden="true" /> : null}</button>
                   : <p className="add-amount" aria-live="polite">{label}</p>}
               </div>
-              <p className="add-yield" data-node-id="5909:23723">+<RollingMoney cents={yearlyYieldCents(cents)} typed={custom} /> / year with this deposit</p>
+              <p className="add-yield" data-node-id="5909:23723">+<RollingMoney cents={yearlyYieldCents(cents)} typed={custom} short /> / year with this deposit</p>
               <div className="add-tiles-slot" aria-hidden={keypad || undefined} inert={keypad || undefined}>
                 <div className="add-tiles" role="radiogroup" aria-label="Amount" data-node-id="5909:23806">
                   {[...presetAmounts, 'custom' as const].map(value => <button key={value} type="button" role="radio" aria-checked={choice === value} className="add-tile" onClick={() => pick(value)}>

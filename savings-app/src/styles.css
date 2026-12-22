@@ -138,7 +138,7 @@ number-flow-react { line-height: inherit; vertical-align: top; margin-block: cal
 /* Add Money sheet (5909:23702) */
 .sheet-backdrop { position: absolute; inset: 0 calc(-1 * var(--bleed, 0px)); z-index: 20; background: #2b303b66; opacity: calc(1 - var(--drawer-swipe-progress, 0)); transition: opacity 441ms var(--spring-sheet); }
 .sheet-backdrop[data-starting-style], .sheet-backdrop[data-ending-style] { opacity: 0; }
-.sheet-backdrop[data-ending-style] { transition-duration: 350ms; }
+.sheet-backdrop[data-ending-style] { transition-duration: calc(350ms * var(--drawer-swipe-strength, 1)); } /* leaves with the sheet, however hard it was thrown */
 .sheet-backdrop[data-swiping] { transition: none; }
 .sheet-viewport { position: absolute; inset: 0; z-index: 21; pointer-events: none; }
 /* The popup holds the card, the gap under it and the number pad; only the card and pad take taps,
@@ -198,15 +198,22 @@ number-flow-react { line-height: inherit; vertical-align: top; margin-block: cal
 .add-popup[data-keypad] .numpad { transform: none; pointer-events: auto; }
 .np-row { display: flex; gap: 6px; }
 .np-row > * { flex: 1 0 0; min-width: 0; height: 50px; }
-.np-key { border-radius: 8.5px; background: white; color: black; font-family: 'SF Compact', -apple-system, sans-serif; font-size: 23px; line-height: 28px; padding-bottom: 1px; box-shadow: 0 1px 0 #8990a0; }
-.np-key:active { opacity: 1; background: #d1d5db; }
-.np-delete { background: none; box-shadow: none; color: #595959; font-size: 22px; }
-.np-delete:active { background: #0000000f; }
+.np-key { border-radius: 8.5px; background-color: white; color: black; font-family: 'SF Compact', -apple-system, sans-serif; font-size: 23px; line-height: 28px; padding-bottom: 1px; box-shadow: 0 1px 0 #8990a0; transition: background-color 200ms var(--ease-out); }
+/* Set by Numpad.tsx as the finger lands (:active comes late on touch); darkens at once, fades back on release. */
+.np-key[data-pressed] { background-color: #d1d5db; transition-duration: 0s; }
+.np-delete { background-color: transparent; box-shadow: none; color: #595959; font-size: 22px; }
+.np-delete[data-pressed] { background-color: #0000000f; }
 
 @media (prefers-reduced-motion: reduce) {
-  .add-popup, .sheet-backdrop { transition-property: opacity; }
-  .add-popup[data-starting-style], .add-popup[data-ending-style] { transform: none; opacity: 0; }
-  .add-dock, .add-tiles-slot, .numpad, .projection-grip, .add-tile, .add-close, .add-continue, .glass-button, .balance { transition: none; }
+  /* The sheet fades where it is, even where a swipe left it. While data-swiping is still on, transitions are off, so
+     the fade starts once it's gone. */
+  .add-popup, .sheet-backdrop { transition: opacity 200ms ease; }
+  .add-popup[data-ending-style], .sheet-backdrop[data-ending-style] { transition-duration: 200ms; }
+  .add-popup[data-starting-style], .add-popup[data-ending-style] { transform: translateY(var(--drawer-swipe-movement-y, 0px)); translate: 0 calc(var(--drawer-swipe-movement-y, 0px) * (1 / var(--zoom, 1) - 1)); }
+  .add-popup[data-starting-style], .add-popup[data-ending-style]:not([data-swiping]) { opacity: 0; }
+  .add-dock, .add-tiles-slot, .numpad, .projection-grip, .add-close, .glass-button, .balance { transition: none; }
+  .add-tile { transition: box-shadow 150ms var(--ease-out); }
+  .add-continue { transition: opacity 200ms var(--ease-out); }
   .toast { transform: none; transition-property: opacity, visibility; }
   .add-caret { animation: none; }
 }

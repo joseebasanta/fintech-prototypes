@@ -1,6 +1,6 @@
 # 003 — Darken number pad keys the moment they are touched
 
-- **Status**: TODO
+- **Status**: DONE
 - **Commit**: c147ceb
 - **Severity**: MEDIUM
 - **Category**: Easing & duration

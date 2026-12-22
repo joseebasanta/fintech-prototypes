@@ -1,6 +1,6 @@
 # 006 — Keep the caret solid while typing
 
-- **Status**: TODO
+- **Status**: DONE
 - **Commit**: c147ceb
 - **Severity**: LOW
 - **Category**: Polish

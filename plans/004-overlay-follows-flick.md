@@ -1,6 +1,6 @@
 # 004 — Let the overlay leave at the speed of the flick
 
-- **Status**: TODO
+- **Status**: DONE
 - **Commit**: c147ceb
 - **Severity**: MEDIUM
 - **Category**: Cohesion & tokens

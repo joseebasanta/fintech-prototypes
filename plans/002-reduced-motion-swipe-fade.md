@@ -1,6 +1,6 @@
 # 002 — Make a swiped sheet fade under reduced motion
 
-- **Status**: TODO
+- **Status**: DONE
 - **Commit**: c147ceb
 - **Severity**: MEDIUM
 - **Category**: Accessibility

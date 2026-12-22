@@ -16,15 +16,23 @@ const typed = {
   transform: { duration: 200, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' },
 };
 
+// The yield under the amount answers a tap on a tile, often several in a row to compare: a short roll, over before
+// the next tap.
+const quick = {
+  roll: { duration: 250, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' },
+  opacity: { duration: 160, easing: 'ease-out' },
+};
+
 // The digits are hidden from screen readers, which would read them one by one;
 // a visually hidden copy carries the value as plain text.
-export function RollingNumber({ value, prefix = '', decimals = 2, instant = false }: { value: number; prefix?: string; decimals?: number; instant?: boolean }) {
+export function RollingNumber({ value, prefix = '', decimals = 2, instant = false, short = false }: { value: number; prefix?: string; decimals?: number; instant?: boolean; short?: boolean }) {
   const format = { minimumFractionDigits: decimals, maximumFractionDigits: decimals };
   const timing = instant
     ? { transformTiming: typed.transform, spinTiming: typed.spin, opacityTiming: typed.opacity }
+    : short ? { transformTiming: quick.roll, spinTiming: quick.roll, opacityTiming: quick.opacity }
     : { transformTiming: roll, spinTiming: roll, opacityTiming: fade };
   return <><span className="sr-only">{prefix}{value.toLocaleString('en-US', format)}</span><NumberFlow aria-hidden="true" value={value} prefix={prefix} locales="en-US" format={format} {...timing} willChange /></>;
 }
-export const RollingMoney = ({ cents, typed = false }: { cents: number; typed?: boolean }) => <RollingNumber prefix="$" value={cents / 100} instant={typed} />;
+export const RollingMoney = ({ cents, typed = false, short = false }: { cents: number; typed?: boolean; short?: boolean }) => <RollingNumber prefix="$" value={cents / 100} instant={typed} short={short} />;
 // Numbers that change from the same tap move as one group, so their widths settle together.
 export { NumberFlowGroup as RollingGroup };

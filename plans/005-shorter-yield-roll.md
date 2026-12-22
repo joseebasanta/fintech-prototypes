@@ -1,6 +1,6 @@
 # 005 — Shorten the yield roll in the sheet
 
-- **Status**: TODO
+- **Status**: DONE
 - **Commit**: c147ceb
 - **Severity**: MEDIUM
 - **Category**: Easing & duration

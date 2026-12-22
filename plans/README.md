@@ -4,12 +4,12 @@ Written from an audit of all motion in `savings-app/` at commit `c147ceb`. Each 
 
 | Plan | Title | Severity | Status |
 | --- | --- | --- | --- |
-| [001](001-plain-text-projection-rows.md) | Show the projection rows as plain text | HIGH | TODO |
-| [002](002-reduced-motion-swipe-fade.md) | Make a swiped sheet fade under reduced motion | MEDIUM | TODO |
-| [003](003-numpad-press-feedback.md) | Darken number pad keys the moment they are touched | MEDIUM | TODO |
-| [004](004-overlay-follows-flick.md) | Let the overlay leave at the speed of the flick | MEDIUM | TODO |
-| [005](005-shorter-yield-roll.md) | Shorten the yield roll in the sheet | MEDIUM | TODO |
-| [006](006-solid-caret-while-typing.md) | Keep the caret solid while typing | LOW | TODO |
+| [001](001-plain-text-projection-rows.md) | Show the projection rows as plain text | HIGH | DONE |
+| [002](002-reduced-motion-swipe-fade.md) | Make a swiped sheet fade under reduced motion | MEDIUM | DONE |
+| [003](003-numpad-press-feedback.md) | Darken number pad keys the moment they are touched | MEDIUM | DONE |
+| [004](004-overlay-follows-flick.md) | Let the overlay leave at the speed of the flick | MEDIUM | DONE |
+| [005](005-shorter-yield-roll.md) | Shorten the yield roll in the sheet | MEDIUM | DONE |
+| [006](006-solid-caret-while-typing.md) | Keep the caret solid while typing | LOW | DONE |
 
 ## Recommended order
 

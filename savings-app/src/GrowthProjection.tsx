@@ -1,7 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { apy, defaultProjectionYears, projectionYears } from './data';
 import { formatCents } from './money';
-import { RollingMoney } from './RollingNumber';
 import { AssetImage } from './ui';
 import { useYearSlider } from './useYearSlider';
 
@@ -109,15 +108,16 @@ export default function GrowthProjection({ balanceCents, beforeDeposit }: Props)
       <p ref={badge} className="projection-badge">{formatCents(valueAt(Math.round(shown), years))}</p>
     </div>
     <div className="projection-axis" aria-hidden="true"><span>Today</span><span>30Y</span></div>
-    {/* The rows repeat what the balance and the badge already show moving, so they change without rolling. */}
+    {/* The rows repeat what the balance and the badge already show moving, so they change without rolling. Plain text: animated
+        digits here restart at every year of a drag, which costs frames on a phone. */}
     <dl className="projection-rows">
       <div className="projection-row">
         <dt><AssetImage name="balance" width={20} /><span>Current balance</span></dt>
-        <dd><RollingMoney cents={balanceCents} typed /></dd>
+        <dd>{formatCents(balanceCents)}</dd>
       </div>
       <div className="projection-row">
         <dt><AssetImage name="interest" width={20} /><span>Interest earned<small>Rate at {(apy * 100).toFixed(2)}%</small></span></dt>
-        <dd>+ <RollingMoney cents={projected - balanceCents} typed /></dd>
+        <dd>+ {formatCents(projected - balanceCents)}</dd>
       </div>
     </dl>
   </section>;

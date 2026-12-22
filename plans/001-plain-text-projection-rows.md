@@ -1,6 +1,6 @@
 # 001 — Show the projection rows as plain text
 
-- **Status**: TODO
+- **Status**: DONE
 - **Commit**: c147ceb
 - **Severity**: HIGH
 - **Category**: Performance
