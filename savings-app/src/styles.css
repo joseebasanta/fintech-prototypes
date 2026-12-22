@@ -96,16 +96,20 @@ number-flow-react { line-height: inherit; vertical-align: top; margin-block: cal
 .projection-title { font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: -.176px; color: var(--ink); }
 .projection-caption { margin-top: 2px; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--sub); }
 .projection-plot { position: relative; margin-top: 12px; }
-.projection-badge { position: absolute; display: flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 100px; background: white; color: var(--success); font-size: 14px; line-height: 20px; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; pointer-events: none; box-shadow: 0 0 0 2px var(--ink), 0 6px 16px #00000029; }
+.projection-badge { position: absolute; left: 0; top: 0; will-change: transform; display: flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 100px; background: white; color: var(--success); font-size: 14px; line-height: 20px; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; pointer-events: none; box-shadow: 0 0 0 2px var(--ink), 0 6px 16px #00000029; }
 .projection-chart { display: block; overflow: visible; touch-action: none; cursor: grab; outline: none; border-radius: 12px; }
-.projection-chart:active { cursor: grabbing; }
+.projection-chart[data-motion='held'] { cursor: grabbing; }
 .projection-chart:focus-visible { outline: 2px solid var(--slate-700); outline-offset: 6px; }
 .projection-floor { fill: #f0f0f2; }
 .projection-grid line { stroke: #2b303b1a; stroke-dasharray: 1.99 3.98; stroke-dashoffset: 1; }
 .projection-line { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 .projection-before { fill: none; stroke: #8b8f97; stroke-width: 1.5; stroke-dasharray: 3 4; }
-.projection-handle circle { fill: var(--ink); stroke: white; stroke-width: 2; filter: drop-shadow(0 2px 3px #0000003d); }
-.projection-handle path { fill: white; stroke: white; stroke-width: 1; stroke-linejoin: round; }
+.projection-reach { fill: transparent; }
+/* Picked up while a finger holds it. */
+.projection-grip { transition: transform 180ms var(--ease-out); }
+[data-motion='held'] .projection-grip { transform: scale(1.12); }
+.projection-grip circle { fill: var(--ink); stroke: white; stroke-width: 2; filter: drop-shadow(0 2px 3px #0000003d); }
+.projection-grip path { fill: white; stroke: white; stroke-width: 1; stroke-linejoin: round; }
 .projection-axis { display: flex; justify-content: space-between; margin-top: 16px; font-size: 12px; line-height: 16px; font-weight: 600; color: #70747c; }
 .projection-rows { display: flex; flex-direction: column; gap: 16px; margin: 12px -16px 0; padding: 24px 16px 0; border-top: 1px solid #f7f7f7; text-align: left; font-size: 14px; line-height: 20px; }
 .projection-row { display: flex; align-items: flex-start; gap: 10px; white-space: nowrap; }
@@ -186,7 +190,7 @@ number-flow-react { line-height: inherit; vertical-align: top; margin-block: cal
 @media (prefers-reduced-motion: reduce) {
   .add-popup, .sheet-backdrop { transition-property: opacity; }
   .add-popup[data-starting-style], .add-popup[data-ending-style] { transform: none; opacity: 0; }
-  .add-dock, .add-tiles-slot, .numpad, .add-tile, .add-close, .add-continue, .glass-button, .balance, .toast { transition: none; }
+  .add-dock, .add-tiles-slot, .numpad, .projection-grip, .add-tile, .add-close, .add-continue, .glass-button, .balance, .toast { transition: none; }
   .add-caret { animation: none; }
   @starting-style { .toast { transform: none; } }
 }

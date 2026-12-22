@@ -23,7 +23,7 @@ npm run dev
 - Elegir un importe ($5, $10, $20, $50, $100) actualiza el importe grande y la línea verde: “+$0.80 / year with this deposit” es el importe por el 4,00 % anual.
 - “Custom” oculta los importes, sube la hoja y muestra el teclado numérico (el mismo de `fintech-app`). Las cifras entran como centavos (1, 2, 5, 0 → $12.50; máximo 7 cifras), ⌫ borra, y el teclado físico también escribe. Tocar el importe, Enter o Escape guardan el teclado; “Continue” se desactiva con $0.00.
 - “Continue” cierra la hoja y, cuando termina de bajar, el saldo y “$9.62 / year” ruedan a sus nuevos valores (NumberFlow) y aparece un aviso “Added $12.50 to your balance”. Se guarda solo en memoria: al recargar vuelve a $240.54.
-- Bajo el saldo, la tarjeta “Future projection” (basada en la pantalla del mismo nombre de Aave en Mobbin): el valor estimado de todo el saldo, con los depósitos incluidos, al 4,00 % anual en el año elegido, de hoy a 30 años. El valor va en una etiqueta que se mueve con el asa, de la que baja una barra gris hasta el pie del gráfico, para que el saldo sea el único número grande de la pantalla. La franja gris es el dinero que ya hay y la zona sobre ella, los intereses (la curva empieza en la franja, no en cero, así que su forma es la misma con cualquier saldo); las dos filas de abajo (saldo actual e intereses) suman ese valor. El año se elige arrastrando sobre la curva (el asa sigue al dedo y al soltar se ajusta al año más cercano) o con las flechas del teclado. Tras un depósito, la curva sin ese depósito queda punteada.
+- Bajo el saldo, la tarjeta “Future projection” (basada en la pantalla del mismo nombre de Aave en Mobbin): el valor estimado de todo el saldo, con los depósitos incluidos, al 4,00 % anual en el año elegido, de hoy a 30 años. El valor va en una etiqueta que se mueve con el asa, de la que baja una barra gris hasta el pie del gráfico, para que el saldo sea el único número grande de la pantalla. La franja gris es el dinero que ya hay y la zona sobre ella, los intereses (la curva empieza en la franja, no en cero, así que su forma es la misma con cualquier saldo); las dos filas de abajo (saldo actual e intereses) suman ese valor. El año se elige arrastrando sobre la curva (el asa crece un poco al tomarla y sigue al dedo; al soltar se ajusta al año más cercano, un gesto rápido la lanza más lejos y en los extremos ofrece resistencia) o con las flechas del teclado. Tras un depósito, la curva sin ese depósito queda punteada.
 - Los botones de perfil e informes muestran un aviso: no forman parte del prototipo todavía.
 - Con movimiento reducido la hoja aparece con un fundido y las cifras cambian sin rodar.
 
@@ -31,6 +31,7 @@ npm run dev
 
 - `src/HomeScreen.tsx`: barra de estado, botones de vidrio, saldo y estado del depósito.
 - `src/GrowthProjection.tsx`: proyección de crecimiento (curva SVG, asa arrastrable y etiqueta con el valor).
+- `src/useYearSlider.ts`: física del arrastre del asa; los valores para ajustarla (lanzamiento, resistencia, resorte) están al principio.
 - `src/AddMoneySheet.tsx`: hoja “Add Money”: importe, rendimiento, importes rápidos, teclado y “Continue”.
 - `src/Numpad.tsx`, `src/RollingNumber.tsx`: copiados de `fintech-app` para que las apps sigan siendo independientes.
 - `src/data.ts`: saldo inicial, APY e importes de ejemplo. `src/money.ts`: rendimiento y formatos.
