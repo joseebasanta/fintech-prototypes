@@ -19,7 +19,7 @@ npm run dev
 
 ## Qué hace
 
-- La hoja “Add Money” está abierta al cargar, como en el primer frame. Se cierra con la X, tocando el fondo, con Escape o deslizándola hacia abajo (Base UI Drawer). El botón “Add Money” o tocar el saldo la vuelven a abrir, y cada apertura empieza en $5.
+- La hoja “Add Money” está abierta al cargar, como en el primer frame. Se cierra con la X, tocando el fondo, con Escape o deslizándola hacia abajo (Base UI Drawer). El botón “Add Money” o tocar el saldo la vuelven a abrir, y cada apertura empieza en $5. Se puede cambiar de idea a mitad de cualquier animación: si se reabre mientras baja conserva lo elegido, y tocarla mientras baja la atrapa (`catchSheet` en `src/AddMoneySheet.tsx`).
 - Elegir un importe ($5, $10, $20, $50, $100) actualiza el importe grande y la línea verde: “+$0.80 / year with this deposit” es el importe por el 4,00 % anual.
 - “Custom” oculta los importes, sube la hoja y muestra el teclado numérico (el mismo de `fintech-app`). Las cifras entran como centavos (1, 2, 5, 0 → $12.50; máximo 7 cifras), ⌫ borra, y el teclado físico también escribe. Tocar el importe, Enter o Escape guardan el teclado; “Continue” se desactiva con $0.00.
 - “Continue” cierra la hoja y, mientras termina de bajar, el saldo y “$9.62 / year” ruedan a sus nuevos valores (NumberFlow). Un instante después responde la proyección (etiqueta y curva punteada) y por último aparece el aviso “Added $12.50 to your balance”; las dos filas de abajo cambian sin animación, porque repiten esos valores. Los tiempos están al principio de `src/HomeScreen.tsx` y en `answer` (`src/GrowthProjection.tsx`). Se guarda solo en memoria: al recargar vuelve a $240.54.

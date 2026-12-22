@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
-import type { RefObject } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import type { MouseEvent, RefObject } from 'react';
+import { flushSync } from 'react-dom';
 import { Drawer } from '@base-ui/react/drawer';
 import { defaultPreset, maxCustomDigits, presetAmounts } from './data';
 import { formatAmount, formatCents, yearlyYieldCents } from './money';
@@ -11,14 +12,27 @@ type Choice = number | 'custom'; // a preset in dollars, or the Custom tile
 
 // "Add Money" floating sheet (Figma 5909:23702). Base UI's Drawer handles swipe-to-dismiss,
 // focus trapping, Escape and the backdrop tap; the motion lives in styles.css.
-export default function AddMoneySheet({ open, onOpenChange, onContinue, container }: {
+export default function AddMoneySheet({ open, onOpenChange, onContinue, container, opener }: {
   open: boolean; onOpenChange: (open: boolean) => void; onContinue: (cents: number) => void; container: RefObject<HTMLElement | null>;
+  opener: RefObject<HTMLElement | null>; // takes the focus back when the sheet closes
 }) {
   const [choice, setChoice] = useState<Choice>(defaultPreset);
   const [digits, setDigits] = useState('');
   const [keypad, setKeypad] = useState(false);
-  // Every opening starts from the frame's state: $5 selected, no custom amount.
-  useEffect(() => { if (open) { setChoice(defaultPreset); setDigits(''); setKeypad(false); } }, [open]);
+  // Every opening starts from the frame's state: $5 selected, no custom amount. That happens once the sheet is gone,
+  // so reopening it halfway brings back what was there.
+  const reset = () => { setChoice(defaultPreset); setDigits(''); setKeypad(false); };
+
+  // Touching the sheet while it leaves catches it: it reopens from where it is and the same finger can drag it. (Base
+  // UI does this while it opens; flushSync has it open again before its own touch handler runs.) That touch only
+  // catches, it doesn't press the button it lands on. Not after Continue: a double tap would bring the sheet back.
+  const confirmed = useRef(false), caught = useRef(false);
+  useEffect(() => { if (open) confirmed.current = false; }, [open]);
+  const catchSheet = () => { caught.current = !open && !confirmed.current; if (caught.current) flushSync(() => onOpenChange(true)); };
+  const skipCaughtClick = (event: MouseEvent) => { // a click with detail 0 comes from the keyboard
+    if (caught.current && event.detail) event.stopPropagation();
+    caught.current = false;
+  };
 
   const custom = choice === 'custom';
   const cents = custom ? Number(digits || '0') : choice * 100;
@@ -27,7 +41,7 @@ export default function AddMoneySheet({ open, onOpenChange, onContinue, containe
 
   // The physical keyboard types too while the number pad is up; Enter puts it away.
   useEffect(() => {
-    if (!keypad) return;
+    if (!open || !keypad) return;
     const onKey = (event: KeyboardEvent) => {
       if (/^\d$/.test(event.key)) typeDigit(event.key);
       else if (event.key === 'Backspace') deleteDigit();
@@ -37,7 +51,7 @@ export default function AddMoneySheet({ open, onOpenChange, onContinue, containe
     };
     addEventListener('keydown', onKey);
     return () => removeEventListener('keydown', onKey);
-  }, [keypad]);
+  }, [open, keypad]);
 
   const pick = (next: Choice) => { setChoice(next); setKeypad(next === 'custom'); };
   // Presets read like their tiles ("$5"); a typed amount always shows its cents ("$12.50").
@@ -45,7 +59,7 @@ export default function AddMoneySheet({ open, onOpenChange, onContinue, containe
   // Long custom amounts step the 56px figure down so "$99,999.99" still fits the 295px line.
   const size = label.length <= 7 ? 56 : label.length <= 8 ? 50 : label.length <= 9 ? 46 : 42;
 
-  return <Drawer.Root open={open} swipeDirection="down" onOpenChange={(next, details) => {
+  return <Drawer.Root open={open} swipeDirection="down" onOpenChangeComplete={next => { if (!next) reset(); }} onOpenChange={(next, details) => {
     // Escape first puts the number pad away, then closes the sheet.
     if (!next && keypad && details.reason === 'escape-key') { details.cancel(); setKeypad(false); return; }
     onOpenChange(next);
@@ -53,7 +67,7 @@ export default function AddMoneySheet({ open, onOpenChange, onContinue, containe
     <Drawer.Portal container={container}>
       <Drawer.Backdrop className="sheet-backdrop" data-node-id="5909:23700" />
       <Drawer.Viewport className="sheet-viewport">
-        <Drawer.Popup className="add-popup" data-keypad={keypad || undefined}>
+        <Drawer.Popup className="add-popup" data-keypad={keypad || undefined} finalFocus={opener} onPointerDown={catchSheet} onClickCapture={skipCaughtClick}>
           <div className="add-sheet" data-node-id="5909:23702">
             <header className="add-header" data-node-id="5909:23703">
               <div className="add-title-row">
@@ -76,7 +90,7 @@ export default function AddMoneySheet({ open, onOpenChange, onContinue, containe
                   </button>)}
                 </div>
               </div>
-              <button type="button" className="add-continue" data-node-id="5909:23799" disabled={cents === 0} onClick={() => onContinue(cents)}>Continue</button>
+              <button type="button" className="add-continue" data-node-id="5909:23799" disabled={cents === 0} onClick={() => { confirmed.current = true; onContinue(cents); }}>Continue</button>
             </Drawer.Content>
           </div>
           <div className="add-dock" />
