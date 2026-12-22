@@ -59,7 +59,8 @@ number-flow-react { line-height: inherit; vertical-align: top; margin-block: cal
 .home-indicator { position: absolute; bottom: 8px; left: 116px; width: 144px; height: 5px; background: black; border-radius: 100px; z-index: 3; pointer-events: none; }
 
 .top-row { position: absolute; top: 60px; left: 16px; width: 343px; display: flex; align-items: center; justify-content: space-between; }
-.glass-button { position: relative; display: grid; place-items: center; flex: none; border-radius: 50%; background: #f7f7f7d9; box-shadow: 0 8px 40px #0000001f, inset .7px 1px .5px #ffffffb3; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+/* Stronger than the frame's single soft shadow: a hairline edge, a contact shadow and two wider ones lift the button off the white screen. */
+.glass-button { position: relative; display: grid; place-items: center; flex: none; border-radius: 50%; background: #ffffffe6; box-shadow: 0 0 0 .5px #0000001a, 0 1px 2px #0000001f, 0 4px 10px #00000024, 0 10px 24px #0000001a, inset 0 1px 0 white; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
   transition: transform 160ms var(--ease-out); }
 .glass-button:active { opacity: 1; transform: scale(.94); }
 /* Group 12 sits off-centre in Figma (inset 20.55% 16.4% 22.13% 13.9%). */
