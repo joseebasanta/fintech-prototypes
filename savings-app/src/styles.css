@@ -103,7 +103,6 @@ number-flow-react { line-height: inherit; vertical-align: top; margin-block: cal
 .projection-chart:focus-visible { outline: 2px solid var(--slate-700); outline-offset: 6px; }
 .projection-grid line { stroke: #2b303b1a; stroke-dasharray: 2 4; }
 .projection-grid text { font-size: 11px; font-weight: 600; fill: #8b8f97; paint-order: stroke; stroke: white; stroke-width: 4px; stroke-linejoin: round; }
-.projection-band { fill: #2b303b0d; }
 .projection-line { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 .projection-before { fill: none; stroke: #b9bcc2; stroke-width: 1.5; stroke-dasharray: 3 4; }
 .projection-handle circle { fill: white; stroke: #171a21; stroke-width: 2; filter: drop-shadow(0 2px 6px #0000002e); }

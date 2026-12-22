@@ -92,7 +92,6 @@ export default function GrowthProjection({ balanceCents, lastDeposit }: Props) {
             <line x1="0" x2={W} y1={line.y} y2={line.y} />
             <text x="0" y={line.y - 6}>{formatAmount(Math.round(line.cents / 100) * 100)}</text>
           </g>)}
-          <rect className="projection-band" x={px - 14} y="0" width="28" height={H} rx="14" />
           <path d={now.area} fill={`url(#${fillId})`} />
           {before ? <path className="projection-before" d={before.line} /> : null}
           <path className="projection-line" d={now.line} stroke={`url(#${strokeId})`} />
