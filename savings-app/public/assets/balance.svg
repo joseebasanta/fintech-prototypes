@@ -1,0 +1,15 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon" clip-path="url(#clip0_0_17)">
+<path id="Vector" d="M10 20C15.5228 20 20 15.5228 20 10C20 4.47715 15.5228 0 10 0C4.47715 0 0 4.47715 0 10C0 15.5228 4.47715 20 10 20Z" fill="#171717"/>
+<g id="banknote">
+<path id="Vector_2" d="M11.4502 10C11.4502 10.8285 10.7786 11.5 9.9502 11.5C9.12175 11.5 8.4502 10.8285 8.4502 10C8.4502 9.17155 9.12175 8.5 9.9502 8.5C10.7786 8.5 11.4502 9.17155 11.4502 10Z" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path id="Vector_3" d="M13.4502 8H12.4502M6.4502 12H7.4502" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path id="Vector_4" d="M7.9502 6.5H11.9502C13.3644 6.5 14.0715 6.5 14.5108 6.93934C14.9502 7.37868 14.9502 8.08579 14.9502 9.5V10.5C14.9502 11.9142 14.9502 12.6213 14.5108 13.0606C14.0715 13.5 13.3644 13.5 11.9502 13.5H7.9502C6.53598 13.5 5.82888 13.5 5.38954 13.0606C4.9502 12.6213 4.9502 11.9142 4.9502 10.5V9.5C4.9502 8.08579 4.9502 7.37868 5.38954 6.93934C5.82888 6.5 6.53598 6.5 7.9502 6.5Z" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_17">
+<rect width="20" height="20" fill="white"/>
+</clipPath>
+</defs>
+</svg>
