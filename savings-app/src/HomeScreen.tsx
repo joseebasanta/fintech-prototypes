@@ -27,10 +27,10 @@ export default function HomeScreen() {
   const [beforeDeposit, setBeforeDeposit] = useState<number | null>(null); // the balance just before the last deposit
   const pending = useRef(0), confirmedAt = useRef(-Infinity), depositTimer = useRef<Timer>(undefined);
   // The message stays mounted, so it can leave the way it came and a new one can catch it halfway.
-  const [message, setMessage] = useState({ text: '', shown: false });
+  const [message, setMessage] = useState({ text: '', success: false, shown: false });
   const messageTimer = useRef<Timer>(undefined);
   const hide = () => { clearTimeout(messageTimer.current); setMessage(current => ({ ...current, shown: false })); };
-  const notify = (text: string) => { clearTimeout(messageTimer.current); setMessage({ text, shown: true }); messageTimer.current = setTimeout(hide, 3200); };
+  const notify = (text: string, success = false) => { clearTimeout(messageTimer.current); setMessage({ text, success, shown: true }); messageTimer.current = setTimeout(hide, 3200); };
   useEffect(() => () => { clearTimeout(depositTimer.current); clearTimeout(messageTimer.current); }, []);
 
   // Phone browsers tint their bars with this colour: white, or white under the sheet's backdrop.
@@ -43,7 +43,7 @@ export default function HomeScreen() {
     setBeforeDeposit(balance);
     setBalance(balance + cents);
     clearTimeout(messageTimer.current);
-    messageTimer.current = setTimeout(() => notify(`Added ${formatCents(cents)} to your balance`), messageAfter);
+    messageTimer.current = setTimeout(() => notify(`Added ${formatCents(cents)} to your balance`, true), messageAfter);
   };
   // Reopening mid-sequence: the deposit lands at once and the message gets out of the sheet's way.
   const changeOpen = (next: boolean) => { if (next) { deposit(); hide(); } setOpen(next); };
@@ -73,6 +73,9 @@ export default function HomeScreen() {
     <button ref={opener} type="button" className="add-continue home-add" data-node-id="5924:972" onClick={event => { if (performance.now() - confirmedAt.current > doubleTap) openSheet(event); }}>Add Money</button>
     <HomeIndicator />
     <AddMoneySheet open={open} onOpenChange={changeOpen} onContinue={confirm} container={screen} opener={opener} />
-    <div className="toast" role="status" data-shown={message.shown || undefined}>{message.text}</div>
+    <div className="toast" role="status" data-success={message.success || undefined} data-shown={message.shown || undefined}>
+      {message.success ? <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="8" /><path d="M4.75 8.25 7 10.5l4.25-4.75" /></svg> : null}
+      {message.text}
+    </div>
   </div>;
 }

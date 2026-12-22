@@ -130,10 +130,16 @@ number-flow-react { line-height: inherit; vertical-align: top; margin-block: cal
 .projection-row dd { margin: 0; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
 .add-continue.home-add { position: absolute; left: 32px; bottom: var(--bottom, 34px); margin: 0; }
 
-.toast { position: absolute; bottom: calc(var(--bottom, 34px) + 54px); left: 24px; right: 24px; padding: 12px 16px; border-radius: 16px; background: #171717f2; color: white; z-index: 40; font-size: 14px; line-height: 20px; font-weight: 600; text-align: center; box-shadow: 0 8px 24px #0003;
+.toast { position: absolute; bottom: calc(var(--bottom, 34px) + 53px); left: 0; right: 0; width: fit-content; max-width: 311px; height: 32px; margin: 0 auto; padding: 0 14px; display: flex; align-items: center; gap: 6px; border-radius: 100px; background: #171717f2; color: white; z-index: 40; font-size: 14px; line-height: 20px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; box-shadow: 0 6px 16px #00000029;
   opacity: 0; transform: translateY(8px); visibility: hidden; pointer-events: none;
   transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out), visibility 180ms; }
 .toast[data-shown] { opacity: 1; transform: none; visibility: visible; transition-duration: 250ms, 250ms, 0s; }
+
+/* A deposit went through. The dark green keeps the text readable on the tint; the tick carries the app's green. */
+.toast[data-success] { padding-left: 8px; background: #e0faec; color: #0b4627; box-shadow: 0 6px 16px #0b46271f; }
+.toast svg { flex: none; }
+.toast circle { fill: var(--success); }
+.toast path { stroke: white; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Add Money sheet (5909:23702) */
 .sheet-backdrop { position: absolute; inset: 0 calc(-1 * var(--bleed, 0px)); z-index: 20; background: #2b303b66; opacity: calc(1 - var(--drawer-swipe-progress, 0)); transition: opacity 441ms var(--spring-sheet); }
