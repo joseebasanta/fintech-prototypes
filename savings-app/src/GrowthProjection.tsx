@@ -3,21 +3,15 @@ import { apy, defaultProjectionYears, projectionYearChips, projectionYears } fro
 import { formatAmount, formatCents } from './money';
 import { RollingMoney } from './RollingNumber';
 
-// Growth projection under the balance (pattern from Aave's "Estimated value" screen on Mobbin):
-// what the balance becomes at the account's APY if it's left alone, from today to 30 years.
-// Drag along the curve, tap a year chip or use the arrow keys to pick the year; the line at the top
-// of the card reads the value for it. After a deposit
-// the curve rises from where it was (kept as a dashed line) and a tag shows what that deposit adds.
+// Future projection under the balance (built from Aave's "Future Projection" sheet on Mobbin): what the
+// whole balance, deposits included, becomes at the account's APY if it's left alone for up to 30 years.
+// Drag along the curve, tap a year chip or use the arrow keys to pick the year. The grey floor is the
+// money you have, the tint above it is the interest, and the two rows below add up to the big number.
+// After a deposit, the curve without it stays as a dashed line.
 
-const W = 311, H = 292, TOP = 20; // chart drawing area in px (fixed: the screen is always 375 wide)
+const W = 311, H = 155, TOP = 8; // chart drawing area in px (fixed: the screen is always 375 wide)
+const gridYears = [0, 5, 10, 15, 20, 25, 30];
 const valueAt = (cents: number, years: number) => Math.round(cents * (1 + apy) ** years);
-
-// Round ceiling for the vertical scale: each step splits into quarters of plain amounts (1200 → 300, 600, 900).
-function niceCeil(cents: number) {
-  const dollars = cents / 100, power = 10 ** Math.floor(Math.log10(dollars));
-  const step = [1, 1.2, 1.6, 2, 2.4, 3.2, 4, 6, 8, 10].find(s => s * power >= dollars) ?? 10;
-  return step * power * 100;
-}
 
 // Eases a number to its new value over ~0.9s (the same ease-out the toast and sheet use), so the
 // curve grows instead of jumping. Reduced motion: it changes at once.
@@ -41,10 +35,11 @@ function useTween(target: number, duration = 900) {
 }
 
 const x = (years: number) => (years / projectionYears) * W;
+const yAt = (cents: number, ceiling: number) => TOP + (H - TOP) * (1 - cents / ceiling);
 function curve(cents: number, ceiling: number) {
-  const y = (v: number) => TOP + (H - TOP) * (1 - v / ceiling);
+  const y = (v: number) => yAt(v, ceiling);
   const points = Array.from({ length: 61 }, (_, i) => { const t = (i / 60) * projectionYears; return `${x(t).toFixed(1)},${y(cents * (1 + apy) ** t).toFixed(1)}`; });
-  return { line: `M${points.join('L')}`, area: `M0,${H}L${points.join('L')}L${W},${H}Z`, y };
+  return { line: `M${points.join('L')}`, area: `M0,${y(cents)}L${points.join('L')}L${W},${y(cents)}Z`, floor: y(cents) };
 }
 
 type Props = { balanceCents: number; lastDeposit: { cents: number; before: number } | null };
@@ -52,21 +47,17 @@ type Props = { balanceCents: number; lastDeposit: { cents: number; before: numbe
 export default function GrowthProjection({ balanceCents, lastDeposit }: Props) {
   const [years, setYears] = useState(defaultProjectionYears);
   const [dragging, setDragging] = useState(false); // while held, pointer moves pick the year
-  const fillId = useId(), strokeId = useId();
+  const titleId = useId(), fillId = useId(), strokeId = useId();
 
-  const ceiling = useTween(niceCeil(valueAt(balanceCents, projectionYears) * 1.08));
+  // The curve always ends in the top corner. After a deposit the scale follows the new total, so the
+  // dashed curve drops away from the line and the gap between them is what the deposit adds.
   const shown = useTween(balanceCents);
+  const ceiling = shown * (1 + apy) ** projectionYears;
   const now = curve(shown, ceiling);
   const before = lastDeposit ? curve(lastDeposit.before, ceiling) : null;
 
   const projected = valueAt(balanceCents, years);
-  const depositAdds = lastDeposit ? valueAt(lastDeposit.cents, years) : 0;
-  const px = x(years), py = now.y(shown * (1 + apy) ** years);
-  const grid = [0.25, 0.5, 0.75].map(f => ({ label: formatAmount(Math.round(ceiling * f / 100) * 100), y: now.y(ceiling * f) }));
-  // The deposit tag is centred on the handle, but starts after the price labels (about 6.6px a character) and
-  // ends inside the chart. In a translate, % is the tag's own width, so any amount fits without measuring it.
-  const labels = Math.max(...grid.map(line => line.label.length)) * 6.6 + 8;
-  const tagShift = `min(${W - px}px - 100%, max(${labels - px}px, -50%))`;
+  const px = x(years), py = yAt(shown * (1 + apy) ** years, ceiling);
 
   const pick = (event: PointerEvent<SVGSVGElement>) => {
     const box = event.currentTarget.getBoundingClientRect();
@@ -81,38 +72,49 @@ export default function GrowthProjection({ balanceCents, lastDeposit }: Props) {
   };
   const yearLabel = `${years} ${years === 1 ? 'year' : 'years'}`;
 
-  return <section className="projection" aria-label="Growth projection">
+  return <section className="projection" aria-labelledby={titleId}>
     <div className="projection-card">
+      <h2 id={titleId} className="projection-title">Future projection</h2>
       {/* The value rolls after a tap or a deposit, and follows the finger at once while dragging. */}
-      <p className="projection-value"><span>In {yearLabel}</span> <strong><RollingMoney cents={projected} typed={dragging} /></strong></p>
-      <div className="projection-plot">
-        <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} className="projection-chart" tabIndex={0} role="slider"
-          aria-label="Projection year" aria-valuemin={1} aria-valuemax={projectionYears} aria-valuenow={years}
-          aria-valuetext={`${yearLabel}: ${formatCents(projected)}`} onKeyDown={onKeyDown}
-          onPointerDown={event => { event.currentTarget.setPointerCapture(event.pointerId); setDragging(true); pick(event); }}
-          onPointerMove={event => { if (dragging) pick(event); }}
-          onPointerUp={() => setDragging(false)} onPointerCancel={() => setDragging(false)}>
-          <defs>
-            <linearGradient id={fillId} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2b303b" stopOpacity=".16" /><stop offset="1" stopColor="#2b303b" stopOpacity="0" /></linearGradient>
-            <linearGradient id={strokeId} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#858992" /><stop offset=".45" stopColor="#171a21" /><stop offset="1" stopColor="#060709" /></linearGradient>
-          </defs>
-          {grid.map(line => <g key={line.y} className="projection-grid">
-            <line x1="0" x2={W} y1={line.y} y2={line.y} />
-            <text x="0" y={line.y - 6}>{line.label}</text>
-          </g>)}
-          <path d={now.area} fill={`url(#${fillId})`} />
-          {before ? <path className="projection-before" d={before.line} /> : null}
-          <path className="projection-line" d={now.line} stroke={`url(#${strokeId})`} />
-          <g className="projection-handle" transform={`translate(${px} ${py})`}>
-            <circle r="13" />
-            <path d="M-3 -4 L-6.5 0 L-3 4 M3 -4 L6.5 0 L3 4" />
-          </g>
-        </svg>
-        {lastDeposit ? <span className="projection-tag" style={{ left: px, top: py - 20, transform: `translate(${tagShift}, -100%)` }} aria-live="polite">
-          +{formatCents(depositAdds)} from your {formatAmount(lastDeposit.cents)}
-        </span> : null}
-      </div>
-      <div className="projection-axis" aria-hidden="true"><span>Today</span><span>10Y</span><span>20Y</span><span>30Y</span></div>
+      <p className="projection-value"><RollingMoney cents={projected} typed={dragging} /></p>
+      <p className="projection-caption">Estimated value in {yearLabel}</p>
+      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} className="projection-chart" tabIndex={0} role="slider"
+        aria-label="Projection year" aria-valuemin={1} aria-valuemax={projectionYears} aria-valuenow={years}
+        aria-valuetext={`${yearLabel}: ${formatCents(projected)}`} onKeyDown={onKeyDown}
+        onPointerDown={event => { event.currentTarget.setPointerCapture(event.pointerId); setDragging(true); pick(event); }}
+        onPointerMove={event => { if (dragging) pick(event); }}
+        onPointerUp={() => setDragging(false)} onPointerCancel={() => setDragging(false)}>
+        <defs>
+          <linearGradient id={fillId} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#2b303b" stopOpacity=".06" /><stop offset="1" stopColor="#2b303b" stopOpacity=".2" /></linearGradient>
+          <linearGradient id={strokeId} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#858992" /><stop offset=".45" stopColor="#171a21" /><stop offset="1" stopColor="#060709" /></linearGradient>
+        </defs>
+        <rect className="projection-floor" x="0" y={now.floor + 1} width={W} height={H - now.floor - 1} />
+        <path d={now.area} fill={`url(#${fillId})`} />
+        <g className="projection-grid">{gridYears.map(year => <line key={year} x1={x(year)} x2={x(year)} y1={TOP} y2={H} />)}</g>
+        {before ? <path className="projection-before" d={before.line} /> : null}
+        <path className="projection-line" d={now.line} stroke={`url(#${strokeId})`} />
+        <g className="projection-handle" transform={`translate(${px} ${py})`}>
+          <circle r="12.5" />
+          <path d="M-2 -3.5 L-6 0 L-2 3.5 Z M2 -3.5 L6 0 L2 3.5 Z" />
+        </g>
+      </svg>
+      <div className="projection-axis" aria-hidden="true"><span>Today</span><span>30Y</span></div>
+      <dl className="projection-rows">
+        <div className="projection-row">
+          <dt>
+            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#2b303b" /><path d="M12.6 7.4c-.3-.9-1.3-1.5-2.6-1.5-1.5 0-2.6.8-2.6 2 0 2.8 5.3 1.4 5.3 4.2 0 1.2-1.2 2-2.7 2-1.4 0-2.5-.6-2.8-1.600M10 4.5v11" fill="none" stroke="white" strokeWidth="1.5" strokeLinecap="round" /></svg>
+            <span>Current balance<small>{lastDeposit ? `Includes the ${formatAmount(lastDeposit.cents)} you just added` : 'What you have today'}</small></span>
+          </dt>
+          <dd><RollingMoney cents={balanceCents} /></dd>
+        </div>
+        <div className="projection-row">
+          <dt>
+            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#1fc16b" /><path d="M10 4.5c.6 3.3 2.2 4.9 5.5 5.5-3.3.6-4.9 2.2-5.5 5.5-.6-3.3-2.2-4.9-5.5-5.5 3.3-.6 4.9-2.2 5.5-5.500Z" fill="white" /></svg>
+            <span>Interest earned<small>If the rate stays at {(apy * 100).toFixed(2)}%</small></span>
+          </dt>
+          <dd>+<RollingMoney cents={projected - balanceCents} typed={dragging} /></dd>
+        </div>
+      </dl>
     </div>
 
     <div className="projection-chips" role="radiogroup" aria-label="Projection year">
