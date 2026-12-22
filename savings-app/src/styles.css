@@ -107,7 +107,7 @@ number-flow-react { line-height: inherit; vertical-align: top; margin-block: cal
 .projection-before { fill: none; stroke: #b9bcc2; stroke-width: 1.5; stroke-dasharray: 3 4; }
 .projection-handle circle { fill: white; stroke: #171a21; stroke-width: 2; filter: drop-shadow(0 2px 6px #0000002e); }
 .projection-handle path { fill: none; stroke: #171a21; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-.projection-tag { position: absolute; transform: translate(-50%, -100%); padding: 4px 10px; border-radius: 100px; background: white; color: var(--success); font-size: 12px; line-height: 16px; font-weight: 700; white-space: nowrap; pointer-events: none; box-shadow: 0 4px 12px #0000001a; font-variant-numeric: tabular-nums; }
+.projection-tag { position: absolute; padding: 4px 10px; border-radius: 100px; background: white; color: var(--success); font-size: 12px; line-height: 16px; font-weight: 700; white-space: nowrap; pointer-events: none; box-shadow: 0 4px 12px #0000001a; font-variant-numeric: tabular-nums; }
 .projection-axis { display: flex; justify-content: space-between; margin-top: 8px; font-size: 12px; line-height: 16px; font-weight: 600; color: #8b8f97; }
 .projection-chips { display: flex; gap: 4px; margin-top: 16px; padding: 4px; border-radius: 100px; background: #ebebed; }
 .projection-chip { min-width: 52px; height: 32px; padding: 0 12px; border-radius: 100px; font-size: 14px; line-height: 20px; font-weight: 700; color: var(--sub); transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out), box-shadow 200ms var(--ease-out); }

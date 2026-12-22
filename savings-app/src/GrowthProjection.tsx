@@ -60,7 +60,11 @@ export default function GrowthProjection({ balanceCents, lastDeposit }: Props) {
   const projected = valueAt(balanceCents, years);
   const depositAdds = lastDeposit ? valueAt(lastDeposit.cents, years) : 0;
   const px = x(years), py = now.y(shown * (1 + apy) ** years);
-  const grid = [0.25, 0.5, 0.75].map(f => ({ cents: ceiling * f, y: now.y(ceiling * f) }));
+  const grid = [0.25, 0.5, 0.75].map(f => ({ label: formatAmount(Math.round(ceiling * f / 100) * 100), y: now.y(ceiling * f) }));
+  // The deposit tag is centred on the handle, but starts after the price labels (about 6.6px a character) and
+  // ends inside the chart. In a translate, % is the tag's own width, so any amount fits without measuring it.
+  const labels = Math.max(...grid.map(line => line.label.length)) * 6.6 + 8;
+  const tagShift = `min(${W - px}px - 100%, max(${labels - px}px, -50%))`;
 
   const pick = (event: PointerEvent<SVGSVGElement>) => {
     const box = event.currentTarget.getBoundingClientRect();
@@ -88,9 +92,9 @@ export default function GrowthProjection({ balanceCents, lastDeposit }: Props) {
             <linearGradient id={fillId} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2b303b" stopOpacity=".16" /><stop offset="1" stopColor="#2b303b" stopOpacity="0" /></linearGradient>
             <linearGradient id={strokeId} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#858992" /><stop offset=".45" stopColor="#171a21" /><stop offset="1" stopColor="#060709" /></linearGradient>
           </defs>
-          {grid.map(line => <g key={line.cents} className="projection-grid">
+          {grid.map(line => <g key={line.y} className="projection-grid">
             <line x1="0" x2={W} y1={line.y} y2={line.y} />
-            <text x="0" y={line.y - 6}>{formatAmount(Math.round(line.cents / 100) * 100)}</text>
+            <text x="0" y={line.y - 6}>{line.label}</text>
           </g>)}
           <path d={now.area} fill={`url(#${fillId})`} />
           {before ? <path className="projection-before" d={before.line} /> : null}
@@ -100,7 +104,7 @@ export default function GrowthProjection({ balanceCents, lastDeposit }: Props) {
             <path d="M-3 -4 L-6.5 0 L-3 4 M3 -4 L6.5 0 L3 4" />
           </g>
         </svg>
-        {lastDeposit ? <span className="projection-tag" style={{ left: Math.min(W - 64, Math.max(64, px)), top: py - 20 }} aria-live="polite">
+        {lastDeposit ? <span className="projection-tag" style={{ left: px, top: py - 20, transform: `translate(${tagShift}, -100%)` }} aria-live="polite">
           +{formatCents(depositAdds)} from your {formatAmount(lastDeposit.cents)}
         </span> : null}
       </div>
