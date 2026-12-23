@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import type { CSSProperties } from 'react';
 import { motion } from 'motion/react';
 import type { Transition } from 'motion/react';
 import type { Wallet } from './data';
-import { CopyIcon, DotsIcon, WalletIcon } from './icons';
+import { CopyIcon, DotsIcon, TokenStack, WalletIcon } from './icons';
 import { place, sizes } from './layout';
 
 // Critically damped (damping = 2√stiffness), so nothing overshoots; fitted to the recording,
@@ -44,22 +43,23 @@ function CopyAddress({ address }: { address: string }) {
 type Props = { wallet: Wallet; index: number; openIndex: number | null; onToggle: () => void };
 export default function WalletCard({ wallet, index, openIndex, onToggle }: Props) {
   const { size, x, y } = place(index, openIndex);
-  const { width, height, borderRadius, icon, name, balance } = sizes[size];
+  const { width, height, borderRadius, icon, name, balance, tokens } = sizes[size];
   const isOpen = size === 'open';
   // As in the recording, the opening card slides under the others; otherwise grid order decides.
-  return <motion.article className="wallet-card" data-size={size} aria-label={wallet.name}
-    style={{ '--card': wallet.color, zIndex: isOpen ? 0 : index + 1 } as CSSProperties}
+  return <motion.article className="wallet-card" data-size={size} data-tone={wallet.tone} aria-label={wallet.name}
+    style={{ zIndex: isOpen ? 0 : index + 1 }}
     initial={false} animate={{ x, y, width, height, borderRadius }} transition={spring}>
     {/* The whole card is the target. It sits behind the content so the actions stay separate buttons. */}
     <button type="button" className="card-toggle" aria-expanded={isOpen} aria-label={`${wallet.name}, ${wallet.balance}`} onClick={onToggle} />
-    <motion.span className="card-part" initial={false} animate={icon} transition={spring}><WalletIcon name={wallet.icon} /></motion.span>
+    <motion.span className="card-part card-icon" initial={false} animate={icon} transition={spring}><WalletIcon name={wallet.icon} /></motion.span>
     <motion.span className="card-part card-name" initial={false} animate={name} transition={spring}>{wallet.name}</motion.span>
-    <motion.span className="card-part card-balance" initial={false} animate={balance} transition={spring}>{wallet.balance}</motion.span>
+    <motion.span className="card-part card-balance" initial={false} animate={balance} transition={spring}>
+      <span className="card-amount">{wallet.balance}</span>
+      <motion.span className="card-tokens" initial={false} animate={tokens} transition={{ ...spring, opacity: fade }}><TokenStack more={wallet.moreTokens} /></motion.span>
+    </motion.span>
     <motion.span className="card-dots" initial={false} variants={dotsStates} animate={size === 'grid' ? 'visible' : 'hidden'}><DotsIcon /></motion.span>
     <div className="card-actions" inert={!isOpen}>
       <motion.div className="action-top" initial={false} variants={actionStates} animate={isOpen ? 'visible' : 'hidden'}><CopyAddress address={wallet.address} /></motion.div>
-      {/* Visual only: the recording doesn't show where it leads. */}
-      <motion.div className="action-bottom" initial={false} variants={actionStates} animate={isOpen ? 'visible' : 'hidden'}><button type="button" className="customize">Customize</button></motion.div>
     </div>
   </motion.article>;
 }

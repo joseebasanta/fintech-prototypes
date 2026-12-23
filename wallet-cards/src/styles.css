@@ -6,39 +6,58 @@ body { margin: 0; }
 button { font: inherit; color: inherit; border: 0; padding: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-.page { min-height: 100dvh; display: grid; place-items: center; padding: 40px 16px; }
+.page { min-height: 100dvh; display: grid; place-items: center; padding: 40px 6px; }
 .stage { position: relative; flex: none; isolation: isolate; }
 
-.wallet-card { position: absolute; top: 0; left: 0; overflow: hidden; contain: layout paint; background: var(--card); color: white; user-select: none; -webkit-user-select: none; }
+/* Same values as the "Soft cards" variables in Figma. */
+[data-tone='pink'] { --base: #feebf2; --tint: #fed3e3; --edge-top: #fbe6ee; --edge-middle: #f9b9d0; --edge-bottom: #f58fb4; --icon: #e14378; --icon-soft: #f4a8c2; }
+[data-tone='orange'] { --base: #fff1e2; --tint: #fce3c0; --edge-top: #fbf0cf; --edge-middle: #f8da8f; --edge-bottom: #f4b962; --icon: #e87605; --icon-soft: #f7c38c; }
+[data-tone='green'] { --base: #e5f7e9; --tint: #cdeed1; --edge-top: #d9f5e4; --edge-middle: #a0e8b6; --edge-bottom: #78d18c; --icon: #12af43; --icon-soft: #93dda8; }
+[data-tone='blue'] { --base: #e8f0fe; --tint: #d5dffe; --edge-top: #e3f0fb; --edge-middle: #b4d3fd; --edge-bottom: #7aa9f8; --icon: #2b6eed; --icon-soft: #9fbcf8; }
+
+.wallet-card { position: absolute; top: 0; left: 0; overflow: hidden; contain: layout paint; background: var(--base); color: #262628; user-select: none; -webkit-user-select: none; }
+/* Soft glass: a white glow from the top, a deeper tint from the right, and a gradient edge above both. */
+.wallet-card::before, .wallet-card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+.wallet-card::before { box-shadow: inset 0 5px 7px 1px white, inset -11px -1px 19px var(--tint); transition: box-shadow 180ms ease-out; }
+.wallet-card::after { padding: 1.25px; background: linear-gradient(167deg, var(--edge-top), var(--edge-middle) 55%, var(--edge-bottom)); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.wallet-card[data-size='open']::before { box-shadow: inset 0 9px 11px 2px white, inset -20px -2px 34px var(--tint); }
+.wallet-card[data-size='open']::after { padding: 1.5px; }
+.wallet-card[data-size='small']::before { box-shadow: inset 0 3.5px 5px 1px white, inset -7px -1px 12px var(--tint); }
+.wallet-card[data-size='small']::after { padding: 1px; }
+
 .card-toggle { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; }
 .card-part { position: absolute; top: 0; left: 0; transform-origin: 0 0; white-space: nowrap; pointer-events: none; }
-.card-part svg { display: block; }
+.card-icon { color: var(--icon); }
+.card-icon svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .card-name { font-size: 13.5px; line-height: 18px; font-weight: 600; }
-.card-balance { font-size: 12px; line-height: 16px; font-weight: 550; opacity: .5; }
-.card-dots { position: absolute; top: 10.25px; right: 10px; width: 20.5px; height: 20.5px; border-radius: 50%; background: #ffffff2e; pointer-events: none; }
+.card-balance { font-size: 12px; line-height: 16px; font-weight: 500; }
+.card-amount { opacity: .64; }
+.card-tokens { position: absolute; top: 0; left: 100%; transform-origin: 0 50%; }
+.token-stack { display: flex; }
+.token-stack > * { display: block; flex: none; width: 16px; height: 16px; border-radius: 50%; box-shadow: 0 0 0 1px white; }
+.token-stack > * + * { margin-left: -6px; }
+.token-more { background: #f7f7f7; color: #5c5c5c; font-size: 8.8px; line-height: 16px; letter-spacing: .02em; text-align: center; }
+.card-dots { position: absolute; top: 10.25px; right: 10px; width: 20.5px; height: 20.5px; border-radius: 50%; background: var(--icon-soft); color: var(--icon); transition: background-color 120ms ease-out; pointer-events: none; }
 .card-dots svg { display: block; }
 
 .card-actions { pointer-events: none; font-size: 13.5px; font-weight: 600; white-space: nowrap; }
 .card-actions button { pointer-events: auto; }
 .card-actions[inert] button { pointer-events: none; }
-.action-top, .action-bottom { position: absolute; transform-origin: 100% 50%; }
+.action-top { position: absolute; transform-origin: 100% 50%; }
 .action-top { top: 11px; right: 10.5px; }
-.action-bottom { right: 16.5px; bottom: 16.5px; }
 /* Padding widens the touch target without moving the label. */
 .copy-address { display: flex; align-items: center; gap: 7px; height: 32px; padding: 0 8px; border-radius: 10px; }
 .copy-address svg { opacity: .6; }
-.customize { position: relative; height: 27px; padding: 0 10.5px; border-radius: 14px; background: #ffffff2e; }
-.customize::after { content: ''; position: absolute; inset: -8px; }
-.copy-address, .customize { transition: transform 120ms ease-out, background-color 120ms ease-out; }
-.copy-address:active, .customize:active { transform: scale(.96); }
+.copy-address { transition: transform 120ms ease-out; }
+.copy-address:active { transform: scale(.96); }
 @media (hover: hover) {
-  .wallet-card[data-size='grid']:hover .card-dots, .customize:hover { background: #ffffff45; }
+  .wallet-card[data-size='grid']:hover .card-dots { background: color-mix(in srgb, var(--icon-soft), var(--icon) 18%); }
   .copy-address:hover svg { opacity: .9; }
 }
 
 .swap-in { animation: swap-in 160ms ease-out; }
 @keyframes swap-in { from { opacity: 0; filter: blur(3px); } }
 
-.card-toggle:focus-visible { outline: 2px solid white; outline-offset: -5px; }
-.copy-address:focus-visible, .customize:focus-visible { outline: 2px solid white; outline-offset: 1px; }
-@media (prefers-reduced-motion: reduce) { .copy-address, .customize { transition: none; } .swap-in { animation: none; } }
+.card-toggle:focus-visible { outline: 2px solid var(--icon); outline-offset: -5px; }
+.copy-address:focus-visible { outline: 2px solid var(--icon); outline-offset: 1px; }
+@media (prefers-reduced-motion: reduce) { .copy-address, .card-dots { transition: none; } .swap-in { animation: none; } }

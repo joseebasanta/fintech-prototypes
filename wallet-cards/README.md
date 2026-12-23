@@ -19,7 +19,8 @@ Abrir [http://127.0.0.1:5175](http://127.0.0.1:5175). También: `npm run typeche
 - `src/data.ts`: nombres, saldos, colores y direcciones de ejemplo (no son cuentas reales).
 - `src/layout.ts`: medidas de los tres tamaños de tarjeta (cuadrícula, abierta y pequeña) y su posición.
 - `src/WalletCard.tsx`: la tarjeta, el resorte y el cambio entre `•••` y las acciones.
-- `src/icons.tsx`: iconos redibujados en SVG.
+- `src/icons.tsx`: iconos de línea y logos de los tokens (USDC, USDT y EURC).
+- `src/styles.css`: los cuatro tonos (rosa, naranja, verde y azul) y el efecto de vidrio suave.
 
 ## Movimiento
 
@@ -32,4 +33,4 @@ Abrir [http://127.0.0.1:5175](http://127.0.0.1:5175). También: `npm run typeche
 
 - Tocar una tarjeta pequeña abre esa directamente. Escape cierra la abierta.
 - “Copy Address” copia la dirección de ejemplo y muestra “Copied”.
-- “Customize” es solo visual.
+- El color, el borde degradado, los iconos y los logos de tokens vienen del diseño en Figma, no de la grabación. Los saldos son de ejemplo.
