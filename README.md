@@ -6,8 +6,9 @@ Prototipos interactivos de interfaces móviles creados a partir de diseños en F
 
 - [`banesco-figma/`](./banesco-figma): inicio de Banesco y comprobante de una operación exitosa. Servidor local en el puerto **5173**.
 - [`fintech-app/`](./fintech-app): home de la fintech y flujo completo de Convert (elegir cuenta y token, importe, comisiones, tipo de cambio, revisión, confirmación y Activity). Servidor local en el puerto **5174**.
+- [`wallet-cards/`](./wallet-cards): cuatro tarjetas de wallet que se expanden y se contraen, recreadas a partir de un video de referencia. Servidor local en el puerto **5175**.
 
-Cada aplicación tiene sus componentes, estilos, assets, datos de ejemplo y dependencias. Ambas usan una referencia de **375 × 812 px**.
+Cada aplicación tiene sus componentes, estilos, assets, datos de ejemplo y dependencias. Banesco y la fintech usan una referencia de **375 × 812 px**.
 
 ### Banesco
 
@@ -64,6 +65,6 @@ Referencias: [Vite en Vercel](https://vercel.com/docs/frameworks/frontend/vite),
 - Abrir pull requests en borrador, revisar su vista previa y comprobar que CI termine correctamente antes de integrar.
 - Mantener los datos editables separados de la presentación. Se ampliará el mismo proyecto con las próximas pantallas.
 
-GitHub Actions ejecuta `npm ci`, la comprobación de TypeScript y el build de **ambas aplicaciones**, en trabajos separados, en cada push a `main` y en cada pull request. Usa Node.js 24, permisos de lectura y acciones fijadas a un commit.
+GitHub Actions ejecuta `npm ci`, la comprobación de TypeScript y el build de **las tres aplicaciones**, en trabajos separados, en cada push a `main` y en cada pull request. Usa Node.js 24, permisos de lectura y acciones fijadas a un commit.
 
 Más información sobre componentes, interacciones y diferencias de renderizado: [documentación del prototipo](./banesco-figma/README.md).

@@ -1,0 +1,44 @@
+@import '@fontsource-variable/inter';
+
+:root { font-family: 'Inter Variable', Inter, -apple-system, BlinkMacSystemFont, sans-serif; background: #fdfdfd; font-synthesis: none; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+button { font: inherit; color: inherit; border: 0; padding: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.page { min-height: 100dvh; display: grid; place-items: center; padding: 40px 16px; }
+.stage { position: relative; flex: none; isolation: isolate; }
+
+.wallet-card { position: absolute; top: 0; left: 0; overflow: hidden; contain: layout paint; background: var(--card); color: white; user-select: none; -webkit-user-select: none; }
+.card-toggle { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; }
+.card-part { position: absolute; top: 0; left: 0; transform-origin: 0 0; white-space: nowrap; pointer-events: none; }
+.card-part svg { display: block; }
+.card-name { font-size: 13.5px; line-height: 18px; font-weight: 600; }
+.card-balance { font-size: 12px; line-height: 16px; font-weight: 550; opacity: .5; }
+.card-dots { position: absolute; top: 10.25px; right: 10px; width: 20.5px; height: 20.5px; border-radius: 50%; background: #ffffff2e; pointer-events: none; }
+.card-dots svg { display: block; }
+
+.card-actions { pointer-events: none; font-size: 13.5px; font-weight: 600; white-space: nowrap; }
+.card-actions button { pointer-events: auto; }
+.card-actions[inert] button { pointer-events: none; }
+.action-top, .action-bottom { position: absolute; transform-origin: 100% 50%; }
+.action-top { top: 11px; right: 10.5px; }
+.action-bottom { right: 16.5px; bottom: 16.5px; }
+/* Padding widens the touch target without moving the label. */
+.copy-address { display: flex; align-items: center; gap: 7px; height: 32px; padding: 0 8px; border-radius: 10px; }
+.copy-address svg { opacity: .6; }
+.customize { position: relative; height: 27px; padding: 0 10.5px; border-radius: 14px; background: #ffffff2e; }
+.customize::after { content: ''; position: absolute; inset: -8px; }
+.copy-address, .customize { transition: transform 120ms ease-out, background-color 120ms ease-out; }
+.copy-address:active, .customize:active { transform: scale(.96); }
+@media (hover: hover) {
+  .wallet-card[data-size='grid']:hover .card-dots, .customize:hover { background: #ffffff45; }
+  .copy-address:hover svg { opacity: .9; }
+}
+
+.swap-in { animation: swap-in 160ms ease-out; }
+@keyframes swap-in { from { opacity: 0; filter: blur(3px); } }
+
+.card-toggle:focus-visible { outline: 2px solid white; outline-offset: -5px; }
+.copy-address:focus-visible, .customize:focus-visible { outline: 2px solid white; outline-offset: 1px; }
+@media (prefers-reduced-motion: reduce) { .copy-address, .customize { transition: none; } .swap-in { animation: none; } }
