@@ -35,4 +35,5 @@ Abrir [http://127.0.0.1:5175](http://127.0.0.1:5175). También: `npm run typeche
 
 - Tocar una tarjeta pequeña abre esa directamente. Escape cierra la abierta.
 - “Copy Address” copia la dirección de ejemplo y muestra “Copied”.
+- El nombre, el saldo y “Copy Address” usan SF Pro Rounded. La licencia de Apple no permite incluirla, así que se toma del dispositivo; donde no existe se usa Nunito.
 - El color, el borde degradado, los iconos y los logos de tokens vienen del diseño en Figma, no de la grabación. Los saldos son de ejemplo.

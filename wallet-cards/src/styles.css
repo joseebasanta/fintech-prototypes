@@ -1,4 +1,5 @@
 @import '@fontsource-variable/inter';
+@import '@fontsource-variable/nunito';
 
 :root { font-family: 'Inter Variable', Inter, -apple-system, BlinkMacSystemFont, sans-serif; background: #fdfdfd; font-synthesis: none; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
 *, *::before, *::after { box-sizing: border-box; }
@@ -28,6 +29,9 @@ button { font: inherit; color: inherit; border: 0; padding: 0; background: none;
 .card-toggle { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; }
 .card-part { position: absolute; top: 0; left: 0; transform-origin: 0 0; white-space: nowrap; pointer-events: none; }
 .card-icon svg { display: block; width: 100%; height: 100%; overflow: visible; }
+/* SF Pro Rounded can't be bundled (Apple's licence), so it comes from the device: installed, or through
+   ui-rounded in Safari. Everywhere else Nunito stands in, and only then is it downloaded. */
+.card-name, .card-amount, .copy-address { font-family: 'SF Pro Rounded', ui-rounded, 'Nunito Variable', sans-serif; }
 .card-name { font-size: 13.5px; line-height: 18px; font-weight: 600; }
 .card-balance { font-size: 12px; line-height: 16px; font-weight: 500; }
 .card-amount { opacity: .64; }
