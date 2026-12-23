@@ -56,7 +56,7 @@ export default function WalletCard({ wallet, index, openIndex, onToggle }: Props
     <motion.span className="card-part card-name" initial={false} animate={name} transition={spring}>{wallet.name}</motion.span>
     <motion.span className="card-part card-balance" initial={false} animate={balance} transition={spring}>
       <span className="card-amount">{wallet.balance}</span>
-      <motion.span className="card-tokens" initial={false} animate={tokens} transition={{ ...spring, opacity: fade }}><TokenStack more={wallet.moreTokens} /></motion.span>
+      <motion.span className="card-tokens" initial={false} animate={tokens} transition={{ ...spring, opacity: fade }}><TokenStack tokens={wallet.tokens} more={wallet.moreTokens} /></motion.span>
     </motion.span>
     <motion.span className="card-dots" initial={false} variants={dotsStates} animate={size === 'grid' ? 'visible' : 'hidden'}><DotsIcon /></motion.span>
     <div className="card-actions" inert={!isOpen}>
