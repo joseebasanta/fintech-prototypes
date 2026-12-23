@@ -19,7 +19,9 @@ Abrir [http://127.0.0.1:5175](http://127.0.0.1:5175). También: `npm run typeche
 - `src/data.ts`: nombres, saldos, colores y direcciones de ejemplo (no son cuentas reales).
 - `src/layout.ts`: medidas de los tres tamaños de tarjeta (cuadrícula, abierta y pequeña) y su posición.
 - `src/WalletCard.tsx`: la tarjeta, el resorte y el cambio entre `•••` y las acciones.
-- `src/icons.tsx`: iconos de línea y logos de los tokens (USDC, USDT y EURC).
+- `src/icons.tsx`: logos de los tokens (USDC, USDT y EURC), copiar y `•••`.
+- `src/glass/`: los seis iconos de vidrio. `geometry.ts` tiene las formas, `tones.ts` los colores y `GlassIcon.tsx` los dibuja: `<GlassIcon name="vault" tone="green" />`.
+- `icons.html`: galería con todos los iconos en los cuatro tonos ([/icons.html](http://127.0.0.1:5175/icons.html)).
 - `src/styles.css`: los cuatro tonos (rosa, naranja, verde y azul) y el efecto de vidrio suave.
 
 ## Movimiento

@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import type { Transition } from 'motion/react';
 import type { Wallet } from './data';
-import { CopyIcon, DotsIcon, TokenStack, WalletIcon } from './icons';
+import { CopyIcon, DotsIcon, TokenStack } from './icons';
+import { GlassIcon } from './glass/GlassIcon';
 import { place, sizes } from './layout';
 
 // Critically damped (damping = 2√stiffness), so nothing overshoots; fitted to the recording,
@@ -51,7 +52,7 @@ export default function WalletCard({ wallet, index, openIndex, onToggle }: Props
     initial={false} animate={{ x, y, width, height, borderRadius }} transition={spring}>
     {/* The whole card is the target. It sits behind the content so the actions stay separate buttons. */}
     <button type="button" className="card-toggle" aria-expanded={isOpen} aria-label={`${wallet.name}, ${wallet.balance}`} onClick={onToggle} />
-    <motion.span className="card-part card-icon" initial={false} animate={icon} transition={spring}><WalletIcon name={wallet.icon} /></motion.span>
+    <motion.span className="card-part card-icon" initial={false} animate={icon} transition={spring}><GlassIcon name={wallet.icon} tone={wallet.tone} /></motion.span>
     <motion.span className="card-part card-name" initial={false} animate={name} transition={spring}>{wallet.name}</motion.span>
     <motion.span className="card-part card-balance" initial={false} animate={balance} transition={spring}>
       <span className="card-amount">{wallet.balance}</span>

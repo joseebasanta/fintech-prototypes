@@ -14,9 +14,9 @@ type SizeSpec = {
 
 // Name and balance are drawn at their grid size and scaled from their top-left corner.
 export const sizes: Record<CardSize, SizeSpec> = {
-  grid: { width: 146, height: 102, borderRadius: 20, icon: { x: 11, y: 11.5, width: 24, height: 24 }, name: { x: 11, y: 55.5, scale: 1 }, balance: { x: 11, y: 76, scale: 1 }, tokens: { x: 2, scale: 1, opacity: 1 } },
-  open: { width: 271, height: 169, borderRadius: 20, icon: { x: 18, y: 19, width: 40, height: 40 }, name: { x: 18, y: 105, scale: 1.25 }, balance: { x: 18, y: 130.6, scale: 1.29 }, tokens: { x: 2.3, scale: 1 / 1.29, opacity: 1 } },
-  small: { width: 85, height: 81, borderRadius: 18, icon: { x: 9.5, y: 11.5, width: 24, height: 24 }, name: { x: 9.5, y: 40.6, scale: 0.88 }, balance: { x: 9.5, y: 57.8, scale: 0.865 }, tokens: { x: 2, scale: 1, opacity: 0 } },
+  grid: { width: 146, height: 102, borderRadius: 20, icon: { x: 10.5, y: 10, width: 28, height: 28 }, name: { x: 11, y: 55.5, scale: 1 }, balance: { x: 11, y: 76, scale: 1 }, tokens: { x: 2, scale: 1, opacity: 1 } },
+  open: { width: 271, height: 169, borderRadius: 20, icon: { x: 17.5, y: 17, width: 44, height: 44 }, name: { x: 18, y: 105, scale: 1.25 }, balance: { x: 18, y: 130.6, scale: 1.29 }, tokens: { x: 2.3, scale: 1 / 1.29, opacity: 1 } },
+  small: { width: 85, height: 81, borderRadius: 18, icon: { x: 9, y: 10, width: 27, height: 27 }, name: { x: 9.5, y: 40.6, scale: 0.88 }, balance: { x: 9.5, y: 57.8, scale: 0.865 }, tokens: { x: 2, scale: 1, opacity: 0 } },
 };
 
 const gridGap = { x: 13, y: 13.5 };
