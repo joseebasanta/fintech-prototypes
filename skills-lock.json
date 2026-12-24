@@ -147,6 +147,13 @@
       "source": "emilkowalski/skills",
       "sourceType": "github"
     },
+    "stageshow": {
+      "commit": "299140fafd08df55a9c234e610c3f64af3f45531",
+      "computedHash": "faaf72b41c206b98da5788093eb07fcdceb80dee90b5dc6dd921048196279474",
+      "skillPath": "stageshow/SKILL.md",
+      "source": "benjitaylor/skills",
+      "sourceType": "github"
+    },
     "ui-research": {
       "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
       "computedHash": "8e48f4168e89545e4ae8e392e6d50cb8f8add1dbb1d4a4b77ca54d2510776cc9",
